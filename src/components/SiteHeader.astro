@@ -82,7 +82,7 @@ const current = (target: string) => (path === target ? 'page' : undefined);
       if (progress === previousProgress) return;
       previousProgress = progress;
       header.style.setProperty('--header-progress', String(progress));
-      header.toggleAttribute('data-over-dark', progress < 0.6);
+      header.toggleAttribute('data-over-dark', progress < 0.48);
     }
 
     updateSurface();
@@ -125,10 +125,6 @@ const current = (target: string) => (path === target ? 'page' : undefined);
     margin-bottom: calc(-1 * var(--site-header-height));
   }
 
-  .site-header[data-over-dark] {
-    --header-text-shadow: 0 1px 4px rgba(7, 11, 34, 0.8);
-  }
-
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
     .site-header {
       background: rgba(255, 255, 255, 0.96);
@@ -165,17 +161,13 @@ const current = (target: string) => (path === target ? 'page' : undefined);
     align-items: center;
   }
 
-  [data-over-dark] :is(.wordmark, .mobile-toggle) {
-    color: #ffffff;
-    text-shadow: var(--header-text-shadow);
-  }
+  [data-over-dark] :is(.wordmark, .mobile-toggle) { color: #ffffff; }
 
   [data-over-dark] :is(.wordmark, .mobile-toggle, .header-actions a):focus-visible { outline-color: #ffffff; }
 
   [data-over-dark] .header-actions .navy-btn {
     background: rgba(255, 255, 255, 0.1);
     border-color: rgba(255, 255, 255, 0.25);
-    text-shadow: var(--header-text-shadow);
   }
 
   [data-over-dark] .header-actions .navy-btn:hover { background: rgba(255, 255, 255, 0.16); }
@@ -224,10 +216,7 @@ const current = (target: string) => (path === target ? 'page' : undefined);
   .over-hero .nav-link[data-section-active] { background: var(--surface-lavender); }
 
   @media (width >= 56rem) {
-    [data-over-dark] .nav-link {
-      color: #ffffff;
-      text-shadow: var(--header-text-shadow);
-    }
+    [data-over-dark] .nav-link { color: #ffffff; }
 
     [data-over-dark] .nav-link:focus-visible { outline-color: #ffffff; }
 

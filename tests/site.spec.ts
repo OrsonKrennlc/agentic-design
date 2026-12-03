@@ -113,6 +113,8 @@ test('the hero header fades to frosted white as the page scrolls', async ({ page
 
   await expect.poll(surfaceOpacity).toBe(0);
   await expect(header).toHaveAttribute('data-over-dark', '');
+  const headerLabels = header.locator('.wordmark, .nav-link, .header-actions a, .mobile-toggle');
+  expect(await headerLabels.evaluateAll(labels => labels.every(label => getComputedStyle(label).textShadow === 'none'))).toBe(true);
   await page.evaluate(() => window.scrollTo(0, 68));
   await expect.poll(surfaceOpacity).toBeCloseTo(0.41, 2);
   await page.evaluate(() => window.scrollTo(0, 180));
