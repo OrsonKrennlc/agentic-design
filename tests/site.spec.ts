@@ -103,6 +103,27 @@ test('desktop navigation exposes the 5 Sitemap sections and prompt builder CTA',
   await expect(page).toHaveURL(/\/toolkit\/prompt-builder\/$/);
 });
 
+test('the hero header fades to frosted white as the page scrolls', async ({ page }) => {
+  await page.goto('./');
+  const header = page.getByRole('banner');
+  const surfaceOpacity = () => header.evaluate(element => {
+    const channels = getComputedStyle(element).backgroundColor.match(/[\d.]+/g);
+    return Number(channels?.[3] ?? 1);
+  });
+
+  await expect.poll(surfaceOpacity).toBe(0);
+  await expect(header).toHaveAttribute('data-over-dark', '');
+  await page.evaluate(() => window.scrollTo(0, 68));
+  await expect.poll(surfaceOpacity).toBeCloseTo(0.41, 2);
+  await page.evaluate(() => window.scrollTo(0, 180));
+  await expect.poll(surfaceOpacity).toBeCloseTo(0.82, 2);
+  await expect(header).not.toHaveAttribute('data-over-dark', '');
+  expect((await header.boundingBox())?.y).toBe(0);
+
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect.poll(surfaceOpacity).toBe(0);
+});
+
 test('desktop hover keeps dropdown open and Escape closes it', async ({ page }) => {
   await page.goto('./');
   const nav = page.getByRole('navigation', { name: '站点导航' });

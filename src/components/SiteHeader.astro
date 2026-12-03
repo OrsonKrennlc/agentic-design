@@ -65,6 +65,34 @@ const current = (target: string) => (path === target ? 'page' : undefined);
   </div>
 </header>
 
+<script is:inline>
+  (() => {
+    const header = document.querySelector('[data-site-header].over-hero');
+    if (!header) return;
+
+    const preferOpaque = window.matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more)');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let previousProgress = -1;
+
+    function updateSurface() {
+      const distance = Math.max(0, window.scrollY - 8);
+      let progress = Math.min(1, distance / 120);
+      if (preferOpaque.matches) progress = 1;
+      else if (reduceMotion.matches) progress = distance === 0 ? 0 : 1;
+      if (progress === previousProgress) return;
+      previousProgress = progress;
+      header.style.setProperty('--header-progress', String(progress));
+      header.toggleAttribute('data-over-dark', progress < 0.6);
+    }
+
+    updateSurface();
+    window.addEventListener('scroll', updateSurface, { passive: true });
+    window.addEventListener('pageshow', updateSurface);
+    preferOpaque.addEventListener('change', updateSurface);
+    reduceMotion.addEventListener('change', updateSurface);
+  })();
+</script>
+
 <noscript>
   <style is:inline>
     @media (width < 56rem) {
@@ -82,18 +110,23 @@ const current = (target: string) => (path === target ? 'page' : undefined);
 
 <style>
   .site-header {
+    --header-progress: 1;
     position: sticky;
     top: 0;
     z-index: 30;
-    border-bottom: 1px solid rgba(10, 14, 36, 0.1);
-    background: rgba(255, 255, 255, 0.82);
+    border-bottom: 1px solid rgba(10, 14, 36, calc(0.1 * var(--header-progress)));
+    background: rgba(255, 255, 255, calc(0.82 * var(--header-progress)));
     color: var(--ink);
-    -webkit-backdrop-filter: blur(18px) saturate(150%);
-    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(calc(18px * var(--header-progress))) saturate(calc(100% + 50% * var(--header-progress)));
+    backdrop-filter: blur(calc(18px * var(--header-progress))) saturate(calc(100% + 50% * var(--header-progress)));
   }
 
   .site-header.over-hero {
     margin-bottom: calc(-1 * var(--site-header-height));
+  }
+
+  .site-header[data-over-dark] {
+    --header-text-shadow: 0 1px 4px rgba(7, 11, 34, 0.8);
   }
 
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
@@ -122,6 +155,7 @@ const current = (target: string) => (path === target ? 'page' : undefined);
     letter-spacing: 0.04em;
     color: var(--ink);
     text-decoration: none;
+    transition: none;
     white-space: nowrap;
   }
 
@@ -130,6 +164,21 @@ const current = (target: string) => (path === target ? 'page' : undefined);
     display: flex;
     align-items: center;
   }
+
+  [data-over-dark] :is(.wordmark, .mobile-toggle) {
+    color: #ffffff;
+    text-shadow: var(--header-text-shadow);
+  }
+
+  [data-over-dark] :is(.wordmark, .mobile-toggle, .header-actions a):focus-visible { outline-color: #ffffff; }
+
+  [data-over-dark] .header-actions .navy-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.25);
+    text-shadow: var(--header-text-shadow);
+  }
+
+  [data-over-dark] .header-actions .navy-btn:hover { background: rgba(255, 255, 255, 0.16); }
 
   .nav-list, .nav-panel {
     margin: 0;
@@ -160,6 +209,8 @@ const current = (target: string) => (path === target ? 'page' : undefined);
     transition: background-color 0.16s ease-out, color 0.16s ease-out;
   }
 
+  .over-hero .nav-link { color: var(--ink); transition-property: background-color; }
+
   .nav-link:hover,
   .nav-link[aria-expanded='true'] {
     color: var(--ink);
@@ -168,6 +219,22 @@ const current = (target: string) => (path === target ? 'page' : undefined);
   .nav-link[aria-current='page'],
   .nav-link[data-section-active] {
     color: var(--ultramarine-hover);
+  }
+
+  .over-hero .nav-link[data-section-active] { background: var(--surface-lavender); }
+
+  @media (width >= 56rem) {
+    [data-over-dark] .nav-link {
+      color: #ffffff;
+      text-shadow: var(--header-text-shadow);
+    }
+
+    [data-over-dark] .nav-link:focus-visible { outline-color: #ffffff; }
+
+    [data-over-dark] .nav-link:is(:hover, [aria-expanded='true'], [data-section-active]) {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+    }
   }
 
   .nav-panel {
@@ -222,6 +289,8 @@ const current = (target: string) => (path === target ? 'page' : undefined);
     font-weight: 500;
     color: var(--ink);
   }
+
+  [data-over-dark] .mobile-toggle { border-color: rgba(255, 255, 255, 0.35); }
 
   @keyframes nav-reveal {
     from { opacity: 0; transform: translateY(-0.2rem); }
