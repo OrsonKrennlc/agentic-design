@@ -11,7 +11,7 @@ export default {
   title: '页面标题',
   navTitle: '短标题',
   description: '一句话说明 UI/UX 设计师读完后能交付什么产物。',
-  section: 'workflows', // 'start' | 'workflows' | 'patterns' | 'toolkit'
+  section: 'workflows', // 'start' | 'workflows' | 'toolkit'
   order: 50,
   eyebrow: '/// WORKFLOW',
   draft: true,

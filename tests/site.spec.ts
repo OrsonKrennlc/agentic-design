@@ -19,10 +19,6 @@ test('all Sitemap routes return 200, reload cleanly, and downloads keep their pa
     { path: 'workflows/interaction-spec/', heading: '阶段三：交互说明编写与状态补全' },
     { path: 'workflows/review/', heading: '阶段四：对抗性原型审查与验收' },
     { path: 'workflows/author-skills/', heading: '进阶：编写团队专属 Skill' },
-    { path: 'patterns/', heading: /设计 Agent 产品界面/ },
-    { path: 'patterns/workspace-layout/', heading: '空间架构：画布 + 副驾驶 + 后台任务' },
-    { path: 'patterns/human-in-the-loop/', heading: '可控性：意图澄清、高危确认与回滚' },
-    { path: 'patterns/trust-and-errors/', heading: '过程反馈与信任校准' },
     { path: 'toolkit/', heading: /常用工具与 Toolkit/ },
     { path: 'toolkit/prompt-builder/', heading: '提示词生成器' },
     { path: 'toolkit/skills/', heading: '技能包清单与下载' },
@@ -32,11 +28,13 @@ test('all Sitemap routes return 200, reload cleanly, and downloads keep their pa
     { path: 'about/', heading: /面向 UI\/UX 设计师的 Agent 手册/ },
     { path: 'about/changelog/', heading: '更新日志' },
     { path: 'about/contributing/', heading: '参与贡献' },
+    { path: 'faq/', heading: '常见 FAQ' },
   ];
 
   for (const { path, heading } of routes) {
     expect((await page.goto(path))?.status()).toBe(200);
     await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
+    await expect(page.getByRole('contentinfo').getByText('START NOW', { exact: false })).toHaveCount(0);
     expect((await page.reload())?.status()).toBe(200);
   }
 
@@ -77,22 +75,9 @@ test('published bookmarks open the relevant sections in the new guides', async (
   await expect(page).toHaveURL('start/setup-client/#connect-chatgpt');
 });
 
-test('pattern comparisons are readable at a narrow viewport', async ({ page }) => {
-  const patterns = [
-    ['workspace-layout', '改任务表单时，画布还能不能用'],
-    ['human-in-the-loop', '确认批量写入前，用户需要知道什么'],
-    ['trust-and-errors', 'Figma 写入失败后，读者能做什么'],
-  ];
-  await page.setViewportSize({ width: 320, height: 720 });
-
-  for (const [slug, caption] of patterns) {
-    await page.goto(`patterns/${slug}/`);
-    const comparison = page.locator('figure').filter({ has: page.locator('figcaption', { hasText: caption }) });
-    await expect(comparison).toBeVisible();
-    await expect(comparison.getByText('正例', { exact: true })).toBeVisible();
-    await expect(comparison.getByText('反例', { exact: true })).toBeVisible();
-    await expect(comparison.getByRole('button')).toHaveCount(0);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+test('the retired design pattern routes return 404', async ({ request }) => {
+  for (const path of ['patterns/', 'patterns/workspace-layout/', 'patterns/human-in-the-loop/', 'patterns/trust-and-errors/']) {
+    expect((await request.get(path)).status()).toBe(404);
   }
 });
 
@@ -110,7 +95,7 @@ test('desktop navigation exposes the 5 Sitemap sections and prompt builder CTA',
     expect(brandBounds.x + brandBounds.width).toBeLessThanOrEqual(navBounds.x);
   }
 
-  await expect(nav.locator('> ul > li.nav-group > a.nav-link')).toHaveText(['入门', '实战工作流', '设计模式', '工具箱', '关于']);
+  await expect(nav.locator('> ul > li.nav-group > a.nav-link')).toHaveText(['入门', '实战工作流', '工具箱', '关于', '常见 FAQ']);
   await header.locator('.header-actions').getByRole('link', { name: '提示词生成器', exact: true }).click();
   await expect(page).toHaveURL(/\/toolkit\/prompt-builder\/$/);
 });
@@ -240,12 +225,13 @@ test('homepage shows Navy mosaic pathways, workflow directory, and skill downloa
     expect(actions.y + actions.height).toBeLessThan(intro.y);
   }
   await expect(main.locator('.pathway-mosaic > a')).toHaveCount(3);
+  await expect(main.locator('.pathway-mosaic').getByRole('link', { name: /常见 FAQ/ })).toHaveAttribute('href', /\/faq\/$/);
   await expect(main.getByRole('link', { name: '下载 Web 原型设计 标准 ZIP' })).toHaveAttribute('href', /\/dist\/web-prototype-design\.zip$/);
   await expect(main.getByRole('link', { name: '下载 TV 端交互说明 Flat ZIP' })).toHaveAttribute('href', /\/dist\/flat\/tvos-interaction-spec\.zip$/);
   await expect(main.getByRole('button', { name: '复制安装提示词' })).toBeVisible();
 });
 
-test('articles have the standard footer and omit the Start Now block', async ({ page }) => {
+test('the site footer has a centered byline and no Start Now block', async ({ page }) => {
   await page.goto('start/mental-model/');
   await expect(page.getByRole('main').locator('#readonly-vs-writable')).toHaveCount(0);
   await expect(page.getByText('只读模式和可写模式怎么选', { exact: true })).toHaveCount(0);
@@ -263,7 +249,8 @@ test('articles have the standard footer and omit the Start Now block', async ({ 
   }
 
   await page.goto('./');
-  await expect(footer.getByText('START NOW', { exact: false })).toBeVisible();
+  await expect(footer.getByText('START NOW', { exact: false })).toHaveCount(0);
+  await expect(footer.getByRole('link', { name: 'Figma 与组件库', exact: true })).toHaveAttribute('href', /\/faq\/#figma$/);
 });
 
 test('P0 baseline examples, templates, chapter nav, and working areas diagram load properly', async ({ page, browserName }) => {
@@ -344,5 +331,24 @@ test.describe('without JavaScript', () => {
     await page.goto('docs/platforms.html');
     await expect(page).toHaveURL('start/install-skills/');
     await expect(page.getByRole('heading', { level: 1, name: '安装与更新技能包' })).toBeVisible();
+  });
+
+  test('FAQ topics and answers work on mobile without JS', async ({ page }) => {
+    await page.goto('faq/');
+    const topics = page.getByRole('navigation', { name: 'FAQ 主题' });
+    await expect(topics.getByRole('link')).toHaveText(['入门与安装', 'Figma 与组件库', '提示词与验收']);
+    await expect(page.locator('main details')).toHaveCount(8);
+
+    await topics.getByRole('link', { name: 'Figma 与组件库' }).click();
+    await expect(page).toHaveURL('faq/#figma');
+
+    const question = page.locator('summary').filter({ hasText: 'Agent 能读 Figma，为什么写不进去？' });
+    const guide = page.getByRole('link', { name: '测试 Figma 连接', exact: true });
+    await expect(guide).toBeHidden();
+    await question.click();
+    await expect(guide).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    await guide.click();
+    await expect(page).toHaveURL('start/setup-client/#test-connection');
   });
 });

@@ -1,6 +1,6 @@
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 
-export type ArticleSection = 'start' | 'workflows' | 'patterns' | 'toolkit';
+export type ArticleSection = 'start' | 'workflows' | 'toolkit';
 
 export type ArticleHeading = {
   id: string;
@@ -22,7 +22,7 @@ export type ArticleMeta = {
 const metadata = import.meta.glob<{ default: unknown }>('../articles/*/meta.ts', { eager: true });
 const bodies = import.meta.glob<{ default: AstroComponentFactory }>('../articles/*/index.astro');
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const validSections = new Set<ArticleSection>(['start', 'workflows', 'patterns', 'toolkit']);
+const validSections = new Set<ArticleSection>(['start', 'workflows', 'toolkit']);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object';

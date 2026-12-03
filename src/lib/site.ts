@@ -1,4 +1,5 @@
 import { articles, type ArticleSection } from './articles';
+import { faqPath, faqSections, faqTitle } from './faq';
 
 export const brand = 'Agentic Design Handbook';
 export const repository = 'https://github.com/OrsonKrennlc/design-skills-by-jerry';
@@ -158,16 +159,6 @@ export const topics: Record<ArticleSection, Topic> = {
     description: '从整理 PRD、搭组件原型、写交互说明到查漏补缺，最后把团队规矩写进自己的 Skill。',
     tutorials: itemsFor('workflows'),
   },
-  patterns: {
-    id: 'patterns',
-    title: '设计模式',
-    eyebrow: '/// PATTERNS',
-    path: '/patterns/',
-    heroTitle: '设计 ',
-    heroEmphasis: 'Agent',
-    description: '产品把对话框和后台任务放进画布旁边时，界面布局、确认卡点和报错怎么处理。',
-    tutorials: itemsFor('patterns'),
-  },
   toolkit: {
     id: 'toolkit',
     title: '工具箱',
@@ -194,12 +185,6 @@ export const navSections = [
     children: topics.workflows.tutorials,
   },
   {
-    id: 'patterns',
-    title: '设计模式',
-    path: '/patterns/',
-    children: topics.patterns.tutorials,
-  },
-  {
     id: 'toolkit',
     title: '工具箱',
     path: '/toolkit/',
@@ -215,6 +200,12 @@ export const navSections = [
       { title: '参与贡献', navTitle: '参与贡献', path: '/about/contributing/' },
     ],
   },
+  {
+    id: 'faq',
+    title: faqTitle,
+    path: faqPath,
+    children: [],
+  },
 ];
 
 export const footerColumns = [
@@ -227,10 +218,6 @@ export const footerColumns = [
     links: topics.workflows.tutorials.map((t) => ({ label: t.navTitle ?? t.title, href: t.path, external: false })),
   },
   {
-    title: '设计模式',
-    links: topics.patterns.tutorials.map((t) => ({ label: t.navTitle ?? t.title, href: t.path, external: false })),
-  },
-  {
     title: '工具箱与开源',
     links: [
       { label: '提示词生成器', href: '/toolkit/prompt-builder/', external: false },
@@ -239,6 +226,10 @@ export const footerColumns = [
       { label: '示例包', href: '/toolkit/examples/', external: false },
       { label: '更新日志', href: '/about/changelog/', external: false },
     ],
+  },
+  {
+    title: faqTitle,
+    links: faqSections.map(({ id, title }) => ({ label: title, href: `${faqPath}#${id}`, external: false })),
   },
 ];
 

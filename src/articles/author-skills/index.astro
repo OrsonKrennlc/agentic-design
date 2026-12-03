@@ -4,7 +4,6 @@ import CodeBlock from '@/components/article/CodeBlock.astro';
 import { sitePath, tutorialHref } from '@/lib/site';
 import { sections } from './meta';
 
-const patternsHref = sitePath('/patterns/');
 const installHref = tutorialHref('start/install-skills');
 const skillExample = `---
 name: admin-modal-check
@@ -62,5 +61,4 @@ description: 核对后台弹窗与表单的交互规则，用于设计审查或�
     <li>Agent 按指定的范围交付报告或说明，没有改动原 UI。</li>
   </ol>
   <p>各客户端的目录见<a href={installHref}>安装与更新技能包</a>。</p>
-  <p><a class="navy-link-arrow" href={patternsHref}>进入设计模式栏目</a></p>
 </ArticleSection>

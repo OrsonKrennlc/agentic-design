@@ -8,11 +8,12 @@
 
 1. **刚接触，想跑通环境** → `/start/`（入门）
 2. **手头有 PRD / Figma，要按流程干活** → `/workflows/`（实战工作流）
-3. **要设计带 AI / Agent 的产品，需要交互规范** → `/patterns/`（设计模式）
-4. **立刻要复制模板、生成提示词、下载技能或排错** → `/toolkit/`（工具箱）
+3. **要复制模板、生成提示词或下载技能** → `/toolkit/`（工具箱）
+4. **想了解项目或提交反馈** → `/about/`（关于）
+5. **卡在安装、连接或派活的某一步，想先找答案** → `/faq/`（常见 FAQ）
 
 交互与排版原则：
-- **两级路径封顶**：顶栏保留 5 个一级入口，所有核心内容控制在 2 次点击内到达。
+- **两级路径封顶**：顶栏依次为「入门、实战工作流、工具箱、关于、常见 FAQ」，核心内容在 2 次点击内到达。
 - **按意图分流，去装饰化**：首页与栏目页不做冗余口号和嵌套卡片，直接用清晰入口和表格承担导航说明。
 - **同一业务案例贯穿实战**：`/workflows/` 全部流程共用同一份示例 PRD 与 Figma 示例项目，避免每篇切换陌生上下文。
 
@@ -37,21 +38,18 @@
 │   ├── /workflows/review/          阶段四：对抗性原型审查（独立上下文找漏洞）
 │   └── /workflows/author-skills/   进阶：把团队设计规范写成自己的 Skill
 │
-├── /patterns/                      3. 设计模式（Design for Agent）
-│   ├── /patterns/workspace-layout/ 空间架构：画布 + 副驾驶 + 后台任务栏
-│   ├── /patterns/human-in-the-loop/可控性：意图澄清、高危确认、中断与回滚
-│   └── /patterns/trust-and-errors/ 反馈与兜底：思考过程、长任务进度与幻觉处理
-│
-├── /toolkit/                       4. 工具箱（工位高频速查）
+├── /toolkit/                       3. 工具箱（模板、技能与排错）
 │   ├── /toolkit/prompt-builder/    提示词生成器（交互式按阶段生成派活指令）
 │   ├── /toolkit/skills/            技能包清单与下载（含版本与校验）
 │   ├── /toolkit/templates/         标准模板库（派活单、验收清单、空白 SKILL.md）
 │   ├── /toolkit/examples/          贯穿示例包（示例 PRD、Figma 结构、MCP 配置）
 │   └── /toolkit/troubleshooting/   避坑与急救（边界判断、上下文退化、画布回滚）
 │
-└── /about/                         5. 关于
-    ├── /about/changelog/           文档与技能更新日志
-    └── /about/contributing/        贡献规范与反馈
+├── /about/                         4. 关于
+│   ├── /about/changelog/           文档与技能更新日志
+│   └── /about/contributing/        贡献规范与反馈
+│
+└── /faq/                           5. 常见 FAQ（安装、Figma、工作流）
 ```
 
 ---
@@ -63,7 +61,7 @@
 - **按场景分流的 3 个直达入口**：
   - 首次上手 → `/start/`（15 分钟搭好环境并首跑）
   - 手头有需求 → `/toolkit/prompt-builder/` 与 `/workflows/`（直接生成派活指令 / 查看流程）
-  - 设计 AI 产品 → `/patterns/`（查阅 Agent 交互设计模式）
+  - 遇到具体问题 → `/faq/`（查安装、连接和提示词问题）
 - **技能快速入口**：列出当前维护的 Skill 列表与直达下载链接。
 
 ### 3.2 入门 `/start/`
@@ -90,17 +88,7 @@
 | `/workflows/review/` | 阶段四：对抗性原型审查 | **新开独立对话**扮演 QA/PM，拿 PRD 逐条对照原型找遗漏与逻辑冲突，输出带节点链接证据的问题清单。 |
 | `/workflows/author-skills/` | 进阶：编写团队专属 Skill | 从日常评审与交互规范中提炼 `SKILL.md`（触发边界、执行步骤、禁止事项与交付结构），把个人经验沉淀为团队资产。 |
 
-### 3.4 设计模式 `/patterns/`
-面向正在设计 AI / Agent 产品的 UI/UX 设计师，统一采用 `问题场景 → 推荐模式 → 反例对比 → 交互细节` 体例：
-
-| 路由 | 页面标题 | 核心内容 |
-| --- | --- | --- |
-| `/patterns/` | Agent 时代界面范式总览 | 从纯 GUI 点选向「LUI + GUI 混合态」演进的核心设计原则。 |
-| `/patterns/workspace-layout/` | 混合态空间布局 | **画布（Canvas）+ 副驾驶（Copilot）+ 后台任务栏（Background）** 的视口分配、焦点切换与联动关系。 |
-| `/patterns/human-in-the-loop/` | 可控性与人机卡点 | 何时直接执行 vs 何时反问澄清；高危写入二次确认；执行中途打断、局部重写与版本回滚。 |
-| `/patterns/trust-and-errors/` | 过程反馈与信任校准 | 思考过程与工具调用的折叠表达、长任务异步进度反馈、幻觉与失败时的降级引导文案。 |
-
-### 3.5 工具箱 `/toolkit/`
+### 3.4 工具箱 `/toolkit/`
 面向高频复用的老用户，集中放置交互工具、可下载资产与排错手册：
 
 | 路由 | 页面标题 | 核心内容 |
@@ -112,13 +100,40 @@
 | `/toolkit/examples/` | 贯穿实战示例包 | 贯穿 `/workflows/` 的示例 PRD、Figma 文件结构规范与 MCP 配置示例片段。 |
 | `/toolkit/troubleshooting/` | 避坑与翻车急救 | 任务 ROI 判断（何时不该用 Agent）、上下文太长遗忘规矩、文本裁切重叠排查、Version History 回滚与数据脱敏红线。 |
 
-### 3.6 关于 `/about/`
+### 3.5 关于 `/about/`
 
 | 路由 | 页面标题 | 核心内容 |
 | --- | --- | --- |
 | `/about/` | 关于本站 | 编写理念、适用设计师范围、开源许可（Apache-2.0）与仓库入口。 |
 | `/about/changelog/` | 更新日志 | 教程结构、技能包版本与平台适配记录。 |
-| `/about/contributing/` | 参与贡献 | 提交新 Skill、补充设计模式案例与文档纠错流程。 |
+| `/about/contributing/` | 参与贡献 | 提交新 Skill、补充常见问题或反馈文档错误。 |
+
+### 3.6 常见 FAQ `/faq/`
+
+顶栏入口放在「关于」后面。FAQ 用一个页面，按主题设页内锚点。每条先给可执行的回答，再链接到相应教程。需要逐项诊断的问题交给工具箱里的排错指南。
+
+#### 入门与安装 `#getting-started`
+
+| 问题 | 简答 | 延伸阅读 |
+| --- | --- | --- |
+| 还没连接 Figma，可以先试吗？ | 可以。用示例 PRD 跑一遍文字规划或交互说明草稿。要读取或修改具体画板，再配置 Figma 连接。 | `/start/first-run/` |
+| 标准 ZIP 和 Flat ZIP 该下哪个？ | 默认选标准 ZIP。客户端支持直接上传时可以用原包，手动安装时解压并保留整个技能文件夹。如果导入器要求 ZIP 根目录里直接有 `SKILL.md`，就用 Flat ZIP。 | `/start/install-skills/#zip-formats` |
+| 为什么提示词说我装的 Skill 版本不对？ | 打开 Agent 实际加载的 `SKILL.md` 核对工作流版本。更新不匹配的技能，确认新对话加载的是新版，再重新生成提示词。 | `/start/install-skills/#check-and-update` |
+
+#### Figma 与组件库 `#figma`
+
+| 问题 | 简答 | 延伸阅读 |
+| --- | --- | --- |
+| Agent 能读 Figma，为什么写不进去？ | 先核对连接是否提供写入工具，再确认账号能编辑目标文件。如果只能读取，就先交付可复制的说明草稿。 | `/start/setup-client/#test-connection` |
+| 找不到合适的库组件，可以先画一个吗？ | 先暂停受影响的位置，列出缺少的组件，等设计师确认是换用现有组件还是补建。其他部分可以继续。 | `/workflows/prototype/#component-rules` |
+| Agent 写错画板了，怎么处理？ | 先停止任务，核对受影响的文件和节点。需要恢复时，用 Figma 的版本历史查看改动范围，再决定恢复哪一版，避免覆盖同事的新改动。 | `/toolkit/troubleshooting/#common-failures` |
+
+#### 提示词与验收 `#workflow`
+
+| 问题 | 简答 | 延伸阅读 |
+| --- | --- | --- |
+| 提示词生成了，为什么复制按钮还是灰的？ | 看按钮旁的提示，补齐当前阶段的必填项。规划要有 PRD 和组件库链接，制作还要填模块与作业区，写说明和审查则要提供当前原型链接。 | `/toolkit/prompt-builder/` |
+| PRD 和原型画得不一样，说明以哪个为准？ | 记录两边的依据和受影响的状态，把分歧交给设计师或产品负责人确认。审查报告附上 PRD 条目、Figma 节点和触发步骤。 | `/workflows/review/#issue-triage` |
 
 ---
 
@@ -127,7 +142,7 @@
 - **新手 UI/UX 设计师（首次访问）**：`/` → `/start/` → `/start/setup-client/` → `/start/install-skills/` → `/start/first-run/`
 - **一线产品设计师（日常做需求）**：`/` → `/toolkit/prompt-builder/` 生成派活指令 → `/workflows/interaction-spec/` 或 `/workflows/review/` 对照验收
 - **设计主管 / Design Ops（推团队落地）**：`/workflows/prepare-assets/`（对齐组件规范）→ `/workflows/author-skills/`（封装团队规范）→ `/toolkit/templates/`
-- **AI 产品交互设计师（设计 Agent 功能）**：`/` → `/patterns/` → 查阅布局、人机卡点与异常兜底模式
+- **遇到写入问题的设计师**：`/` → `/faq/#figma` → `/start/setup-client/#test-connection`，先核对连接和编辑权限。
 
 ---
 
@@ -136,7 +151,7 @@
 为保证全站读感一致，各栏目遵循对应模板：
 - **入门类页面（`/start/`）**：任务导向，按步骤编号，不展开底层技术原理，所有操作给明确成功标志。
 - **实战类页面（`/workflows/`）**：统一使用「Before/After 对比图 + 准备材料 + 隔离边界 + 派活模板 + 验收 5 项」结构；画布操作案例必须配真实 Figma 截图与红框标注。
-- **模式类页面（`/patterns/`）**：采用「正例 / 反例」对照，聚焦状态转换、操作边界和异常处理。
+- **FAQ（`/faq/`）**：用读者会问的话做标题。回答先给下一步，细节链接到现有教程或排错页。
 - **工具类页面（`/toolkit/`）**：短平快，优先提供可复制代码块、表格和一键操作入口。
 
 ---
@@ -148,5 +163,5 @@
 | **Phase 0 · 示例与模板基线** | 准备贯穿全书的单一示例项目与模板骨架 | 定稿示例 PRD、Figma 示例结构规范、各栏目页面写作模板 |
 | **Phase 1 · 首页与入门上线** | 搭通新导航结构与新手闭环 | 首页、`/start/*` 4 篇核心文档、`/toolkit/skills/` 与 `/toolkit/troubleshooting/` |
 | **Phase 2 · 工作流核心区编写** | 完成 UI/UX 设计师最常用的实战文档 | `/workflows/*` 全 6 篇文档 + `/toolkit/templates/` + `/toolkit/examples/` + 提示词生成器对齐 |
-| **Phase 3 · 设计模式库补全** | 建立面向 AI 产品设计的差异化内容壁垒 | `/patterns/*` 全 3 篇交互模式文档（配正反例线框图） |
+| **Phase 3 · 常见 FAQ 栏目** | 让读者能快速找到继续操作的方法 | `/faq/` 单页、首批 8 条问答、首页与顶栏入口，顶栏排在「关于」后 |
 | **Phase 4 · 链接校验与发布** | 清理旧路径映射、核对站内链接与可访问性 | 全站路由与锚点检查、旧路径重定向/兼容确认、正式发布 |

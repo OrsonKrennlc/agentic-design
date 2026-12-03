@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SkillDownloads from '../components/SkillDownloads.astro';
+import { faqPath, faqTitle } from '../lib/faq';
 import { promptBuilderHref, sitePath, topics } from '../lib/site';
 
 const description = '面向 UI/UX 交互与产品设计师的 Agent 手册与技能库：读懂 PRD、用组件拼原型、写交互说明并核对遗漏。';
@@ -24,10 +25,10 @@ const pathways = [
   },
   {
     index: '03',
-    tag: 'PATTERNS',
-    title: 'Agent 界面设计模式',
-    description: '对话与画布怎么分栏、什么时候弹窗确认、出错了怎么保住已有进度。',
-    href: sitePath('/patterns/'),
+    tag: 'FAQ',
+    title: faqTitle,
+    description: '安装技能、连接 Figma 或生成提示词时卡住了？先找能解决当前问题的步骤。',
+    href: sitePath(faqPath),
     tone: 'navy-tile-tint-3',
   },
 ];
@@ -61,7 +62,7 @@ const pathways = [
         <div class="section-intro-head">
           <div>
             <h2>按手头任务选入口</h2>
-            <p class="section-intro-copy">每块对应一个具体工作场景：搭环境、跑流程或设计 AI 界面。</p>
+            <p class="section-intro-copy">从入门开始、按流程做需求，或直接查常见问题。</p>
           </div>
           <a class="navy-link-arrow" href={sitePath('/toolkit/examples/')}>查看示例项目</a>
         </div>
