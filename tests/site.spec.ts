@@ -1,5 +1,8 @@
+import { readFileSync } from 'node:fs';
 import process from 'node:process';
 import { expect, test } from '@playwright/test';
+
+const workflow = JSON.parse(readFileSync(new URL('../_data/web_workflow.json', import.meta.url), 'utf8'));
 
 test('all Sitemap routes return 200, reload cleanly, and downloads keep their paths', async ({ page, request }) => {
   const routes = [
@@ -41,6 +44,9 @@ test('all Sitemap routes return 200, reload cleanly, and downloads keep their pa
   await expect(zip).toBeOK();
   expect((await zip.body()).subarray(0, 4).toString('hex')).toBe('504b0304');
   await expect(await request.get('examples/mcp/figwright.json')).toBeOK();
+  const manifest = await request.get(`dist/versions/${workflow.version}/manifest.json`);
+  await expect(manifest).toBeOK();
+  expect((await manifest.json()).version).toBe(workflow.version);
 
   expect((await page.goto('missing-page/'))?.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1, name: '页面未找到' })).toBeVisible();
@@ -169,6 +175,7 @@ test('prompt builder validates, previews and copies all 3 workflow stages', asyn
   expect(prompt).toContain('task-manager.md');
   expect(prompt).toContain('https://www.figma.com/design/demo/Library?node-id=0-1');
   expect(prompt).toContain('Figma 保持只读');
+  expect(prompt).toContain(`工作流版本均为 ${workflow.version}`);
   if (browserName === 'chromium') {
     await copyPlan.click();
     await expect(workbench.getByRole('status')).toContainText('已复制第一阶段提示词');

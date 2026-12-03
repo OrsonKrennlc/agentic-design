@@ -136,8 +136,6 @@ export function tutorialHref(slugOrKey: string) {
 
 export const promptBuilderPath = '/toolkit/prompt-builder/';
 export const promptBuilderHref = sitePath(promptBuilderPath);
-export const promptGeneratorPath = '/prompt-generator/';
-export const promptGeneratorHref = sitePath(promptGeneratorPath);
 
 export const topics: Record<ArticleSection, Topic> = {
   start: {
