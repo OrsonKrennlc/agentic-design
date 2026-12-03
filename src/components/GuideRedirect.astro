@@ -1,4 +1,5 @@
 ---
+import SiteFavicon from './SiteFavicon.astro';
 import { sitePath } from '../lib/site';
 
 interface Props {
@@ -21,6 +22,7 @@ const routes = Object.fromEntries(
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <link rel="canonical" href={new URL(target, Astro.site)} />
+    <SiteFavicon />
     <title>前往新版手册</title>
     <meta name="guide-redirect" content={target} data-routes={JSON.stringify(routes)} data-keep-fragment={keepFragment ? '' : undefined} />
     <script>

@@ -31,12 +31,23 @@ test('all Sitemap routes return 200, reload cleanly, and downloads keep their pa
     { path: 'faq/', heading: '常见 FAQ' },
   ];
 
+  const favicon = page.locator('head link[rel="icon"]');
+  let faviconHref: string | null = null;
   for (const { path, heading } of routes) {
     expect((await page.goto(path))?.status()).toBe(200);
     await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
     await expect(page.getByRole('contentinfo').getByText('START NOW', { exact: false })).toHaveCount(0);
+    faviconHref ??= await favicon.getAttribute('href');
+    expect(faviconHref).toMatch(/\/_astro\/favicon\.[\w-]+\.png$/);
+    await expect(favicon).toHaveAttribute('href', faviconHref!);
     expect((await page.reload())?.status()).toBe(200);
   }
+
+  const icon = await request.get(faviconHref!);
+  await expect(icon).toBeOK();
+  expect(icon.headers()['content-type']).toMatch(/^image\/png\b/);
+  const redirect = await request.get('docs/figma.html');
+  expect(await redirect.text()).toContain(`rel="icon" href="${faviconHref}"`);
 
   const zip = await request.get('dist/flat/web-interaction-spec.zip');
   await expect(zip).toBeOK();

@@ -1,8 +1,8 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import SiteFavicon from '../components/SiteFavicon.astro';
 import { brand, sitePath } from '../lib/site';
-import favicon from '../assets/favicon.svg?url';
 import '../styles/site.css';
 
 interface Props {
@@ -30,7 +30,7 @@ const canonical = new URL(sitePath(path), Astro.site);
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <link rel="icon" href={favicon} type="image/svg+xml" />
+    <SiteFavicon />
   </head>
   <body>
     <div class="page-shell">
