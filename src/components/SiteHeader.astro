@@ -3,15 +3,15 @@ import { navSections, promptBuilderPath, sitePath } from '../lib/site';
 
 interface Props {
   path: string;
-  theme?: 'dark' | 'light';
+  overHero?: boolean;
 }
 
-const { path, theme = 'light' } = Astro.props;
+const { path, overHero = false } = Astro.props;
 const current = (target: string) => (path === target ? 'page' : undefined);
 ---
 
 <a class="skip-link" href="#main-content">跳到主要内容</a>
-<header class:list={['site-header', theme === 'dark' ? 'is-dark' : 'is-light']} data-site-header>
+<header class:list={['site-header', { 'over-hero': overHero }]} data-site-header>
   <div class="container header-inner">
     <a class="wordmark" href={sitePath('/')}>AGENTIC DESIGN</a>
     <button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-mobile-toggle hidden>
@@ -55,7 +55,7 @@ const current = (target: string) => (path === target ? 'page' : undefined);
     </nav>
     <div class="header-actions">
       <a
-        class:list={['navy-btn', theme === 'dark' ? 'navy-btn-glass' : 'navy-btn-dark']}
+        class="navy-btn navy-btn-dark"
         href={sitePath(promptBuilderPath)}
         aria-current={current(promptBuilderPath)}
       >
@@ -86,26 +86,22 @@ const current = (target: string) => (path === target ? 'page' : undefined);
     top: 0;
     z-index: 30;
     border-bottom: 1px solid rgba(10, 14, 36, 0.1);
+    background: rgba(255, 255, 255, 0.82);
+    color: var(--ink);
     -webkit-backdrop-filter: blur(18px) saturate(150%);
     backdrop-filter: blur(18px) saturate(150%);
   }
 
-  .site-header.is-dark {
+  .site-header.over-hero {
     margin-bottom: calc(-1 * var(--site-header-height));
-    border-bottom-color: rgba(255, 255, 255, 0.12);
-    background: rgba(7, 11, 34, 0.74);
-    color: #ffffff;
-  }
-
-  .site-header.is-light {
-    background: rgba(255, 255, 255, 0.82);
-    color: var(--ink);
   }
 
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-    .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; }
-    .site-header.is-dark { background: rgba(7, 11, 34, 0.96); }
-    .site-header.is-light { background: rgba(255, 255, 255, 0.96); }
+    .site-header {
+      background: rgba(255, 255, 255, 0.96);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
 
   .header-inner {
@@ -124,12 +120,10 @@ const current = (target: string) => (path === target ? 'page' : undefined);
     font-size: 0.9375rem;
     font-weight: 700;
     letter-spacing: 0.04em;
+    color: var(--ink);
     text-decoration: none;
     white-space: nowrap;
   }
-
-  .is-dark .wordmark { color: #ffffff; }
-  .is-light .wordmark { color: var(--ink); }
 
   .header-actions {
     justify-self: end;
@@ -161,27 +155,18 @@ const current = (target: string) => (path === target ? 'page' : undefined);
     border-radius: var(--radius);
     font-size: 0.875rem;
     font-weight: 500;
+    color: var(--ink-muted);
     text-decoration: none;
     transition: background-color 0.16s ease-out, color 0.16s ease-out;
   }
 
-  .is-dark .nav-link { color: rgba(255, 255, 255, 0.84); }
-  .is-dark .nav-link:hover,
-  .is-dark .nav-link[aria-expanded='true'],
-  .is-dark .nav-link[aria-current='page'],
-  .is-dark .nav-link[data-section-active] {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.12);
-  }
-
-  .is-light .nav-link { color: var(--ink-muted); }
-  .is-light .nav-link:hover,
-  .is-light .nav-link[aria-expanded='true'] {
+  .nav-link:hover,
+  .nav-link[aria-expanded='true'] {
     color: var(--ink);
     background: var(--surface-tint);
   }
-  .is-light .nav-link[aria-current='page'],
-  .is-light .nav-link[data-section-active] {
+  .nav-link[aria-current='page'],
+  .nav-link[data-section-active] {
     color: var(--ultramarine-hover);
   }
 
@@ -228,17 +213,15 @@ const current = (target: string) => (path === target ? 'page' : undefined);
     min-width: 2.75rem;
     min-height: 2.5rem;
     padding: 0.25rem 0.65rem;
-    border: 1px solid transparent;
+    border: 1px solid var(--hairline);
     border-radius: var(--radius);
     background: transparent;
     cursor: pointer;
     font: inherit;
     font-size: 0.875rem;
     font-weight: 500;
+    color: var(--ink);
   }
-
-  .is-dark .mobile-toggle { color: #ffffff; border-color: rgba(255, 255, 255, 0.22); }
-  .is-light .mobile-toggle { color: var(--ink); border-color: var(--hairline); }
 
   @keyframes nav-reveal {
     from { opacity: 0; transform: translateY(-0.2rem); }
@@ -278,11 +261,6 @@ const current = (target: string) => (path === target ? 'page' : undefined);
       box-shadow: 0 12px 32px rgba(7, 11, 34, 0.14);
     }
 
-    .is-dark[data-nav-ready] nav {
-      background: var(--navy-deep);
-      border-color: rgba(255, 255, 255, 0.14);
-    }
-
     [data-nav-ready]:not([data-mobile-open]) nav { display: none; }
     [data-nav-ready] .nav-list { display: block; overflow: visible; white-space: normal; }
 
@@ -299,17 +277,5 @@ const current = (target: string) => (path === target ? 'page' : undefined);
       box-shadow: none;
     }
 
-    .is-dark .nav-panel {
-      border-left-color: rgba(255, 255, 255, 0.2);
-    }
-
-    .is-dark .nav-panel a {
-      color: rgba(255, 255, 255, 0.78);
-    }
-
-    .is-dark .nav-panel a:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-    }
   }
 </style>

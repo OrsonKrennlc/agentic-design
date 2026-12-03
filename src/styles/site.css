@@ -293,18 +293,6 @@ body { min-width: 0; margin: 0; background: var(--ground); color: var(--ink); }
   color: var(--ink);
 }
 
-.navy-btn-glass {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.24);
-  color: #ffffff;
-  backdrop-filter: blur(8px);
-}
-
-.navy-btn-glass:hover {
-  background: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-}
-
 /* Inline chevron link (Navy style) */
 .navy-link-arrow {
   display: inline-flex;
