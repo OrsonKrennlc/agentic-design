@@ -250,10 +250,17 @@ test('articles have the standard footer and omit the Start Now block', async ({ 
   await expect(page.getByRole('main').locator('#readonly-vs-writable')).toHaveCount(0);
   await expect(page.getByText('只读模式和可写模式怎么选', { exact: true })).toHaveCount(0);
   const footer = page.getByRole('contentinfo');
-  await expect(footer.getByText('Agentic Design Handbook by Jerry Shen', { exact: true })).toBeVisible();
+  const byline = footer.getByText('Agentic Design Handbook by Jerry Shen', { exact: true });
+  await expect(byline).toBeVisible();
   await expect(footer.getByText('START NOW', { exact: false })).toHaveCount(0);
   await expect(footer.getByRole('link', { name: '关于本站' })).toHaveCount(0);
   await expect(footer.getByRole('link', { name: 'GitHub', exact: true })).toBeVisible();
+  for (const width of [320, 640, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const footerBox = (await footer.boundingBox())!;
+    const bylineBox = (await byline.boundingBox())!;
+    expect(Math.abs((bylineBox.x + bylineBox.width / 2) - (footerBox.x + footerBox.width / 2))).toBeLessThanOrEqual(1);
+  }
 
   await page.goto('./');
   await expect(footer.getByText('START NOW', { exact: false })).toBeVisible();
