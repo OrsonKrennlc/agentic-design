@@ -1,0 +1,67 @@
+---
+import ArticleSection from '@/components/article/ArticleSection.astro';
+import ArticleTable from '@/components/article/ArticleTable.astro';
+import Figure from '@/components/article/Figure.astro';
+import { sitePath, tutorialHref } from '@/lib/site';
+import workingAreas from './images/figma-working-areas.png';
+import { figure, sections } from './meta';
+
+const nextHref = tutorialHref('workflows/ux-planning');
+---
+
+<p>开工前先准备完整 PRD、组件库链接和一块空白作业区。用「轻量任务管理后台」练习时，可以直接从<a href={sitePath('/toolkit/examples/')}>示例包</a>下载需求。</p>
+
+<ArticleSection heading={sections.prd} eyebrow="01">
+  <p>把聊天记录里已经确认的决定整理进 Markdown（<code>.md</code>）文件。以搜索为例，光写「支持搜索」看不出搜什么，也看不出什么时候更新列表。</p>
+
+  <ArticleTable label="整理前后的 PRD 差异">
+    <thead>
+      <tr>
+        <th scope="col">容易出问题的写法</th>
+        <th scope="col">整理后的清晰写法</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>「支持搜索和筛选，点新建可以创建任务」</td>
+        <td>搜索只匹配任务名称，点击「搜索」或按 Enter 生效。状态筛选包含全部、待开始、进行中和已完成，选择后立即生效。</td>
+      </tr>
+      <tr>
+        <td>只列要做的页面，没写不做的边界</td>
+        <td>单列「本次不做」。示例 PRD 排除了登录、分页、批量操作和真实后端连接。</td>
+      </tr>
+      <tr>
+        <td>没有具体测试数据，只写「若干示例」</td>
+        <td>附上几条长度接近实际业务的数据。示例用 T001 至 T005，可以检查列宽和状态数量。</td>
+      </tr>
+    </tbody>
+  </ArticleTable>
+
+  <p>准备组件库链接。如果项目里已有定稿页面或说明板，也一并提供。Agent 可以从中参考排版和用词。</p>
+</ArticleSection>
+
+<ArticleSection heading={sections.boundaries} eyebrow="02">
+  <p>先复制一份设计稿，再建一个空白 Section 作为作业区。画布上和提示词里都标明写入范围。正式页面、组件库和定稿样例只供参考；Agent 只能改指定的 Section 或页面副本。</p>
+  <Figure image={workingAreas} {...figure} />
+</ArticleSection>
+
+<ArticleSection heading={sections.figma} eyebrow="03">
+  <p>交出链接前，先在 Figma 里检查组件和目标节点。</p>
+  <ul>
+    <li>用能看懂用途的组件名，比如 <code>Button / Primary</code> 和 <code>Input / Error</code>。检查颜色、圆角和间距有没有绑定 Variables，以及文字有没有引用库里的样式。</li>
+    <li>如果弹窗或抽屉与主画板在同一层级，把相关节点链接一并给 Agent。</li>
+    <li>选中要交给 Agent 的 Section 或 Frame，右键选 <strong>Copy link to selection</strong>。打开复制出的链接，确认它跳到正确的图层。</li>
+  </ul>
+</ArticleSection>
+
+<ArticleSection heading={sections.sanitize} eyebrow="04">
+  <p>发给 Agent 前，在工作副本里把客户姓名、手机号、账号凭证和内部接口地址替换成虚构内容。</p>
+  <ol>
+    <li>PRD 含本次范围、关键规则和测试数据。</li>
+    <li>已确认的规则和待确认的问题一眼能分清。</li>
+    <li>组件库和定稿参考的节点链接能打开。</li>
+    <li>作业区链接指向一个可编辑的空白 Section 或副本。</li>
+    <li>要发送的文档和画布已用虚构数据替换敏感信息。</li>
+  </ol>
+  <p><a class="navy-link-arrow" href={nextHref}>下一步：阶段一全局 UX 规划</a></p>
+</ArticleSection>

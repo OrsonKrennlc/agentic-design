@@ -10,7 +10,6 @@
 }
 .prompt-workbench, .prompt-workbench * { box-sizing: border-box; }
 .prompt-workbench [hidden] { display: none !important; }
-.prompt-workbench .pg-eyebrow { margin: 0 0 8px; color: var(--pg-accent); font-size: 11px; font-weight: 650; letter-spacing: .12em; }
 .prompt-workbench h2 { margin: 0 0 10px; font-size: 27px; letter-spacing: -.02em; }
 .prompt-workbench h3 { margin: 0; color: var(--pg-ink); font-size: 18px; }
 .prompt-workbench p { margin: 0 0 14px; }

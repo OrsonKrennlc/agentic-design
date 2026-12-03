@@ -1,0 +1,29 @@
+---
+import AgentChapterBody from '@/components/article/AgentChapterBody.astro';
+import PatternComparison from '@/components/article/PatternComparison.astro';
+import { sections } from './meta';
+---
+
+<AgentChapterBody sections={sections}>
+  <PatternComparison
+    slot="beyond-chat"
+    title="改任务表单时，画布还能不能用"
+    counterexample="对话盖住画布。你要关掉对话，才能看「保存」按钮改成了什么样。"
+    example="画布和对话并排，选中的「保存」按钮在两边都有标记。底部显示后台检查进度，画布可以继续编辑。"
+  >
+    <div class="wire-window" slot="counterexample">
+      <div class="wire-title">任务管理画布</div>
+      <div class="wire-overlay">
+        <div class="wire-card"><strong>Agent 对话</strong><span>已修改「保存」按钮。</span><span class="wire-muted">关闭对话后才能查看</span></div>
+      </div>
+    </div>
+    <div class="wire-window" slot="example">
+      <div class="wire-title">任务管理画布</div>
+      <div class="wire-columns">
+        <div class="wire-cell"><strong>新建任务</strong><span class="wire-line"></span><span class="wire-selection">选中「保存」</span></div>
+        <div class="wire-cell"><strong>Agent 对话</strong><span class="wire-muted">当前选中</span><span>新建任务 / 保存</span></div>
+      </div>
+      <div class="wire-footer">后台任务　检查表单状态 2 / 5</div>
+    </div>
+  </PatternComparison>
+</AgentChapterBody>

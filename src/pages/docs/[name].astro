@@ -1,0 +1,14 @@
+---
+import GuideRedirect from '../../components/GuideRedirect.astro';
+import { guideRedirects } from '../../lib/guide-redirects';
+
+export function getStaticPaths() {
+  return Object.entries(guideRedirects).map(([name, redirect]) => ({
+    params: { name },
+    props: { redirect },
+  }));
+}
+const { redirect } = Astro.props;
+---
+
+<GuideRedirect {...redirect} />

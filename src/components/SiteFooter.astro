@@ -1,0 +1,205 @@
+---
+import { brand, footerColumns, repository, sitePath } from '../lib/site';
+import workflow from '../../_data/web_workflow.json';
+---
+
+<footer class="navy-footer-wrap">
+  <div class="navy-footer-gradient">
+    <div class="container navy-prefooter">
+      <div class="navy-rail">
+        <div class="navy-rail-aside">
+          <p class="navy-eyebrow">/// START NOW</p>
+        </div>
+        <div class="navy-rail-main navy-prefooter-main">
+          <div>
+            <h2>十分钟跑通最小 <em>Agent</em> 工作流</h2>
+            <p class="navy-prefooter-lead">不用写代码，先在只读模式下出文字草稿，确认后再连 Figma 写入说明板。</p>
+          </div>
+          <div class="navy-prefooter-actions">
+            <a class="navy-btn navy-btn-dark" href={sitePath('/start/')}>从入门开始</a>
+            <a class="navy-link-arrow" href={sitePath('/toolkit/prompt-builder/')}>打开提示词生成器</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container navy-footer-grid">
+      <div class="navy-footer-status">
+        <span class="navy-status-dot" aria-hidden="true"></span>
+        <span class="navy-eyebrow navy-status-text">Web 工作流 v{workflow.version}</span>
+      </div>
+      {footerColumns.map((col) => (
+        <div class="navy-footer-col">
+          <h3>{col.title}</h3>
+          <ul>
+            {col.links.map((link) => (
+              <li>
+                <a href={link.external ? link.href : sitePath(link.href)}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="navy-footer-bottom">
+      <div class="container navy-footer-bottom-inner">
+        <a class="navy-footer-wordmark" href={sitePath('/')}>AGENTIC DESIGN</a>
+        <p class="navy-footer-meta">{brand} · Apache-2.0 Open Source</p>
+        <div class="navy-footer-legal">
+          <a href={sitePath('/about/')}>关于本站</a>
+          <a href={repository}>GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .navy-footer-wrap {
+    margin-top: auto;
+  }
+
+  .navy-footer-gradient {
+    background-color: var(--navy-deep);
+    background-image:
+      linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.88) 16%, rgba(255, 255, 255, 0) 42%),
+      radial-gradient(85% 60% at 32% 52%, rgba(92, 114, 248, 0.72) 0%, rgba(47, 77, 240, 0.35) 45%, rgba(7, 11, 34, 0) 78%),
+      radial-gradient(65% 55% at 78% 48%, rgba(145, 162, 255, 0.56) 0%, rgba(7, 11, 34, 0) 74%),
+      linear-gradient(180deg, #ffffff 0%, #c6d0ff 28%, #2842dc 54%, #070b22 76%, #070b22 100%);
+    color: #ffffff;
+  }
+
+  .navy-prefooter {
+    padding-top: clamp(3.5rem, 7vw, 5.5rem);
+    padding-bottom: clamp(3rem, 6vw, 4.75rem);
+    color: var(--ink);
+  }
+
+  .navy-prefooter-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 2rem;
+  }
+
+  .navy-prefooter-main h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+    color: var(--ink);
+  }
+
+  .navy-prefooter-lead {
+    margin: 0.6rem 0 0;
+    max-width: 34rem;
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+  }
+
+  .navy-prefooter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .navy-footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  @media (min-width: 48rem) {
+    .navy-footer-grid {
+      grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+
+  .navy-footer-status {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    align-self: start;
+  }
+
+  .navy-status-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: #8fa2ff;
+    box-shadow: 0 0 0 4px rgba(143, 162, 255, 0.22);
+  }
+
+  .navy-status-text {
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .navy-footer-col h3 {
+    margin: 0 0 0.85rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .navy-footer-col ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .navy-footer-col a {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+  }
+
+  .navy-footer-col a:hover {
+    color: #ffffff;
+  }
+
+  .navy-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .navy-footer-bottom-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding-block: 1.25rem;
+  }
+
+  .navy-footer-wordmark {
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+
+  .navy-footer-meta {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.64);
+  }
+
+  .navy-footer-legal {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 0.8125rem;
+  }
+
+  .navy-footer-legal a {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .navy-footer-legal a:hover {
+    color: #ffffff;
+  }
+</style>

@@ -1,0 +1,286 @@
+---
+import { navSections, promptBuilderPath, sitePath } from '../lib/site';
+
+interface Props {
+  path: string;
+  theme?: 'dark' | 'light';
+}
+
+const { path, theme = 'light' } = Astro.props;
+const current = (target: string) => (path === target ? 'page' : undefined);
+---
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<header class:list={['site-header', theme === 'dark' ? 'is-dark' : 'is-light']} data-site-header>
+  <div class="container header-inner">
+    <a class="wordmark" href={sitePath('/')}>AGENTIC DESIGN</a>
+    <button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-mobile-toggle hidden>
+      菜单
+    </button>
+    <nav id="site-nav" aria-label="站点导航" data-site-nav>
+      <ul class="nav-list">
+        {navSections.map((section) => (
+          <li class="nav-group" data-nav-group={section.children.length > 0 ? '' : undefined}>
+            <a
+              class="nav-link"
+              href={sitePath(section.path)}
+              aria-current={current(section.path)}
+              data-section-active={section.path !== '/' && path.startsWith(section.path) ? '' : undefined}
+              data-nav-topic={section.children.length > 0 ? '' : undefined}
+            >
+              {section.title}
+            </a>
+            {section.children.length > 0 && (
+              <ul class="nav-panel" id={`nav-${section.id}`} hidden>
+                {section.children.map((item) => (
+                  <li>
+                    <a
+                      href={sitePath(item.path)}
+                      aria-current={path === item.path ? 'page' : undefined}
+                    >
+                      <span>{item.navTitle ?? item.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+        <li class="nav-mobile-cta">
+          <a class="nav-link" href={sitePath(promptBuilderPath)} aria-current={current(promptBuilderPath)}>
+            提示词生成器
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a
+        class:list={['navy-btn', theme === 'dark' ? 'navy-btn-glass' : 'navy-btn-dark']}
+        href={sitePath(promptBuilderPath)}
+        aria-current={current(promptBuilderPath)}
+      >
+        提示词生成器
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { setupNavigation } from './navigation';
+
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  if (header) setupNavigation(header);
+</script>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 30;
+  }
+
+  .site-header.is-dark {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    background: transparent;
+    color: #ffffff;
+  }
+
+  .site-header.is-light {
+    border-bottom: 1px solid var(--hairline);
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--ink);
+  }
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    min-height: 4.25rem;
+    gap: 1rem;
+  }
+
+  .wordmark {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+    min-height: 2.5rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .is-dark .wordmark { color: #ffffff; }
+  .is-light .wordmark { color: var(--ink); }
+
+  .header-actions {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-list, .nav-panel {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.15rem, 1vw, 0.75rem);
+    white-space: nowrap;
+  }
+
+  .nav-group { position: relative; }
+  .nav-mobile-cta { display: none; }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding-inline: 0.7rem;
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.16s ease-out, color 0.16s ease-out;
+  }
+
+  .is-dark .nav-link { color: rgba(255, 255, 255, 0.84); }
+  .is-dark .nav-link:hover,
+  .is-dark .nav-link[aria-expanded='true'],
+  .is-dark .nav-link[aria-current='page'],
+  .is-dark .nav-link[data-section-active] {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .is-light .nav-link { color: var(--ink-muted); }
+  .is-light .nav-link:hover,
+  .is-light .nav-link[aria-expanded='true'] {
+    color: var(--ink);
+    background: var(--surface-tint);
+  }
+  .is-light .nav-link[aria-current='page'],
+  .is-light .nav-link[data-section-active] {
+    color: var(--ultramarine);
+  }
+
+  .nav-panel {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    left: 0;
+    min-width: 14.5rem;
+    max-height: min(65dvh, 24rem);
+    overflow-y: auto;
+    padding: 0.4rem;
+    border: 1px solid var(--hairline);
+    border-radius: 0.5rem;
+    background: #ffffff;
+    box-shadow: 0 12px 32px rgba(7, 11, 34, 0.14);
+    white-space: normal;
+    animation: nav-reveal 0.16s ease-out;
+  }
+
+  .nav-panel a {
+    display: flex;
+    align-items: center;
+    min-height: 2.4rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: var(--radius);
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .nav-panel a:hover {
+    background: var(--surface-tint);
+    color: var(--ultramarine);
+  }
+
+  .nav-panel a[aria-current='page'] {
+    background: var(--surface-lavender);
+    color: var(--ultramarine);
+  }
+
+  .mobile-toggle {
+    display: none;
+    min-width: 2.75rem;
+    min-height: 2.5rem;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .is-dark .mobile-toggle { color: #ffffff; border-color: rgba(255, 255, 255, 0.22); }
+  .is-light .mobile-toggle { color: var(--ink); border-color: var(--hairline); }
+
+  @keyframes nav-reveal {
+    from { opacity: 0; transform: translateY(-0.2rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (width < 56rem) {
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      min-height: 3.75rem;
+      gap: 0.25rem 0.75rem;
+    }
+
+    .header-actions { display: none; }
+    .nav-mobile-cta { display: block; }
+    .mobile-toggle { display: inline-flex; align-items: center; justify-content: center; margin-left: auto; }
+
+    nav {
+      width: 100%;
+      padding: 0.5rem 0 0.85rem;
+    }
+
+    .is-dark nav {
+      background: var(--navy-deep);
+      border-radius: 0.5rem;
+      padding: 0.65rem;
+      margin-bottom: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    [data-nav-ready]:not([data-mobile-open]) nav { display: none; }
+    .nav-list { display: block; white-space: normal; }
+
+    .nav-panel {
+      position: static;
+      min-width: 0;
+      max-height: none;
+      margin: 0.15rem 0 0.45rem 0.75rem;
+      padding: 0 0 0 0.5rem;
+      border: 0;
+      border-left: 1px solid var(--hairline);
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .is-dark .nav-panel {
+      border-left-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .is-dark .nav-panel a {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .is-dark .nav-panel a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+  }
+</style>

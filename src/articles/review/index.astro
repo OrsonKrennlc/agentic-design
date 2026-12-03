@@ -1,0 +1,89 @@
+---
+import ArticleSection from '@/components/article/ArticleSection.astro';
+import ArticleTable from '@/components/article/ArticleTable.astro';
+import CodeBlock from '@/components/article/CodeBlock.astro';
+import Figure from '@/components/article/Figure.astro';
+import { sitePath, tutorialHref } from '@/lib/site';
+import modalReview from './images/task-modal-review.png';
+import { sections } from './meta';
+
+const nextHref = tutorialHref('workflows/author-skills');
+const reviewBrief = `使用 web-interaction-spec，对当前原型做对抗性审查。
+
+PRD：task-manager.md
+当前原型：[粘贴目标模块或页面节点链接]
+范围：概览页与任务管理模块（含列表、筛选、新建、编辑与删除确认）
+
+要求：
+1. 原型和说明板保持只读，只交付审查报告；如果我后续指定写回，再另建 Review Notes 画板。
+2. 优先核对组件库引用是否完整，再逐条检查 PRD 规则、空态、报错位置与跨模块跳转。
+3. 已证实的问题附 PRD 条目、Figma 节点和触发步骤。待确认事项和设计建议各自单列。说明实际核对了哪些页面和状态。`;
+
+const fixBrief = `按 task-manager.md §5.2 修正指定的「新建任务 / 校验失败」画板和相邻 Interaction。
+1. 漏选负责人后点击「保存」，在负责人字段旁显示「请选择负责人」。
+2. 保留已填的任务名称、默认状态和备注，弹窗继续打开。
+3. 改好后重读这张画板，附上画板链接和检查结果。`;
+---
+
+<p>原型和说明准备好后，先固定要审查的 PRD 版本和 Figma 节点。新开对话，用 <code>web-interaction-spec</code> 从需求逐条核对。</p>
+
+<ArticleSection heading={sections.fresh} eyebrow="01">
+  <p>给新对话定稿 PRD、当前原型和要检查的模块。请它先写出每条验收条件，再查画板。比如从「概览」点「待开始」，打开的列表应只有 T004 和 T001，搜索框应为空。</p>
+</ArticleSection>
+
+<ArticleSection heading={sections.triage} eyebrow="02">
+  <p>示例里，漏选负责人后点击「保存」，修正前只出现顶部的「请检查表单」。PRD 第 5.2 节要求在负责人字段旁显示「请选择负责人」。这条意见能给出复现步骤，也能明确改哪张画板。</p>
+  <Figure
+    image={modalReview}
+    alt="Figma 审查前后对比。左图用红框圈出右上角的「请检查表单」，右图用红框圈出负责人字段旁的「请选择负责人」。"
+    caption="两张图都漏选了负责人。修正后，提示移到负责人字段旁，任务名称和备注继续保留。"
+  />
+
+  <ArticleTable label="审查问题的三类分级">
+    <thead>
+      <tr>
+        <th scope="col">分类</th>
+        <th scope="col">判定门槛</th>
+        <th scope="col">设计师怎么处理</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">已证实问题</th>
+        <td>必须能同时指出 PRD 原文条目、具体画面状态和触发路径（如「点待开始卡片进列表没清空搜索框」）</td>
+        <td>确认修改范围后，修改相关画板与说明</td>
+      </tr>
+      <tr>
+        <th scope="row">待确认事项</th>
+        <td>PRD 没展开写，或者当前依据存在两个版本冲突</td>
+        <td>请产品经理确认，定稿后更新需求和说明板</td>
+      </tr>
+      <tr>
+        <th scope="row">设计建议</th>
+        <td>当前方案符合 PRD，仍有体验上的改进空间</td>
+        <td>由设计师决定是否采纳</td>
+      </tr>
+    </tbody>
+  </ArticleTable>
+
+  <p>只审查时交付文字报告，原型和说明板保持只读。需要把结果留在 Figma 时，在同一 Page 的模块 Section 外指定一块 <code>Review Notes</code>，用它记录已证实的差异和待确认项。</p>
+</ArticleSection>
+
+<ArticleSection heading={sections.verify} eyebrow="03">
+  <p>不管是审查原型还是验收 Agent 刚交稿的画板，最后自己打开 Figma 按这五项看一遍：</p>
+  <ol>
+    <li>原型、说明和审查记录的链接各自指向指定位置。</li>
+    <li>画布上的文字都能直接编辑，没有裁切、换行错乱或图层遮挡。</li>
+    <li>状态与逻辑自洽，比如删除最后一条任务后是否切到「暂无任务」，编辑取消是否保留原筛选条件。</li>
+    <li>打开实例检查主组件和文字样式的引用。</li>
+    <li>每条已证实问题都能对回 PRD 条目和 Figma 节点。修正后打开当前版本，再按原步骤复核。</li>
+  </ol>
+  <p>接口超时、浏览器焦点和数据入库要在联调环境实测。静态画板只能用于核对设计规则。</p>
+</ArticleSection>
+
+<ArticleSection heading={sections.briefs} eyebrow="04">
+  <p>先复制只读审查指令。确认问题和作业范围后，再用第二段修正对应状态。通用版本在<a href={sitePath('/toolkit/templates/')}>标准模板库</a>。</p>
+  <CodeBlock title="原型对抗性审查指令" value={reviewBrief} wrap dark />
+  <CodeBlock title="局部修正指令示例" value={fixBrief} wrap />
+  <p><a class="navy-link-arrow" href={nextHref}>进阶：把团队设计规矩写成 Skill</a></p>
+</ArticleSection>

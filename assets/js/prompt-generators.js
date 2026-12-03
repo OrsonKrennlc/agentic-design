@@ -18,14 +18,14 @@
   const dependencies = {
     one: ["prd", "library", "wap", "reference", "layoutCustom"],
     two: ["prd", "library", "wap", "reference", "layoutCustom", "scope", "target", "plan"],
-    three: ["prd", "result", "specReference", "plan"]
+    three: ["prd", "result", "specReference"]
   };
   const labels = {one: "复制全局规划提示词", two: "复制模块 UX 提示词", three: "复制说明与审查提示词"};
   const stageNames = {one: "第一阶段", two: "第二阶段", three: "第三阶段"};
   const readyHelp = {
-    one: "复制后交给 Agent；先审阅全局规划，确认后再开画。",
-    two: "在计划已确认的前提下执行，可更换模块重复使用。",
-    three: "按成果链接定位当前模块，写说明并独立审查。"
+    one: "先请 Agent 给出规划，确认后再制作。",
+    two: "每次制作一个模块。换模块时更新名称和作业区链接。",
+    three: "做独立审查时，把这段提示词和 PRD 发到新对话。"
   };
   const validated = [...new Set(Object.values(dependencies).flat())];
   const value = key => inputs[key].value.trim();
@@ -96,14 +96,14 @@
 
 ${materials(true)}${designPreferences()}
 
-Figma 只读。交付各模块的画面清单与预计张数、组件方案、制作顺序和待确认问题。等我确认计划后再制作。`;
+Figma 保持只读。请列出各模块的页面、关键状态和预计画板数，写清跨模块跳转后的默认条件。列出拟用组件、已找到或待核实的引用、制作顺序及会影响设计的待确认问题。等我确认规划后再制作。`;
   }
   function stageTwo() {
     return `${versionCheck(["web-prototype-design"])}
 
 使用 web-prototype-design，按已确认的全局规划制作本轮模块的可编辑 UX，为每个完整页面配空白 Interaction 画板。
 
-设计系统已有控件必须使用原生实例，保留组件引用；不得自行新建主组件或画替代控件。缺失、不可引用或无法核实时，暂停受影响部分并询问我。
+每种控件先在作业区插入一个原生实例，核对主组件来源，再批量复用。找不到或无法引用组件时，暂停受影响的位置，告诉我缺什么。
 
 ${materials(true)}
 - 本轮模块：${source("scope", "【本轮制作模块】")}
@@ -111,28 +111,32 @@ ${materials(true)}
 
 ${planContext()}${designPreferences()}
 
-本轮只在目标位置写入。交付成果链接、页面与状态清单、检查结果和待确认问题。`;
+本轮只在目标位置写入。每张完整页面右侧紧贴一块宽 1200 px、与页面等高的纯黑 Interaction 画板。说明板右侧到下一页、以及两行之间各留 200 px。
+
+交付时给出成果链接、覆盖的状态和组件引用检查结果。待确认的问题单列。`;
   }
   function stageThree() {
     const reference = value("specReference")
       ? `\n- 交互说明参考样例（只读）：${source("specReference", "")}`
       : "";
     const repair = inputs.repair.checked
-      ? "允许同步修正本轮模块内依据明确的原型问题。"
+      ? "只修正本模块内有明确依据的问题。需要业务决定时先问我，修改后复核对应状态。"
       : "UX 原型保持只读。";
+    const plan = value("planMode") === "provided" && value("plan")
+      ? `\n- 已确认的规划（用于了解模块关系）：${source("plan", "")}`
+      : "";
     return `${versionCheck(["web-interaction-spec"])}
 
-使用 web-interaction-spec，对本轮模块做独立的对抗性审查。在对应 Interaction 写交互说明，在模块 Section 外另建审查画布。
+使用 web-interaction-spec。先根据当前 PRD 和原型独立核对规则，再编写交互说明。已证实的问题附 PRD 条目、Figma 节点和触发步骤。冲突处写明预期和画面现状。
 
 ${materials(false)}
-- 本轮 UX 成果：${source("result", "【当前模块 UX 成果链接】")}${reference}
+- 本轮 UX 成果：${source("result", "【当前模块 UX 成果链接】")}${reference}${plan}
 
-${planContext()}
 ${language()}
 
-${repair}
+${repair} 把说明写入对应的 Interaction 画板，把审查结论写入同一 Page 上模块 Section 外的 Review Notes。Figma 连接只读时，在对话里交付可复制的说明与审查结论。
 
-交付说明与审查画布的链接、问题清单和实际检查范围。`;
+给出实际检查范围、问题清单，以及已写入的说明板和审查画板链接。`;
   }
   function render() {
     const canUseWap = Boolean(value("wap")) && !error("wap");

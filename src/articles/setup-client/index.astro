@@ -1,0 +1,113 @@
+---
+import ArticleSection from '@/components/article/ArticleSection.astro';
+import ArticleTable from '@/components/article/ArticleTable.astro';
+import CodeBlock from '@/components/article/CodeBlock.astro';
+import { sitePath, tutorialHref } from '@/lib/site';
+import figwrightJson from '../../../examples/mcp/figwright.json?raw';
+import figmaRemote from '../../../examples/mcp/figma-remote.codex.toml?raw';
+import { sections } from './meta';
+
+const installHref = tutorialHref('start/install-skills');
+const pingPrompt = `请检查当前是否已经连上 Figma：
+读取我正打开的文件名和选中的图层名称，并列出可用的读取或写入能力。
+这轮只做连通确认，不要修改画布上的任何内容。`;
+---
+
+<p>先想清楚你要交付什么。读 PRD、列页面清单或写文字草稿，可以从对话和附件开始。需要读取节点或把内容写回 Figma 时，再为当前客户端配置连接。</p>
+
+<ArticleSection heading={sections.clients} eyebrow="01">
+  <ArticleTable label="客户端类型与适用场景">
+    <thead>
+      <tr>
+        <th scope="col">客户端类型</th>
+        <th scope="col">代表工具</th>
+        <th scope="col">推荐 Figma 连接方式</th>
+        <th scope="col">更适合做什么</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">对话窗口型</th>
+        <td>ChatGPT 桌面 / 网页、Claude、WorkBuddy</td>
+        <td>官方原生插件 / 连接器，或 WorkBuddy 接本地 Figwright</td>
+        <td>读 PRD、列全局 UX 规划、写文字版说明、做原型审查</td>
+      </tr>
+      <tr>
+        <th scope="row">本地工作区型</th>
+        <td>Antigravity、Cursor、TRAE、Claude Code</td>
+        <td>本地 Figwright 或官方插件</td>
+        <td>连续读写 Figma 画布、批量管理本地 Skill、顺手出网页预览</td>
+      </tr>
+    </tbody>
+  </ArticleTable>
+
+  <p>内部 PRD 和设计稿应放在团队允许的工作端。第一次连接时，用一份脱敏的练习文件。</p>
+</ArticleSection>
+
+<ArticleSection heading={sections.routes} eyebrow="02">
+  <ArticleTable label="Figma 官方连接与 Figwright 对比">
+    <thead>
+      <tr>
+        <th scope="col">方案</th>
+        <th scope="col">读写能力</th>
+        <th scope="col">对 Figma 账号的要求</th>
+        <th scope="col">特点与限制</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Figma 官方 MCP</th>
+        <td>远程 MCP 可读取设计上下文。写入取决于客户端工具和文件权限。</td>
+        <td>写入正式文件通常需要对应的编辑权限与席位</td>
+        <td>网页 OAuth 登录即用，免配本地环境，仅覆盖官方支持的客户端</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="https://github.com/awdr74100/figwright">Figwright</a>（社区开源）</th>
+        <td>完整读写画布，支持导出截图与多文件切换</td>
+        <td>Free / Pro / Enterprise 账号都能用</td>
+        <td>通过 Figma 桌面开发插件与本机通信，设计稿不经过第三方中转</td>
+      </tr>
+    </tbody>
+  </ArticleTable>
+
+  <p>只想把流程草稿转成 FigJam 时，可以用 <a href="#connect-chatgpt">ChatGPT 里的 Figma 应用</a>。需要在现有 Figma Design 文件里写说明板时，选<a href="#connect-official-mcp">官方远程 MCP</a>或<a href="#setup-figwright">本地 Figwright</a>。</p>
+</ArticleSection>
+
+<ArticleSection heading={sections.official} eyebrow="03">
+  <h3 id="connect-chatgpt">在 ChatGPT 里用 Figma</h3>
+  <ol>
+    <li>在 ChatGPT 的设置中打开 <strong>Plugins</strong>，搜索 Figma。按界面提示安装并连接。</li>
+    <li>如需授权，登录有文件访问权限的 Figma 账号，核对授权范围。看不到插件时，先检查当前账号和工作区是否开放。</li>
+    <li>在新对话里输入 <code>@Figma</code>，试着把一份脱敏 PRD 变成 FigJam 流程图，再在 Figma 里打开结果。</li>
+  </ol>
+  <p>从对话生成的 FigJam 文件在认领前可通过链接访问。先用练习材料，认领到草稿后再继续编辑。<a href="https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt">ChatGPT 连接说明</a> · <a href="https://help.figma.com/hc/en-us/articles/35326636109975-Use-ChatGPT-with-Figma">Figma 使用说明</a></p>
+
+  <h3 id="connect-official-mcp">配置官方远程 MCP</h3>
+  <p>在 Codex、Claude Code 等受支持的客户端里，优先安装 Figma 官方插件。需要手动配置时，可按客户端文档填入远程地址，再按提示登录。<a href="https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/">Figma 官方 MCP 安装步骤</a></p>
+  <CodeBlock title="figma-remote.codex.toml" value={figmaRemote.trim()} />
+</ArticleSection>
+
+<ArticleSection heading={sections.figwright} eyebrow="04">
+  <ol>
+    <li>安装 Figma 桌面端和满足 Figwright 要求的 Node.js。用 <code>node -v</code> 查看版本。</li>
+    <li>把以下 MCP 配置加入客户端。Codex 的 TOML 配置在<a href={sitePath('/toolkit/examples/')}>示例包</a>里。</li>
+    <li>从 <a href="https://github.com/awdr74100/figwright/releases/latest">Figwright Releases</a> 下载插件包并解压。打开练习文件，在 Figma 的 <strong>Plugins → Development → Import plugin from manifest…</strong> 选择 <code>manifest.json</code>，再从 Development 菜单启动 Figwright。</li>
+  </ol>
+
+  <CodeBlock title="figwright.json" value={figwrightJson.trim()} />
+
+  <h3 id="connect-workbuddy">在 WorkBuddy 里启用 Figwright</h3>
+  <ol>
+    <li>在桌面端打开 <strong>专家·技能·连接器 → 连接器 → 自定义连接器</strong>，加入本地 Figwright MCP。命令填 <code>npx</code>，参数依次填 <code>-y</code> 和 <code>@figwright/mcp@latest</code>。</li>
+    <li>回到连接器列表，按客户端提示信任并启用 Figwright。新建任务时，在输入框的连接器菜单中确认它已打开。</li>
+    <li>回到 Figma Design 模式，确认插件面板显示 <strong>Connected</strong>，再做下方的连通测试。</li>
+  </ol>
+  <p>收起 Figma 插件面板时，可以选 <strong>Run in background</strong> 让连接继续工作。<a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector">WorkBuddy 连接器说明</a></p>
+</ArticleSection>
+
+<ArticleSection heading={sections.verify} eyebrow="05">
+  <p>在练习文件里选一个节点，再到新对话中发下面的指令。对一下返回的文件名和选区名称。</p>
+  <CodeBlock title="连通性测试指令" value={pingPrompt} wrap />
+  <p>如果插件一直显示 <code>Waiting</code>，先确认客户端里的连接器已启用。遇到 <code>npx</code> 找不到时，可以用 <code>which npx</code> 获取完整路径，再填回配置。</p>
+  <p><a class="navy-link-arrow" href={installHref}>下一步：安装与更新技能包</a></p>
+</ArticleSection>

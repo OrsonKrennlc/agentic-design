@@ -1,0 +1,288 @@
+import process from 'node:process';
+import { expect, test } from '@playwright/test';
+
+test('all Sitemap routes return 200, reload cleanly, and downloads keep their paths', async ({ page, request }) => {
+  const routes = [
+    { path: './', heading: /让 Agent 分担 UI\/UX 重复工作/ },
+    { path: 'start/', heading: /十分钟搭好 Agent 环境/ },
+    { path: 'start/mental-model/', heading: 'Agent 心智模型' },
+    { path: 'start/setup-client/', heading: '选择客户端与连接 Figma' },
+    { path: 'start/install-skills/', heading: '安装与更新技能包' },
+    { path: 'start/first-run/', heading: '10 分钟首跑演练' },
+    { path: 'workflows/', heading: /按产研步骤跑通 UI\/UX 工作流/ },
+    { path: 'workflows/prepare-assets/', heading: '喂料规范：整理 PRD 与 Figma 文件' },
+    { path: 'workflows/ux-planning/', heading: '阶段一：需求拆解与全局 UX 规划' },
+    { path: 'workflows/prototype/', heading: '阶段二：基于组件库的原型拼装' },
+    { path: 'workflows/interaction-spec/', heading: '阶段三：交互说明编写与状态补全' },
+    { path: 'workflows/review/', heading: '阶段四：对抗性原型审查与验收' },
+    { path: 'workflows/author-skills/', heading: '进阶：编写团队专属 Skill' },
+    { path: 'patterns/', heading: /设计 Agent 产品界面/ },
+    { path: 'patterns/workspace-layout/', heading: '空间架构：画布 + 副驾驶 + 后台任务' },
+    { path: 'patterns/human-in-the-loop/', heading: '可控性：意图澄清、高危确认与回滚' },
+    { path: 'patterns/trust-and-errors/', heading: '过程反馈与信任校准' },
+    { path: 'toolkit/', heading: /常用工具与 Toolkit/ },
+    { path: 'toolkit/prompt-builder/', heading: '提示词生成器' },
+    { path: 'toolkit/skills/', heading: '技能包清单与下载' },
+    { path: 'toolkit/templates/', heading: '标准模板库' },
+    { path: 'toolkit/examples/', heading: '实战示例包' },
+    { path: 'toolkit/troubleshooting/', heading: '避坑与翻车急救' },
+    { path: 'about/', heading: /面向 UI\/UX 设计师的 Agent 手册/ },
+    { path: 'about/changelog/', heading: '更新日志' },
+    { path: 'about/contributing/', heading: '参与贡献' },
+  ];
+
+  for (const { path, heading } of routes) {
+    expect((await page.goto(path))?.status()).toBe(200);
+    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
+    expect((await page.reload())?.status()).toBe(200);
+  }
+
+  const zip = await request.get('dist/flat/web-interaction-spec.zip');
+  await expect(zip).toBeOK();
+  expect((await zip.body()).subarray(0, 4).toString('hex')).toBe('504b0304');
+  await expect(await request.get('examples/mcp/figwright.json')).toBeOK();
+
+  expect((await page.goto('missing-page/'))?.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1, name: '页面未找到' })).toBeVisible();
+  await page.getByRole('link', { name: '返回主页' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: /让 Agent 分担 UI\/UX 重复工作/ })).toBeVisible();
+});
+
+test('published bookmarks open the relevant sections in the new guides', async ({ page }) => {
+  const bookmarks = [
+    ['docs/agent_intro.html#划清参考区和作业区', 'workflows/prepare-assets/#readonly-vs-writable'],
+    ['docs/platforms.html#workbuddy', 'start/install-skills/#workbuddy'],
+    ['docs/figma.html#3-方案二figwright推荐社区方案', 'start/setup-client/#setup-figwright'],
+    ['docs/chatgpt_figma.html#2-安装原生-figma-插件', 'start/setup-client/#connect-chatgpt'],
+    ['docs/workbuddy_figwright.html#3-在-workbuddy-中信任并启用-mcp', 'start/setup-client/#connect-workbuddy'],
+    ['docs/usage.html#pg-stage-two', 'toolkit/prompt-builder/#pg-stage-two'],
+    ['docs/usage.html#section', 'toolkit/templates/#tv-spec'],
+    ['CONTRIBUTING.html#维护文档网站', 'about/contributing/#website-release'],
+    ['prompt-generator/#pg-stage-three', 'toolkit/prompt-builder/#pg-stage-three'],
+  ] as const;
+
+  for (const [oldUrl, newUrl] of bookmarks) {
+    await page.goto(oldUrl);
+    await expect(page).toHaveURL(newUrl);
+    await expect(page.locator(':target')).toBeVisible();
+  }
+
+  await page.goto('docs/chatgpt_figma.html#unknown');
+  await expect(page).toHaveURL('start/setup-client/#connect-chatgpt');
+});
+
+test('pattern comparisons are readable at a narrow viewport', async ({ page }) => {
+  const patterns = [
+    ['workspace-layout', '改任务表单时，画布还能不能用'],
+    ['human-in-the-loop', '确认批量写入前，用户需要知道什么'],
+    ['trust-and-errors', 'Figma 写入失败后，读者能做什么'],
+  ];
+  await page.setViewportSize({ width: 320, height: 720 });
+
+  for (const [slug, caption] of patterns) {
+    await page.goto(`patterns/${slug}/`);
+    const comparison = page.locator('figure').filter({ has: page.locator('figcaption', { hasText: caption }) });
+    await expect(comparison).toBeVisible();
+    await expect(comparison.getByText('正例', { exact: true })).toBeVisible();
+    await expect(comparison.getByText('反例', { exact: true })).toBeVisible();
+    await expect(comparison.getByRole('button')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }
+});
+
+test('desktop navigation exposes the 5 Sitemap sections and prompt builder CTA', async ({ page }) => {
+  await page.goto('start/mental-model/');
+  const header = page.getByRole('banner');
+  const nav = header.getByRole('navigation', { name: '站点导航' });
+  const wordmark = header.getByRole('link', { name: 'AGENTIC DESIGN' });
+  await expect(wordmark).toBeVisible();
+
+  for (const width of [960, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const navBounds = (await nav.boundingBox())!;
+    const brandBounds = (await wordmark.boundingBox())!;
+    expect(brandBounds.x + brandBounds.width).toBeLessThanOrEqual(navBounds.x);
+  }
+
+  await expect(nav.locator('> ul > li.nav-group > a.nav-link')).toHaveText(['入门', '实战工作流', '设计模式', '工具箱', '关于']);
+  await header.locator('.header-actions').getByRole('link', { name: '提示词生成器', exact: true }).click();
+  await expect(page).toHaveURL(/\/toolkit\/prompt-builder\/$/);
+});
+
+test('desktop hover keeps dropdown open and Escape closes it', async ({ page }) => {
+  await page.goto('./');
+  const nav = page.getByRole('navigation', { name: '站点导航' });
+  const startLink = nav.getByRole('link', { name: '入门', exact: true });
+  const workflowsLink = nav.getByRole('link', { name: '实战工作流', exact: true });
+  const panel = nav.locator('#nav-start');
+  const firstChild = panel.getByRole('link', { name: '心智模型', exact: true });
+
+  await startLink.hover();
+  await expect(startLink).toHaveAttribute('aria-expanded', 'true');
+  await expect(firstChild).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(startLink).toHaveAttribute('aria-expanded', 'false');
+  await expect(firstChild).toBeHidden();
+
+  await workflowsLink.hover();
+  await expect(workflowsLink).toHaveAttribute('aria-expanded', 'true');
+  await workflowsLink.click();
+  await expect(page).toHaveURL(/\/workflows\/$/);
+});
+
+test('keyboard users can open dropdowns with ArrowDown and restore focus with Escape', async ({ page, browserName }) => {
+  const tab = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
+  await page.goto('./');
+  await page.keyboard.press(tab);
+  await expect(page.getByRole('link', { name: '跳到主要内容' })).toBeFocused();
+
+  const nav = page.getByRole('navigation', { name: '站点导航' });
+  const startLink = nav.getByRole('link', { name: '入门', exact: true });
+  await startLink.focus();
+  await expect(startLink).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('ArrowDown');
+  await expect(nav.locator('#nav-start').getByRole('link', { name: '心智模型', exact: true })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(startLink).toBeFocused();
+  await expect(startLink).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('prompt builder validates, previews and copies all 3 workflow stages', async ({ page, browserName }) => {
+  if (browserName === 'chromium') await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('toolkit/prompt-builder/');
+  const workbench = page.locator('[data-prompt-workbench]');
+  const copyPlan = workbench.getByRole('button', { name: '复制全局规划提示词' });
+  const copyPrototype = workbench.getByRole('button', { name: '复制模块 UX 提示词' });
+  const copyReview = workbench.getByRole('button', { name: '复制说明与审查提示词' });
+  const library = workbench.getByLabel(/^组件库链接/);
+
+  await expect(copyPlan).toBeDisabled();
+  await workbench.getByLabel(/^完整 PRD/).fill('task-manager.md');
+  await library.fill('https://example.com/design');
+  await library.blur();
+  await expect(library).toHaveAttribute('aria-invalid', 'true');
+  await expect(copyPlan).toBeDisabled();
+
+  await library.fill('https://www.figma.com/design/demo/Library?node-id=0-1');
+  await expect(copyPlan).toBeEnabled();
+  const prompt = await workbench.locator('[data-output="one"]').inputValue();
+  expect(prompt).toContain('task-manager.md');
+  expect(prompt).toContain('https://www.figma.com/design/demo/Library?node-id=0-1');
+  expect(prompt).toContain('Figma 保持只读');
+  if (browserName === 'chromium') {
+    await copyPlan.click();
+    await expect(workbench.getByRole('status')).toContainText('已复制第一阶段提示词');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(prompt);
+  }
+
+  await workbench.getByLabel(/^这次制作的模块/).fill('任务管理');
+  await workbench.getByLabel(/^UX 放在哪里/).fill('https://www.figma.com/design/demo/Practice?node-id=1-2');
+  await workbench.getByLabel('已确认的全局规划').selectOption('provided');
+  await expect(copyPrototype).toBeDisabled();
+  await workbench.getByLabel(/^规划位置或已确认内容/).fill('先做任务管理列表和新建弹窗');
+  await expect(copyPrototype).toBeEnabled();
+  const prototype = await workbench.locator('[data-output="two"]').inputValue();
+  expect(prototype).toContain('空白');
+  expect(prototype).toContain('1200 px');
+  expect(prototype).toContain('先做任务管理列表和新建弹窗');
+
+  await workbench.getByLabel(/^规划位置或已确认内容/).clear();
+  await workbench.getByLabel(/^要写说明的 UX 链接/).fill('https://www.figma.com/design/demo/Practice?node-id=1-3');
+  await expect(copyReview).toBeEnabled();
+  const review = workbench.locator('[data-output="three"]');
+  await expect(review).toHaveValue(/UX 原型保持只读.*Review Notes/);
+  await workbench.getByText('说明样例和其他选项').click();
+  await workbench.getByLabel(/^同时修改已查明的原型问题/).check();
+  await expect(review).toHaveValue(/只修正本模块内有明确依据的问题/);
+});
+
+test('homepage shows Navy mosaic pathways, workflow directory, and skill downloads', async ({ page }) => {
+  await page.goto('./');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('link', { name: '从入门开始' })).toHaveAttribute('href', /\/start\/$/);
+  await expect(main.locator('.pathway-mosaic > a')).toHaveCount(3);
+  await expect(main.getByRole('link', { name: '下载 Web 原型设计 标准 ZIP' })).toHaveAttribute('href', /\/dist\/web-prototype-design\.zip$/);
+  await expect(main.getByRole('link', { name: '下载 TV 端交互说明 Flat ZIP' })).toHaveAttribute('href', /\/dist\/flat\/tvos-interaction-spec\.zip$/);
+  await expect(main.getByRole('button', { name: '复制安装提示词' })).toBeVisible();
+});
+
+test('P0 baseline examples, templates, chapter nav, and working areas diagram load properly', async ({ page, browserName }) => {
+  if (browserName === 'chromium') await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+
+  await page.goto('toolkit/examples/');
+  await expect(page.getByText('轻量任务管理后台 PRD')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'figwright.json', exact: true })).toBeVisible();
+  const prd = await page.request.get('examples/prd/task-manager.md');
+  await expect(prd).toBeOK();
+  expect(await prd.text()).toContain('点击“保存”时校验');
+
+  await page.goto('toolkit/templates/');
+  const copyBrief = page.getByRole('button', { name: '复制design-brief-template.txt' });
+  await expect(copyBrief).toBeVisible();
+  if (browserName === 'chromium') {
+    await copyBrief.click();
+    await expect(page.getByRole('button', { name: '已复制design-brief-template.txt' })).toBeVisible();
+  }
+
+  await page.goto('workflows/prepare-assets/');
+  const figure = page.getByRole('img', { name: /只读参考区/ });
+  await figure.scrollIntoViewIfNeeded();
+  await expect.poll(() => figure.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+
+  await page.locator('[rel="next"]').click();
+  await expect(page).toHaveURL(/\/workflows\/ux-planning\/$/);
+  await page.locator('[rel="prev"]').click();
+  await expect(page).toHaveURL(/\/workflows\/prepare-assets\/$/);
+
+  for (const [path, alt] of [
+    ['prototype', /两个新建任务状态/],
+    ['interaction-spec', /紧贴右侧黑色 Interaction/],
+    ['review', /Figma 审查前后对比/],
+  ] as const) {
+    await page.goto(`workflows/${path}/`);
+    const screenshot = page.getByRole('img', { name: alt });
+    await screenshot.scrollIntoViewIfNeeded();
+    await expect.poll(() => screenshot.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+});
+
+test.describe('phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('mobile drawer, wide table scroll, and zero horizontal overflow', async ({ page }) => {
+    await page.goto('./');
+    const nav = page.getByRole('navigation', { name: '站点导航' });
+    const menu = page.getByRole('button', { name: '菜单' });
+    await expect(nav).toBeHidden();
+    await menu.tap();
+    await expect(nav).toBeVisible();
+    await nav.getByRole('link', { name: '实战工作流', exact: true }).tap();
+    await expect(page).toHaveURL(/\/workflows\/$/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+
+    await page.goto('start/install-skills/');
+    const table = page.getByRole('region', { name: '各平台安装方式速览' });
+    await expect(table).toBeVisible();
+    expect(await table.evaluate((el) => el.scrollWidth)).toBeGreaterThan(await table.evaluate((el) => el.clientWidth));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  });
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ viewport: { width: 320, height: 720 }, javaScriptEnabled: false });
+
+  test('core sections remain reachable at 320px without JS', async ({ page }) => {
+    await page.goto('./');
+    const nav = page.getByRole('navigation', { name: '站点导航' });
+    await expect(nav.getByRole('link', { name: '入门' })).toBeVisible();
+    await page.getByRole('main').getByRole('link', { name: '从入门开始' }).click();
+    await expect(page).toHaveURL(/\/start\/$/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+
+  test('old document URLs open the new guide without JS', async ({ page }) => {
+    await page.goto('docs/platforms.html');
+    await expect(page).toHaveURL('start/install-skills/');
+    await expect(page.getByRole('heading', { level: 1, name: '安装与更新技能包' })).toBeVisible();
+  });
+});

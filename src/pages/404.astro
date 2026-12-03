@@ -1,0 +1,30 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { sitePath } from '../lib/site';
+---
+
+<SiteLayout title="页面未找到" description="请求的页面不存在。" path="/404.html" headerTheme="light" noIndex>
+  <section class="container navy-section">
+    <div class="navy-rail">
+      <div class="navy-rail-aside">
+        <p class="navy-eyebrow">/// 404</p>
+      </div>
+      <div class="navy-rail-main">
+        <h1>页面未找到</h1>
+        <p class="lead">这个地址没有对应的页面。你可以回到主页，或从下面几个入口继续。</p>
+        <div class="recovery">
+          <a class="navy-btn navy-btn-dark" href={sitePath('/')}>返回主页</a>
+          <a class="navy-link-arrow" href={sitePath('/start/')}>入门路径</a>
+          <a class="navy-link-arrow" href={sitePath('/workflows/')}>实战工作流</a>
+          <a class="navy-link-arrow" href={sitePath('/toolkit/prompt-builder/')}>提示词生成器</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  h1 { margin: 0; font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem); }
+  .lead { margin: 0.85rem 0 0; color: var(--ink-muted); }
+  .recovery { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; margin-top: 1.75rem; }
+</style>

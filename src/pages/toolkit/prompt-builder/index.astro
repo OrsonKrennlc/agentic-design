@@ -1,0 +1,58 @@
+---
+import workflow from '../../../../_data/web_workflow.json';
+import form from '../../../../_includes/prompt-generator-form.html?raw';
+import '../../../../assets/css/prompt-generators.css';
+import '../../../styles/prompt-builder.css';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { promptBuilderPath, sitePath } from '../../../lib/site';
+---
+
+<SiteLayout title="提示词生成器" description="为 Web 原型规划、UX 制作和交互说明生成提示词。" path={promptBuilderPath} headerTheme="light">
+  <header class="tool-header">
+    <div class="container">
+      <div class="navy-rail">
+        <div class="navy-rail-aside">
+          <a class="back-link" href={sitePath('/toolkit/')}>← 工具箱</a>
+        </div>
+        <div class="navy-rail-main">
+          <p class="navy-eyebrow">/// TOOL · 01</p>
+          <h1>提示词生成器</h1>
+          <p class="tool-lead">先填完整 PRD。规划和制作还需要组件库链接，写说明与审查时则要填写当前原型链接。</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="container navy-section-tight">
+    <div class="navy-rail">
+      <div class="navy-rail-aside">
+        <p class="navy-eyebrow">/// WORKBENCH</p>
+        <p class="rail-note">提示词在当前浏览器生成。复制后，把它和需要的附件一起发给 Agent。</p>
+        <div class="rail-links">
+          <a class="navy-link-arrow" href={sitePath('/workflows/ux-planning/')}>阶段一：全局规划</a>
+          <a class="navy-link-arrow" href={sitePath('/workflows/prototype/')}>阶段二：原型拼装</a>
+          <a class="navy-link-arrow" href={sitePath('/workflows/interaction-spec/')}>阶段三：交互说明</a>
+          <a class="navy-link-arrow" href={sitePath('/workflows/review/')}>阶段四：对抗审查</a>
+          <a class="navy-link-arrow" href={sitePath('/toolkit/examples/')}>参考示例 PRD</a>
+        </div>
+      </div>
+      <div class="navy-rail-main">
+        <div class="prompt-workbench" id="web-prompt-generators" data-prompt-workbench data-workflow-version={workflow.version} set:html={form} />
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<script src="../../../../assets/js/prompt-generators.js"></script>
+
+<style>
+  .tool-header {
+    padding-block: clamp(2.5rem, 5vw, 3.75rem) clamp(1.75rem, 3.5vw, 2.5rem);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .back-link { display: inline-flex; align-items: center; min-height: 2.25rem; font-size: 0.875rem; color: var(--ink-muted); }
+  .tool-header h1 { margin: 0.55rem 0 0; font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem); }
+  .tool-lead { margin: 0.75rem 0 0; max-width: 42rem; color: var(--ink-muted); }
+  .rail-note { margin: 0.75rem 0 0; font-size: 0.8125rem; color: var(--ink-muted); line-height: 1.6; }
+  .rail-links { margin-top: 1.25rem; display: grid; gap: 0.25rem; }
+</style>

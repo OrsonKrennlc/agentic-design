@@ -1,0 +1,14 @@
+---
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="navy-table-wrap" role="region" aria-label={label} tabindex="0">
+  <table class="navy-table">
+    <caption class="sr-only">{label}</caption>
+    <slot />
+  </table>
+</div>

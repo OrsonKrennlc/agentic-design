@@ -73,21 +73,40 @@ Release 中的兼容包命名为 `<skill-name>-flat.zip`，其余标准包名称
 
 结构校验不代表五个平台安装已实测，静态截图也不代表运行产品已测试。记录实际通过的验证层级即可。
 
-## 维护文档网站
+## 开发新版教程站
 
-文档站使用 GitHub Pages 与 [Minimal](https://github.com/pages-themes/minimal) 主题，发布来源为 `main` 分支根目录。提交推送后，由 GitHub 自动构建和发布。
-
-- `index.md` 是网站首页，`README.md` 是 GitHub 仓库入口。调整技能或版本信息时，检查这两个入口是否一致。
-- 教程继续维护在 `docs/` 中。新页面需要包含带 `title` 的 YAML 头，再按需加入 `_config.yml` 的 `navigation`。
-- 文档之间保留 `.md` 相对链接，网站构建时由 `jekyll-relative-links` 转换为网页地址。下载链接使用 `dist/` 中的现有安装包。
-- `_layouts/default.html` 负责文档导航，`assets/css/style.scss` 在 Minimal 原样式上补充中文排版、响应式布局和表格滚动。
-- 技能源文件不参与网站渲染；首页中的技能名称链接到 GitHub 源文件。修改主题配置不会改变技能安装包。
-
-本地预览需要 Ruby 与 Bundler。在仓库根目录执行：
+Astro 站点使用 Node.js 24 和 npm。在仓库根目录运行：
 
 ```bash
-bundle install
-bundle exec jekyll serve
+npm ci
+npm run dev
 ```
 
-预览地址为 `http://127.0.0.1:4000/design-skills-by-jerry/`。发布后检查首页、文档导航、页内链接和 ZIP 下载；构建失败时，到仓库的 Actions 中查看 Pages 构建日志。
+访问 `http://localhost:4321/design-skills-by-jerry/`。执行类型检查、静态构建和浏览器验证：
+
+```bash
+npm run check
+npm run build
+npx playwright install chromium webkit
+npm test
+```
+
+构建产物位于 `site-dist/`，技能包位于 `dist/`。PR 和 `main` 的 Astro site 工作流会运行检查并上传预览产物。重构范围见 [Roadmap](ROADMAP.md)。
+
+界面组件来自 [Cult UI 官方 registry](https://www.cult-ui.com/docs)，用 React 19、Tailwind CSS 4 和 shadcn/ui 的主题变量。用 `npx shadcn@latest add @cult-ui/<组件名>` 导入新组件。已有组件位于 `src/components/ui/`，同目录保留官方 MIT 许可证。更新 Organic Card 时保留 Astro 适配：用原生链接和图片，正文默认可见。页面与栏目使用构建时渲染的组件，涉及交互状态时按需启用客户端脚本。
+
+### 新增教程
+
+1. 将 [文章模板](templates/article/) 复制到 `src/articles/<slug>/`，目录名用小写英文、数字和连字符。
+2. 在 `meta.ts` 写标题、描述、栏目、排序及章节。在 `index.astro` 写正文，配图放在本篇的 `images/`，使用 `Figure` 和准确的替代文本。表格用 `ArticleTable`，示例代码或提示词用 `CodeBlock`。
+3. 用 `npm run dev` 预览草稿。检查章节跳转、手机阅读、图片和复制按钮，再将 `draft` 设为 `false` 并提交。文章页、栏目列表和顶栏下拉会在构建时自动生成。
+
+章节跳转由 `meta.ts` 的章节定义生成。更新已经发布的文章时，沿用原 slug 和锚点。需要保留旧锚点时，在相应章节加入 `aliases`。
+
+## 维护文档网站
+
+GitHub Pages 使用 GitHub Actions 作为发布来源。确认 `main` 上的 Astro site 构建通过后，在 Actions 中手动运行该工作流并勾选 `deploy`。
+
+发布后检查首页、栏目、旧书签、提示词预览和 ZIP 下载。查看 Actions 部署记录可核对线上对应的提交。
+
+旧书签由 Astro 跳转到新版栏目和章节。映射维护在 `src/lib/guide-redirects.ts`。修改新版章节锚点时，同时更新对应映射和浏览器测试。

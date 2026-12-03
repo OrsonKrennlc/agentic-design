@@ -1,0 +1,249 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SkillDownloads from '../components/SkillDownloads.astro';
+import { promptBuilderHref, sitePath, topics } from '../lib/site';
+
+const description = '面向 UI/UX 交互与产品设计师的 Agent 手册与技能库：读懂 PRD、用组件拼原型、写交互说明并核对遗漏。';
+
+const pathways = [
+  {
+    index: '01',
+    tag: 'START',
+    title: '新人 15 分钟上手',
+    description: '分清 Prompt、Skill 和 MCP 的分工，选好客户端，先出只读草稿试跑一次。',
+    href: sitePath('/start/'),
+    tone: 'navy-tile-tint-1',
+  },
+  {
+    index: '02',
+    tag: 'WORKFLOWS',
+    title: 'UI/UX 实战流程',
+    description: '从整理 PRD 与 Figma 分区开始，按阶段拼装组件原型、写交互说明并做审查。',
+    href: sitePath('/workflows/'),
+    tone: 'navy-tile-tint-2',
+  },
+  {
+    index: '03',
+    tag: 'PATTERNS',
+    title: 'Agent 界面设计模式',
+    description: '对话与画布怎么分栏、什么时候弹窗确认、出错了怎么保住已有进度。',
+    href: sitePath('/patterns/'),
+    tone: 'navy-tile-tint-3',
+  },
+];
+---
+
+<SiteLayout title="主页" description={description} path="/" headerTheme="dark">
+  <section class="navy-hero-shader navy-hero-full" aria-labelledby="home-title">
+    <div class="container">
+      <div class="navy-rail">
+        <div class="navy-rail-aside"></div>
+        <div class="navy-rail-main home-hero-content">
+          <h1 id="home-title">让 <em>Agent</em> 分担 <em>UI/UX</em> 重复工作</h1>
+          <div class="home-hero-bottom">
+            <p class="navy-hero-lead home-hero-lead">{description}</p>
+            <div class="home-hero-actions">
+              <a class="navy-btn navy-btn-dark" href={sitePath('/start/')}>从入门开始</a>
+              <a class="navy-link-arrow" href={promptBuilderHref}>提示词生成器</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container navy-section" aria-labelledby="pathways-title">
+    <div class="navy-rail">
+      <div class="navy-rail-aside">
+        <p class="navy-eyebrow" id="pathways-title">/// PATHWAYS</p>
+      </div>
+      <div class="navy-rail-main">
+        <div class="section-intro-head">
+          <div>
+            <h2>按手头任务选入口</h2>
+            <p class="section-intro-copy">每块对应一个具体工作场景：搭环境、跑流程或设计 AI 界面。</p>
+          </div>
+          <a class="navy-link-arrow" href={sitePath('/toolkit/examples/')}>查看示例项目</a>
+        </div>
+
+        <div class="navy-mosaic navy-mosaic-3 pathway-mosaic">
+          {pathways.map((item) => (
+            <a class={`navy-mosaic-tile ${item.tone}`} href={item.href}>
+              <div class="mosaic-top">
+                <span class="mosaic-num">{item.index}</span>
+                <span class="navy-tag">{item.tag}</span>
+              </div>
+              <div class="mosaic-bottom">
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <span class="navy-link-arrow mosaic-link">进入栏目</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container navy-section-tight" aria-labelledby="workflows-title">
+    <div class="navy-rail">
+      <div class="navy-rail-aside">
+        <p class="navy-eyebrow" id="workflows-title">/// WORKFLOWS</p>
+      </div>
+      <div class="navy-rail-main">
+        <div class="section-intro-head">
+          <div>
+            <h2>从 PRD 到审查的六个步骤</h2>
+            <p class="section-intro-copy">全流程都用「轻量任务管理后台」作示例，每步附可复制的指令和验收项。</p>
+          </div>
+          <a class="navy-link-arrow" href={sitePath('/workflows/')}>全部工作流</a>
+        </div>
+
+        <div class="navy-hairline-list navy-hairline-list-2">
+          {topics.workflows.tutorials.map((item, idx) => (
+            <a class="navy-hairline-row" href={item.href}>
+              <div class="row-body">
+                <div class="row-title-line">
+                  <span class="navy-tag">{item.eyebrow ?? String(idx + 1).padStart(2, '0')}</span>
+                  <h3>{item.navTitle ?? item.title}</h3>
+                </div>
+                <p>{item.description}</p>
+              </div>
+              <span class="navy-row-chevron" aria-hidden="true">›</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container navy-section" aria-labelledby="downloads-heading">
+    <div class="navy-rail">
+      <div class="navy-rail-aside">
+        <p class="navy-eyebrow">/// SKILLS</p>
+      </div>
+      <div class="navy-rail-main">
+        <SkillDownloads showInstallPrompt />
+
+        <div class="navy-callout-band home-callout">
+          <div>
+            <h3>手头已经有 PRD 和 Figma 画板？</h3>
+            <p>填一次需求与组件库链接，直接生成阶段化派活提示词。</p>
+          </div>
+          <div class="home-callout-actions">
+            <a class="navy-btn navy-btn-primary" href={promptBuilderHref}>打开提示词生成器</a>
+            <a class="navy-link-arrow" href={sitePath('/toolkit/templates/')}>标准模板库</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .home-hero-content h1 {
+    margin: 0;
+    max-width: 18ch;
+    font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.4rem);
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+  }
+
+  .home-hero-bottom {
+    margin-top: clamp(3rem, 7vw, 6.5rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 2rem;
+  }
+
+  .home-hero-lead {
+    margin: 0;
+    max-width: 34rem;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--ink-muted);
+  }
+
+  .home-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .section-intro-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .section-intro-head h2 {
+    margin: 0;
+  }
+
+  .section-intro-copy {
+    margin: 0.5rem 0 0;
+    max-width: 36rem;
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+  }
+
+  .pathway-mosaic {
+    margin-top: 0.5rem;
+  }
+
+  .mosaic-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mosaic-num {
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .mosaic-bottom h3 {
+    margin: 2.25rem 0 0;
+    font-size: 1.1875rem;
+    font-weight: 600;
+  }
+
+  .mosaic-bottom p {
+    margin: 0.55rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+  }
+
+  .mosaic-link {
+    margin-top: 1rem;
+    min-height: 2rem;
+  }
+
+  .row-body { min-width: 0; }
+  .row-title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .row-title-line h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+  .row-body p { margin: 0.4rem 0 0; font-size: 0.875rem; color: var(--ink-muted); line-height: 1.55; }
+
+  .home-callout {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .home-callout h3 { margin: 0; font-size: 1.125rem; }
+  .home-callout p { margin: 0.35rem 0 0; font-size: 0.9375rem; color: var(--ink-muted); }
+
+  .home-callout-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+</style>

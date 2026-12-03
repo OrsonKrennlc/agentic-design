@@ -1,0 +1,42 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { brand, sitePath } from '../lib/site';
+import favicon from '../assets/favicon.svg?url';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  headerTheme?: 'dark' | 'light';
+  noIndex?: boolean;
+}
+
+const { title, description, path, headerTheme = 'light', noIndex = false } = Astro.props;
+const pageTitle = path === '/' ? brand : `${title} | ${brand}`;
+const canonical = new URL(sitePath(path), Astro.site);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={headerTheme === 'dark' ? '#070b22' : '#ffffff'} />
+    <title>{pageTitle}</title>
+    {noIndex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href={favicon} type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <SiteHeader path={path} theme={headerTheme} />
+      <main id="main-content" tabindex="-1"><slot /></main>
+      <SiteFooter />
+    </div>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import { articles } from '../../../lib/articles';
+
+export const getStaticPaths = (() => articles.map((article) => ({
+  params: { section: article.section, slug: article.slug },
+  props: { article },
+}))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { article } = Astro.props;
+const { default: Body } = await article.load();
+---
+
+<ArticleLayout article={article}>
+  <Body />
+</ArticleLayout>

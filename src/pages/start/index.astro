@@ -1,0 +1,47 @@
+---
+import SectionPage from '../../components/SectionPage.astro';
+import { topics } from '../../lib/site';
+---
+
+<SectionPage
+  topic={topics.start}
+  heroAfter=" 环境"
+  calloutTitle="环境准备好后，下一步进入实战"
+  calloutBody="先看「喂料规范」，用示例项目跑通 PRD 到 Figma 原型的完整流程。"
+  calloutHref="/workflows/prepare-assets/"
+  calloutLabel="进入实战工作流"
+>
+  <div class="start-milestones">
+    <p class="navy-eyebrow">/// READY CHECK</p>
+    <h3>做完这四步就算入门通关</h3>
+    <ol>
+      <li>分清 Skill 管规范、MCP 管 Figma 连接，知道什么时候用只读、什么时候开可写。</li>
+      <li>选好一个顺手的客户端，有需要时配好官方 Figma 连接或 Figwright。</li>
+      <li>安装好本仓库的开源设计技能包，并在新对话里确认能被读到。</li>
+      <li>用「新建任务」示例片段跑通一次纯文字试跑，练习发出一条局部修正指令。</li>
+    </ol>
+  </div>
+</SectionPage>
+
+<style>
+  .start-milestones {
+    margin-top: clamp(2.5rem, 5vw, 3.75rem);
+    padding: 1.5rem 1.75rem;
+    border: 1px solid var(--hairline);
+    background: var(--surface-tint);
+  }
+  .start-milestones h3 {
+    margin: 0.45rem 0 0;
+    font-size: 1.2rem;
+  }
+  .start-milestones ol {
+    margin: 0.85rem 0 0;
+    padding-left: 1.25rem;
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+  .start-milestones li + li {
+    margin-top: 0.35rem;
+  }
+</style>

@@ -1,0 +1,246 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import { ChapterNavigation } from '../components/article/ChapterNavigation';
+import type { Article } from '../lib/articles';
+import { sitePath, topics } from '../lib/site';
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+const { title, description, path, section, eyebrow, sections = [], draft } = article;
+const topic = topics[section];
+const chapterIndex = topic.tutorials.findIndex((item) => item.path === path);
+const previous = chapterIndex > 0 ? topic.tutorials[chapterIndex - 1] : undefined;
+const next = chapterIndex >= 0 && chapterIndex < topic.tutorials.length - 1 ? topic.tutorials[chapterIndex + 1] : undefined;
+---
+
+<SiteLayout title={title} description={description} path={path} headerTheme="light" noIndex={draft}>
+  <header class="article-header">
+    <div class="container">
+      <div class="navy-rail">
+        <div class="navy-rail-aside">
+          <a class="article-breadcrumb" href={sitePath(topic.path)}>← {topic.title}</a>
+        </div>
+        <div class="navy-rail-main">
+          <p class="navy-eyebrow">{eyebrow ?? topic.eyebrow}</p>
+          <h1 id="article-title">{title}</h1>
+          <p class="article-lead">{description}</p>
+          <dl class="article-meta-strip">
+            <div>
+              <dt>SECTION</dt>
+              <dd>{topic.title}</dd>
+            </div>
+            <div>
+              <dt>STEP</dt>
+              <dd>{String(chapterIndex + 1).padStart(2, '0')} / {String(topic.tutorials.length).padStart(2, '0')}</dd>
+            </div>
+            <div>
+              <dt>AUDIENCE</dt>
+              <dd>UI/UX &amp; 产品设计师</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container article-body-wrap">
+    <div class="navy-rail">
+      <aside class="navy-rail-aside article-sidebar">
+        {sections.length > 0 && (
+          <nav class="article-toc" aria-label="本页目录">
+            <p class="navy-eyebrow">/// ON THIS PAGE</p>
+            <ul>
+              {sections.map(({ id, title }) => (
+                <li><a href={`#${id}`}>{title}</a></li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </aside>
+      <div class="navy-rail-main">
+        <article class="article-content" aria-labelledby="article-title">
+          <slot />
+        </article>
+        {(previous || next) && <ChapterNavigation previous={previous} next={next} />}
+      </div>
+    </div>
+  </div>
+</SiteLayout>
+
+<style>
+  .article-header {
+    padding-block: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--hairline);
+    background: var(--ground);
+  }
+
+  .article-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+
+  .article-breadcrumb:hover {
+    color: var(--ultramarine);
+  }
+
+  .article-header h1 {
+    margin: 0.65rem 0 0;
+    font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+    line-height: 1.12;
+  }
+
+  .article-lead {
+    margin: 0.9rem 0 0;
+    max-width: 44rem;
+    color: var(--ink-muted);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .article-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    margin: 1.75rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .article-meta-strip dt {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-subtle);
+  }
+
+  .article-meta-strip dd {
+    margin: 0.2rem 0 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .article-body-wrap {
+    padding-block: clamp(2.25rem, 5vw, 3.75rem) clamp(3.5rem, 6vw, 5rem);
+  }
+
+  @media (min-width: 56rem) {
+    .article-sidebar {
+      position: sticky;
+      top: 2rem;
+    }
+  }
+
+  .article-toc {
+    padding: 0 0 1.25rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  @media (min-width: 56rem) {
+    .article-toc {
+      padding: 0;
+      border-bottom: 0;
+    }
+  }
+
+  .article-toc ul {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-left: 1px solid var(--hairline);
+  }
+
+  .article-toc a {
+    display: flex;
+    align-items: center;
+    min-height: 2.15rem;
+    padding-left: 0.85rem;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+
+  .article-toc a:hover {
+    color: var(--ultramarine);
+    border-left: 2px solid var(--ultramarine);
+    margin-left: -1px;
+  }
+
+  .article-content {
+    min-width: 0;
+    width: 100%;
+    max-width: min(100%, 48rem);
+    color: var(--ink);
+    line-height: 1.78;
+    overflow-wrap: anywhere;
+  }
+
+  .article-content :global(h2),
+  .article-content :global(h3),
+  .article-content :global(h4) {
+    scroll-margin-top: 1.5rem;
+  }
+
+  .article-content :global(h2) {
+    margin: 0 0 0.85rem;
+    font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+  }
+
+  .article-content :global(h3) {
+    margin-block: 1.75rem 0.5rem;
+    font-size: 1.125rem;
+  }
+
+  .article-content :global(h4) {
+    margin-block: 1.25rem 0.35rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .article-content :global(p),
+  .article-content :global(ul),
+  .article-content :global(ol) {
+    margin-top: 0.85rem;
+    color: var(--ink);
+  }
+
+  .article-content :global(p + .article-section) {
+    margin-top: 2.25rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .article-content :global(ul),
+  .article-content :global(ol) {
+    padding-inline-start: 1.35rem;
+  }
+
+  .article-content :global(ul) { list-style: disc; }
+  .article-content :global(ol) { list-style: decimal; }
+  .article-content :global(li + li) { margin-top: 0.4rem; }
+
+  .article-content :global(p code),
+  .article-content :global(li code),
+  .article-content :global(td code) {
+    padding: 0.12rem 0.35rem;
+    border-radius: 0.25rem;
+    border: 1px solid var(--hairline);
+    background: var(--surface-tint);
+    font-family: var(--mono);
+    font-size: 0.84em;
+    color: var(--ink);
+  }
+
+  .article-content :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+</style>

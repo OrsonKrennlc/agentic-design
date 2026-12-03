@@ -1,0 +1,32 @@
+---
+import ArticleSection from '@/components/article/ArticleSection.astro';
+import CodeBlock from '@/components/article/CodeBlock.astro';
+import { sections } from './meta';
+
+// 添加配图时，取消下方两行注释，并将图片放在文章的 images/ 中。
+// import Figure from '@/components/article/Figure.astro';
+// import screenshot from './images/example.png';
+---
+
+<ArticleSection heading={sections.context} eyebrow="01">
+  <p>说明本阶段发生在产品设计的哪个节点，以及需要集齐的输入材料。</p>
+  <ul>
+    <li>需求文档（脱敏 Markdown PRD）</li>
+    <li>Figma 节点链接（通过 Copy link to selection 获取）</li>
+  </ul>
+</ArticleSection>
+
+<ArticleSection heading={sections.boundaries} eyebrow="02">
+  <p>明确划分只读参考区（组件库、原 UI、定稿样例）与可写作业区（空白 Section 或副本）。</p>
+</ArticleSection>
+
+<ArticleSection heading={sections.brief} eyebrow="03">
+  <CodeBlock title="派活指令模板" value="使用指定 Skill，根据提供的 PRD 与节点链接完成本阶段交付；未定义规则请单独列为待确认问题。" wrap />
+</ArticleSection>
+
+<ArticleSection heading={sections.checklist} eyebrow="04">
+  <ul>
+    <li>未修改只读参考区内的原 UI 与组件库。</li>
+    <li>待确认问题单独列出，没有把猜测写成既定规则。</li>
+  </ul>
+</ArticleSection>

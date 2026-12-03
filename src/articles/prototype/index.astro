@@ -1,0 +1,89 @@
+---
+import ArticleSection from '@/components/article/ArticleSection.astro';
+import ArticleTable from '@/components/article/ArticleTable.astro';
+import CodeBlock from '@/components/article/CodeBlock.astro';
+import Figure from '@/components/article/Figure.astro';
+import { promptBuilderHref, tutorialHref } from '@/lib/site';
+import modalStates from './images/task-modal-states.png';
+import { sections } from './meta';
+
+const nextHref = tutorialHref('workflows/interaction-spec');
+const stageTwoBrief = `使用 web-prototype-design，沿用已确认的全局规划，在目标位置制作「任务管理」模块的可编辑 UX。
+
+只读参考：
+- PRD：task-manager.md
+- 组件库：[粘贴组件库节点链接]
+- 定稿模块（如有）：[粘贴首个定稿模块链接]
+
+唯一可写作业区：
+- 目标 Section：[粘贴空白 Section 链接]
+
+制作要求：
+1. 覆盖默认列表、暂无任务、搜索无结果、新建默认态、新建校验失败和成功反馈、编辑任务弹窗及删除确认框。
+2. 按钮、输入框、下拉、弹窗与提示必须插入组件库原生实例并保留样式引用，找不到组件时先暂停对应位置并询问，不要用普通矩形拼凑。
+3. 按任务流分行排布，弹窗下保留当前列表并压暗背景。校验失败态用漏选负责人为例，保留已填的任务名称和备注，在负责人字段旁显示「请选择负责人」。
+4. 每页右侧紧贴一块宽 1200px、与页面等高的纯黑空白 Interaction 画板，页面间距 200px。`;
+---
+
+<p>规划确认后，把本轮模块、组件库和可写 Section 的链接交给 Agent。用有写入权限的 Figma 连接，在空白作业区制作原型。</p>
+
+<ArticleSection heading={sections.rhythm} eyebrow="01">
+  <p>先做「任务管理」的默认列表和「新建任务」弹窗。确认侧栏位置、表格密度和画板尺寸后，再用这个模块作只读参考，制作「概览」。</p>
+  <p>「新建任务」至少要让人看出打开时的默认值、漏选负责人后的字段提示，以及保存成功后新任务出现在第一行的结果。</p>
+  <Figure
+    image={modalStates}
+    alt="Figma 中的两个新建任务状态。左图是默认弹窗，右图保留了任务名称和备注，并用红框圈出负责人字段旁的「请选择负责人」。"
+    caption="左边是刚打开的弹窗。右边漏选负责人后点击「保存」，任务名称和备注仍在，红框标出报错位置。"
+  />
+</ArticleSection>
+
+<ArticleSection heading={sections.components} eyebrow="02">
+  <ul>
+    <li>在指定作业区为每种控件先插一个测试实例。核对主组件来源和变体后，再复用到各个画板。</li>
+    <li>找不到合适的控件时，请 Agent 说明缺什么、影响哪个画面，暂停该位置。其余位置可以继续做。</li>
+    <li>字号和字重引用组件库已有的 Text Styles。弹窗保留并压暗当时的列表，二次确认也应保留当时的界面。</li>
+  </ul>
+</ArticleSection>
+
+<ArticleSection heading={sections.canvas} eyebrow="03">
+
+  <ArticleTable label="原型画布排布规格">
+    <thead>
+      <tr>
+        <th scope="col">画布元素</th>
+        <th scope="col">固定规格</th>
+        <th scope="col">作用</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">任务分行与编号</th>
+        <td>同一任务流从左到右排列，不同任务分行（如 0101、0102）</td>
+        <td>评审时能跟着操作顺序走完一个任务</td>
+      </tr>
+      <tr>
+        <th scope="row">Interaction 占位板</th>
+        <td>紧贴每张完整页面右侧，宽 <code>1200px</code>、与页面等高、纯黑 <code>#000000</code></td>
+        <td>下一阶段直接在对应页面旁写说明</td>
+      </tr>
+      <tr>
+        <th scope="row">页间距与行间距</th>
+        <td>同页说明板右侧到下一页留 <code>200px</code>，两行之间也留 <code>200px</code></td>
+        <td>区分相邻页面和下一行流程</td>
+      </tr>
+    </tbody>
+  </ArticleTable>
+</ArticleSection>
+
+<ArticleSection heading={sections.brief} eyebrow="04">
+  <p>新开对话制作时，把已确认的规划一起给 Agent。也可以在<a href={`${promptBuilderHref}#pg-stage-two`}>提示词生成器第二阶段</a>填入规划和作业区链接。</p>
+  <CodeBlock title="阶段二：模块原型拼装指令" value={stageTwoBrief} wrap dark />
+  <ol>
+    <li>成果链接落在指定作业区，原稿和库保持只读。</li>
+    <li>控件保留主组件引用，文字样式的来源可以核对。</li>
+    <li>默认、空列表、无结果和表单关键状态都能找到。</li>
+    <li>校验失败图里，错误跟着字段，已填内容和背景列表仍在。</li>
+    <li>说明板贴在对应完整页面右侧，宽 1200px，页间距和行间距符合约定。</li>
+  </ol>
+  <p><a class="navy-link-arrow" href={nextHref}>下一步：阶段三编写交互说明与补全状态</a></p>
+</ArticleSection>

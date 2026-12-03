@@ -1,0 +1,40 @@
+---
+import type { ArticleHeading } from '../../lib/articles';
+
+interface Props {
+  heading: ArticleHeading;
+  eyebrow?: string;
+}
+
+const { id, title, aliases = [] } = Astro.props.heading;
+const { eyebrow } = Astro.props;
+---
+
+<section class="article-section" aria-labelledby={id}>
+  {aliases.map((alias) => <span class="article-anchor" id={alias} aria-hidden="true"></span>)}
+  {eyebrow && <p class="navy-eyebrow section-step-eyebrow">/// {eyebrow}</p>}
+  <h2 id={id}>{title}</h2>
+  <slot />
+</section>
+
+<style>
+  .article-section {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .article-section + .article-section {
+    margin-top: 2.75rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .section-step-eyebrow {
+    margin-bottom: 0.45rem;
+  }
+
+  .article-anchor {
+    display: block;
+    scroll-margin-top: 1.5rem;
+  }
+</style>

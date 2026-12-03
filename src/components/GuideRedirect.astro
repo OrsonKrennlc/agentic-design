@@ -1,0 +1,44 @@
+---
+import { sitePath } from '../lib/site';
+
+interface Props {
+  destination: string;
+  sections?: Record<string, string[]>;
+  keepFragment?: boolean;
+}
+
+const { destination, sections = {}, keepFragment = false } = Astro.props;
+const target = sitePath(destination);
+const routes = Object.fromEntries(
+  Object.entries(sections).flatMap(([url, anchors]) => anchors.map((anchor) => [anchor, sitePath(url)])),
+);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(target, Astro.site)} />
+    <title>前往新版手册</title>
+    <meta name="guide-redirect" content={target} data-routes={JSON.stringify(routes)} data-keep-fragment={keepFragment ? '' : undefined} />
+    <script>
+      const config = document.querySelector<HTMLMetaElement>('meta[name="guide-redirect"]');
+      if (config?.content) {
+        const routes = JSON.parse(config.dataset.routes ?? '{}') as Record<string, string>;
+        let fragment = location.hash.slice(1);
+        try { fragment = decodeURIComponent(fragment); } catch {}
+        const fallback = config.content + (config.hasAttribute('data-keep-fragment') ? location.hash : '');
+        location.replace(Object.hasOwn(routes, fragment) ? routes[fragment] : fallback);
+      }
+    </script>
+    <noscript><meta http-equiv="refresh" content={`0; url=${target}`} /></noscript>
+  </head>
+  <body>
+    <main>
+      <h1>前往新版手册</h1>
+      <p><a href={target}>打开新版页面</a></p>
+    </main>
+  </body>
+</html>

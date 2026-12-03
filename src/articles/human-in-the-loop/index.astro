@@ -1,0 +1,25 @@
+---
+import AgentChapterBody from '@/components/article/AgentChapterBody.astro';
+import PatternComparison from '@/components/article/PatternComparison.astro';
+import { sections } from './meta';
+---
+
+<AgentChapterBody sections={sections}>
+  <PatternComparison
+    slot="destructive-gates"
+    title="确认批量写入前，用户需要知道什么"
+    counterexample="确认框只问「确定继续吗」，看不出要改哪个模块、会改几块画板。"
+    example="确认框写明只更新「任务管理」里 3 块 Interaction 说明板，并给出「取消」和「批准本次」。"
+  >
+    <div class="wire-card" slot="counterexample">
+      <strong>确定继续吗？</strong>
+      <div class="wire-actions"><span class="wire-action">取消</span><span class="wire-action wire-action-primary">确定</span></div>
+    </div>
+    <div class="wire-card" slot="example">
+      <strong>更新 3 块交互说明板</strong>
+      <span>任务管理 / Interaction</span>
+      <span class="wire-muted">写入范围仅限这 3 块说明板</span>
+      <div class="wire-actions"><span class="wire-action">取消</span><span class="wire-action wire-action-primary">批准本次</span></div>
+    </div>
+  </PatternComparison>
+</AgentChapterBody>

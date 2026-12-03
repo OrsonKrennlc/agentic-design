@@ -1,0 +1,123 @@
+.prompt-workbench {
+  --pg-ink: var(--ink);
+  --pg-muted: var(--ink-muted);
+  --pg-line: var(--hairline);
+  --pg-accent: var(--ultramarine);
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.prompt-workbench h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+}
+
+.prompt-workbench h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+
+.prompt-workbench .pg-intro > p {
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+}
+
+.prompt-workbench .pg-workflow {
+  border-radius: var(--radius);
+  border: 1px solid var(--hairline);
+  background: var(--ground);
+}
+
+.prompt-workbench .pg-workflow a {
+  background: var(--surface-tint);
+  color: var(--ink);
+  transition: background-color 0.16s ease-out;
+}
+
+.prompt-workbench .pg-workflow a:hover {
+  background: var(--surface-lavender);
+}
+
+.prompt-workbench .pg-workflow span {
+  color: var(--ultramarine);
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+.prompt-workbench .pg-materials,
+.prompt-workbench .pg-generator {
+  border-radius: var(--radius);
+  border: 1px solid var(--hairline);
+  background: var(--ground);
+}
+
+.prompt-workbench .pg-field input,
+.prompt-workbench .pg-field select,
+.prompt-workbench .pg-field textarea {
+  border-radius: var(--radius);
+  border-color: #d6dae6;
+  color: var(--ink);
+}
+
+.prompt-workbench .pg-field input:focus,
+.prompt-workbench .pg-field select:focus,
+.prompt-workbench .pg-field textarea:focus {
+  border-color: var(--ultramarine);
+}
+
+.prompt-workbench :is(input, select, textarea, button, summary, a):focus-visible {
+  outline: 2px solid var(--ultramarine);
+  outline-offset: 2px;
+}
+
+.prompt-workbench .pg-step {
+  border-radius: var(--radius);
+  border-color: var(--hairline);
+  background: var(--surface-lavender);
+  color: var(--ultramarine);
+  font-family: var(--mono);
+}
+
+.prompt-workbench .pg-stage-tag {
+  color: var(--ultramarine);
+  font-family: var(--mono);
+}
+
+.prompt-workbench .pg-outcome {
+  border-left: 2px solid var(--ultramarine);
+  background: var(--surface-lavender);
+  color: var(--ink);
+}
+
+.prompt-workbench .pg-prompt {
+  border-radius: var(--radius);
+  border-color: var(--hairline);
+  background: var(--surface-tint);
+  color: var(--ink);
+}
+
+.prompt-workbench .pg-actions > button {
+  border-radius: var(--radius);
+  background: var(--navy-panel);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.prompt-workbench .pg-actions > button:hover:not(:disabled) {
+  background: var(--ultramarine);
+}
+
+.prompt-workbench .pg-actions > button:disabled {
+  background: var(--surface-tint);
+  color: var(--ink-subtle);
+  border-color: var(--hairline);
+}
+
+.prompt-workbench .pg-status {
+  color: var(--ultramarine);
+  font-weight: 500;
+}
