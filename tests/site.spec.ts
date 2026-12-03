@@ -96,6 +96,9 @@ test('desktop navigation exposes the 5 Sitemap sections and prompt builder CTA',
   }
 
   await expect(nav.locator('> ul > li.nav-group > a.nav-link')).toHaveText(['入门', '实战工作流', '工具箱', '关于', '常见 FAQ']);
+  await page.evaluate(() => window.scrollTo(0, 600));
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  expect((await header.boundingBox())?.y).toBe(0);
   await header.locator('.header-actions').getByRole('link', { name: '提示词生成器', exact: true }).click();
   await expect(page).toHaveURL(/\/toolkit\/prompt-builder\/$/);
 });
@@ -108,6 +111,9 @@ test('desktop hover keeps dropdown open and Escape closes it', async ({ page }) 
   const panel = nav.locator('#nav-start');
   const firstChild = panel.getByRole('link', { name: '大模型与Agent', exact: true });
 
+  await page.evaluate(() => window.scrollTo(0, 600));
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  expect((await page.getByRole('banner').boundingBox())?.y).toBe(0);
   await startLink.hover();
   await expect(startLink).toHaveAttribute('aria-expanded', 'true');
   await expect(firstChild).toBeVisible();
@@ -166,11 +172,15 @@ test('prompt builder validates, previews and copies all 3 workflow stages', asyn
   if (browserName === 'chromium') await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('toolkit/prompt-builder/');
   const workbench = page.locator('[data-prompt-workbench]');
+  const stages = workbench.getByRole('navigation', { name: '工作流阶段' });
   const copyPlan = workbench.getByRole('button', { name: '复制全局规划提示词' });
   const copyPrototype = workbench.getByRole('button', { name: '复制模块 UX 提示词' });
   const copyReview = workbench.getByRole('button', { name: '复制说明与审查提示词' });
   const library = workbench.getByLabel(/^组件库链接/);
 
+  await expect(stages.getByRole('link', { name: '全局规划' })).toHaveAttribute('aria-current', 'step');
+  await expect(workbench.getByRole('heading', { name: '制作原型' })).toBeHidden();
+  await expect(workbench.getByLabel('全局规划提示词')).toBeVisible();
   await expect(copyPlan).toBeDisabled();
   await workbench.getByLabel(/^完整 PRD/).fill('task-manager.md');
   await library.fill('https://example.com/design');
@@ -191,8 +201,14 @@ test('prompt builder validates, previews and copies all 3 workflow stages', asyn
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(prompt);
   }
 
+  await workbench.getByText('设计参考与布局').click();
+  await workbench.getByLabel('页面整体布局').selectOption('split');
+  await stages.getByRole('link', { name: '制作原型' }).click();
+  await expect(page).toHaveURL('toolkit/prompt-builder/#pg-stage-two');
+  await expect(workbench.getByLabel(/^完整 PRD/)).toHaveValue('task-manager.md');
+  await expect(library).toHaveValue('https://www.figma.com/design/demo/Library?node-id=0-1');
   await workbench.getByLabel(/^这次制作的模块/).fill('任务管理');
-  await workbench.getByLabel(/^UX 放在哪里/).fill('https://www.figma.com/design/demo/Practice?node-id=1-2');
+  await workbench.getByLabel(/^Figma 作业区链接/).fill('https://www.figma.com/design/demo/Practice?node-id=1-2');
   await workbench.getByLabel('已确认的全局规划').selectOption('provided');
   await expect(copyPrototype).toBeDisabled();
   await workbench.getByLabel(/^规划位置或已确认内容/).fill('先做任务管理列表和新建弹窗');
@@ -201,15 +217,48 @@ test('prompt builder validates, previews and copies all 3 workflow stages', asyn
   expect(prototype).toContain('空白');
   expect(prototype).toContain('1200 px');
   expect(prototype).toContain('先做任务管理列表和新建弹窗');
+  expect(prototype).toContain('左右分栏布局');
+  if (browserName === 'chromium') {
+    await copyPrototype.click();
+    await expect(workbench.getByRole('status')).toContainText('已复制第二阶段提示词');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(prototype);
+  }
 
   await workbench.getByLabel(/^规划位置或已确认内容/).clear();
-  await workbench.getByLabel(/^要写说明的 UX 链接/).fill('https://www.figma.com/design/demo/Practice?node-id=1-3');
+  await stages.getByRole('link', { name: '说明与审查' }).click();
+  await expect(library).toBeHidden();
+  await workbench.getByLabel(/^当前原型链接/).fill('https://www.figma.com/design/demo/Practice?node-id=1-3');
   await expect(copyReview).toBeEnabled();
   const review = workbench.locator('[data-output="three"]');
   await expect(review).toHaveValue(/UX 原型保持只读.*Review Notes/);
-  await workbench.getByText('说明样例和其他选项').click();
+  await workbench.getByText('说明样例、语言与修改权限').click();
   await workbench.getByLabel(/^同时修改已查明的原型问题/).check();
   await expect(review).toHaveValue(/只修正本模块内有明确依据的问题/);
+  if (browserName === 'chromium') {
+    await copyReview.click();
+    await expect(workbench.getByRole('status')).toContainText('已复制第三阶段提示词');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await review.inputValue());
+  }
+
+  await page.goBack();
+  await expect(stages.getByRole('link', { name: '制作原型' })).toHaveAttribute('aria-current', 'step');
+  await expect(workbench.getByLabel(/^这次制作的模块/)).toHaveValue('任务管理');
+  await page.goForward();
+  await expect(workbench.locator('[data-copy="three"]')).toBeEnabled();
+});
+
+test('prompt builder opens a linked stage directly and fits narrow screens', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('toolkit/prompt-builder/#pg-stage-three');
+  const workbench = page.locator('[data-prompt-workbench]');
+  const activeStage = workbench.getByRole('link', { name: '说明与审查', exact: true });
+  await expect(activeStage).toHaveAttribute('aria-current', 'step');
+  const banner = (await page.getByRole('banner').boundingBox())!;
+  expect((await activeStage.boundingBox())?.y).toBeGreaterThanOrEqual(banner.y + banner.height);
+  await expect(workbench.getByLabel(/^当前原型链接/)).toBeVisible();
+  await expect(workbench.getByLabel(/^组件库链接/)).toBeHidden();
+  await expect(workbench.getByLabel('说明与审查提示词')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
 test('homepage shows Navy mosaic pathways, workflow directory, and skill downloads', async ({ page }) => {
@@ -300,9 +349,15 @@ test.describe('phone', () => {
     await page.goto('./');
     const nav = page.getByRole('navigation', { name: '站点导航' });
     const menu = page.getByRole('button', { name: '菜单' });
+    await page.evaluate(() => window.scrollTo(0, 600));
+    const beforeOpening = await page.evaluate(() => window.scrollY);
+    expect(beforeOpening).toBeGreaterThan(0);
+    expect((await page.getByRole('banner').boundingBox())?.y).toBe(0);
     await expect(nav).toBeHidden();
-    await menu.tap();
+    const toggle = (await menu.boundingBox())!;
+    await page.touchscreen.tap(toggle.x + toggle.width / 2, toggle.y + toggle.height / 2);
     await expect(nav).toBeVisible();
+    expect(await page.evaluate(() => window.scrollY)).toBe(beforeOpening);
     await nav.getByRole('link', { name: '实战工作流', exact: true }).tap();
     await expect(page).toHaveURL(/\/workflows\/$/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
@@ -341,6 +396,9 @@ test.describe('without JavaScript', () => {
 
     await topics.getByRole('link', { name: 'Figma 与组件库' }).click();
     await expect(page).toHaveURL('faq/#figma');
+    const banner = (await page.getByRole('banner').boundingBox())!;
+    expect(banner.y).toBe(0);
+    expect((await page.locator(':target').boundingBox())?.y).toBeGreaterThanOrEqual(banner.height);
 
     const question = page.locator('summary').filter({ hasText: 'Agent 能读 Figma，为什么写不进去？' });
     const guide = page.getByRole('link', { name: '测试 Figma 连接', exact: true });

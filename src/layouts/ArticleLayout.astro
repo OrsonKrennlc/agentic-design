@@ -135,7 +135,7 @@ const next = chapterIndex >= 0 && chapterIndex < topic.tutorials.length - 1 ? to
   @media (min-width: 56rem) {
     .article-sidebar {
       position: sticky;
-      top: 2rem;
+      top: calc(var(--site-header-height) + 2rem);
     }
   }
 

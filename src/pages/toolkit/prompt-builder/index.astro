@@ -1,58 +1,80 @@
 ---
 import workflow from '../../../../_data/web_workflow.json';
-import form from '@/components/PromptBuilderForm.html?raw';
-import '../../../../assets/css/prompt-generators.css';
-import '../../../styles/prompt-builder.css';
+import PromptBuilderForm from '../../../components/PromptBuilderForm.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { promptBuilderPath, sitePath } from '../../../lib/site';
+import '../../../styles/prompt-builder.css';
 ---
 
-<SiteLayout title="提示词生成器" description="为 Web 原型规划、UX 制作和交互说明生成提示词。" path={promptBuilderPath} headerTheme="light">
-  <header class="tool-header">
-    <div class="container">
-      <div class="navy-rail">
-        <div class="navy-rail-aside">
-          <a class="back-link" href={sitePath('/toolkit/')}>← 工具箱</a>
-        </div>
-        <div class="navy-rail-main">
-          <p class="navy-eyebrow">/// TOOL · 01</p>
-          <h1>提示词生成器</h1>
-          <p class="tool-lead">先填完整 PRD。规划和制作还需要组件库链接，写说明与审查时则要填写当前原型链接。</p>
-        </div>
+<SiteLayout title="提示词生成器" description="按工作流阶段填入 PRD 和 Figma 材料，预览并复制提示词。" path={promptBuilderPath}>
+  <div class="container tool-page">
+    <header class="tool-header">
+      <div>
+        <a class="tool-back" href={sitePath('/toolkit/')}>← 工具箱</a>
+        <h1>提示词生成器</h1>
+        <p>选一个阶段，填入材料，再把生成的提示词复制给 Agent。</p>
       </div>
-    </div>
-  </header>
-
-  <section class="container navy-section-tight">
-    <div class="navy-rail">
-      <div class="navy-rail-aside">
-        <p class="navy-eyebrow">/// WORKBENCH</p>
-        <p class="rail-note">提示词在当前浏览器生成。复制后，把它和需要的附件一起发给 Agent。</p>
-        <div class="rail-links">
-          <a class="navy-link-arrow" href={sitePath('/workflows/ux-planning/')}>阶段一：全局规划</a>
-          <a class="navy-link-arrow" href={sitePath('/workflows/prototype/')}>阶段二：原型拼装</a>
-          <a class="navy-link-arrow" href={sitePath('/workflows/interaction-spec/')}>阶段三：交互说明</a>
-          <a class="navy-link-arrow" href={sitePath('/workflows/review/')}>阶段四：对抗审查</a>
-          <a class="navy-link-arrow" href={sitePath('/toolkit/examples/')}>参考示例 PRD</a>
-        </div>
-      </div>
-      <div class="navy-rail-main">
-        <div class="prompt-workbench" id="web-prompt-generators" data-prompt-workbench data-workflow-version={workflow.version} set:html={form} />
-      </div>
-    </div>
-  </section>
+      <a class="navy-link-arrow" href={sitePath('/toolkit/examples/')}>查看示例 PRD</a>
+    </header>
+    <PromptBuilderForm version={workflow.version} />
+  </div>
 </SiteLayout>
 
 <script src="../../../../assets/js/prompt-generators.js"></script>
 
-<style>
-  .tool-header {
-    padding-block: clamp(2.5rem, 5vw, 3.75rem) clamp(1.75rem, 3.5vw, 2.5rem);
-    border-bottom: 1px solid var(--hairline);
+<script>
+  const workbench = document.querySelector<HTMLElement>('[data-prompt-workbench]');
+  if (workbench) {
+    const links = [...workbench.querySelectorAll<HTMLAnchorElement>('[data-stage-link]')];
+    const panels = [...workbench.querySelectorAll<HTMLElement>('[data-stage-panel], [data-stage-preview]')];
+    const designMaterials = workbench.querySelectorAll<HTMLElement>('[data-design-material]');
+    const library = workbench.querySelector<HTMLInputElement>('#pg-library')!;
+
+    const showStage = (id: string) => {
+      for (const link of links) {
+        if (link.dataset.stageLink === id) link.setAttribute('aria-current', 'step');
+        else link.removeAttribute('aria-current');
+      }
+      for (const panel of panels) panel.hidden = (panel.dataset.stagePanel ?? panel.dataset.stagePreview) !== id;
+      for (const material of designMaterials) material.hidden = id === 'three';
+      library.required = id !== 'three';
+    };
+
+    const followLocation = () => {
+      const link = links.find((item) => item.hash === location.hash);
+      if (link?.dataset.stageLink) showStage(link.dataset.stageLink);
+      else if (!location.hash) showStage('one');
+    };
+
+    for (const link of links) {
+      link.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+        showStage(link.dataset.stageLink!);
+      });
+    }
+    window.addEventListener('popstate', followLocation);
+    window.addEventListener('hashchange', followLocation);
+    showStage('one');
+    followLocation();
+    workbench.dataset.enhanced = '';
   }
-  .back-link { display: inline-flex; align-items: center; min-height: 2.25rem; font-size: 0.875rem; color: var(--ink-muted); }
-  .tool-header h1 { margin: 0.55rem 0 0; font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem); }
-  .tool-lead { margin: 0.75rem 0 0; max-width: 42rem; color: var(--ink-muted); }
-  .rail-note { margin: 0.75rem 0 0; font-size: 0.8125rem; color: var(--ink-muted); line-height: 1.6; }
-  .rail-links { margin-top: 1.25rem; display: grid; gap: 0.25rem; }
+</script>
+
+<style>
+  .tool-page { padding-block: clamp(1.5rem, 3vw, 2.75rem) clamp(3rem, 6vw, 5.5rem); }
+  .tool-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.35rem 1.5rem;
+    margin-bottom: clamp(1.25rem, 3vw, 1.875rem);
+  }
+  .tool-back { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.875rem; color: var(--ink-muted); }
+  .tool-back:hover { color: var(--ultramarine); }
+  .tool-header h1 { margin: 0.35rem 0 0; font-size: clamp(2.15rem, 1.55rem + 2.3vw, 3.6rem); }
+  .tool-header p { margin: 0.65rem 0 0; color: var(--ink-muted); }
+  .tool-header .navy-link-arrow { min-height: 2.75rem; }
 </style>

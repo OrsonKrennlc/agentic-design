@@ -1,0 +1,185 @@
+---
+import { sitePath } from '../lib/site';
+
+interface Props {
+  version: string;
+}
+
+const { version } = Astro.props;
+const stages = [
+  { id: 'one', number: '01', title: '全局规划', guide: '/workflows/ux-planning/', copy: '复制全局规划提示词', initial: '填写完整 PRD 和组件库链接后即可复制。' },
+  { id: 'two', number: '02', title: '制作原型', guide: '/workflows/prototype/', copy: '复制模块 UX 提示词', initial: '填写本轮模块、Figma 作业区和规划来源。' },
+  { id: 'three', number: '03', title: '说明与审查', guide: '/workflows/interaction-spec/', copy: '复制说明与审查提示词', initial: '填写完整 PRD 和当前原型链接后即可复制。' },
+];
+---
+
+<div class="prompt-workbench" id="web-prompt-generators" data-prompt-workbench data-workflow-version={version}>
+  <nav class="pg-stages" aria-label="工作流阶段">
+    {stages.map(({ id, number, title }) => (
+      <a href={`#pg-stage-${id}`} id={`pg-stage-${id}`} data-stage-link={id}>
+        <span class="pg-stage-number" aria-hidden="true">{number}</span>
+        <span>{title}</span>
+      </a>
+    ))}
+  </nav>
+
+  <noscript>
+    <p class="pg-noscript">启用 JavaScript 后可在这里生成提示词。也可以打开各阶段教程，手动复制示例。</p>
+  </noscript>
+
+  <form class="pg-workspace" novalidate>
+    <div class="pg-editor">
+      <section class="pg-materials" aria-labelledby="pg-materials-title">
+        <div class="pg-block-heading">
+          <h2 id="pg-materials-title">共用材料</h2>
+          <span data-design-material data-material-count>0 / 2 项就绪</span>
+        </div>
+        <div class="pg-fields">
+          <div class="pg-field">
+            <label for="pg-prd">完整 PRD <span>必填</span></label>
+            <input id="pg-prd" data-input="prd" type="text" required autocomplete="off" spellcheck="false" placeholder="文档路径、链接或附件名" aria-describedby="pg-prd-error" />
+            <small class="pg-error" id="pg-prd-error" data-error="prd"></small>
+          </div>
+          <div class="pg-field" data-design-material>
+            <label for="pg-library">组件库链接 <span>必填</span></label>
+            <input id="pg-library" data-input="library" type="url" required autocomplete="off" spellcheck="false" placeholder="粘贴 Figma 组件库链接" aria-describedby="pg-library-error" />
+            <small class="pg-error" id="pg-library-error" data-error="library"></small>
+          </div>
+        </div>
+        <details class="pg-options" data-design-material>
+          <summary>设计参考与布局 <span>选填</span></summary>
+          <div class="pg-fields">
+            <div class="pg-field">
+              <label for="pg-wap">需求原型链接（WAP）</label>
+              <input id="pg-wap" data-input="wap" type="url" autocomplete="off" spellcheck="false" placeholder="粘贴 Figma 需求原型链接" aria-describedby="pg-wap-error" />
+              <small class="pg-error" id="pg-wap-error" data-error="wap"></small>
+            </div>
+            <div class="pg-field">
+              <label for="pg-reference">参考样式链接</label>
+              <input id="pg-reference" data-input="reference" type="url" autocomplete="off" spellcheck="false" placeholder="粘贴 Figma 参考页面或节点链接" aria-describedby="pg-reference-error" />
+              <small class="pg-error" id="pg-reference-error" data-error="reference"></small>
+            </div>
+            <div class="pg-field">
+              <label for="pg-layout">页面整体布局</label>
+              <select id="pg-layout" data-input="layout">
+                <option value="">未指定</option>
+                <option value="wap" data-wap-layout disabled>参考 WAP 布局（需填写需求原型）</option>
+                <option value="sidebar-topbar">侧边栏 + 顶栏</option>
+                <option value="sidebar">侧边栏 + 内容区</option>
+                <option value="topbar">顶栏导航 + 内容区</option>
+                <option value="split">左右分栏</option>
+                <option value="custom">自定义布局</option>
+              </select>
+            </div>
+            <div class="pg-field" data-custom-layout hidden>
+              <label for="pg-layout-custom">自定义布局描述 <span>必填</span></label>
+              <input id="pg-layout-custom" data-input="layoutCustom" type="text" autocomplete="off" placeholder="例如左侧导航，右侧列表与详情分栏" aria-describedby="pg-layout-custom-error" />
+              <small class="pg-error" id="pg-layout-custom-error" data-error="layoutCustom"></small>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="pg-stage" data-stage-panel="one" aria-labelledby="pg-stage-one-title">
+        <h2 id="pg-stage-one-title">全局规划</h2>
+        <p>让 Agent 通读 PRD，列出各模块的页面、状态和拟用组件。确认规划后，再开始画原型。</p>
+        <a class="navy-link-arrow pg-guide" href={sitePath(stages[0].guide)}>查看全局规划教程</a>
+      </section>
+
+      <section class="pg-stage" data-stage-panel="two" aria-labelledby="pg-stage-two-title">
+        <h2 id="pg-stage-two-title">制作原型</h2>
+        <p>按已确认的规划逐个制作模块。Agent 会把可编辑的页面和空白 Interaction 画板放到指定作业区。</p>
+        <div class="pg-fields">
+          <div class="pg-field">
+            <label for="pg-scope">这次制作的模块 <span>必填</span></label>
+            <input id="pg-scope" data-input="scope" type="text" required autocomplete="off" placeholder="例如任务管理" aria-describedby="pg-scope-error" />
+            <small class="pg-error" id="pg-scope-error" data-error="scope"></small>
+          </div>
+          <div class="pg-field">
+            <label for="pg-target">Figma 作业区链接 <span>必填</span></label>
+            <input id="pg-target" data-input="target" type="url" required autocomplete="off" spellcheck="false" placeholder="粘贴目标 Page 或 Section 的链接" aria-describedby="pg-target-error" />
+            <small class="pg-error" id="pg-target-error" data-error="target"></small>
+          </div>
+          <div class="pg-field">
+            <label for="pg-plan-mode">已确认的全局规划</label>
+            <select id="pg-plan-mode" data-input="planMode">
+              <option value="conversation">沿用当前 Agent 对话里的规划</option>
+              <option value="provided">提供规划位置或已确认内容</option>
+            </select>
+          </div>
+          <div class="pg-field" data-plan-source hidden>
+            <label for="pg-plan">规划位置或已确认内容 <span>必填</span></label>
+            <textarea id="pg-plan" data-input="plan" rows="3" placeholder="粘贴已确认的规划与设计约定，或填写 Agent 可读取的位置" aria-describedby="pg-plan-error"></textarea>
+            <small class="pg-error" id="pg-plan-error" data-error="plan"></small>
+          </div>
+        </div>
+        <details class="pg-options">
+          <summary>页面和画板怎么排</summary>
+          <ul>
+            <li>按操作流程分行。点击和 hover 等状态单独出图，用 cursor 标出操作位置。</li>
+            <li>打开弹窗或抽屉时压暗背景，把说明写在 Interaction 画板上。</li>
+            <li>完整页面右侧紧贴纯黑的 Interaction 画板，宽 1200 px、与页面等高。</li>
+            <li>说明板与下一页之间、行与行之间各留 200 px。</li>
+          </ul>
+        </details>
+        <a class="navy-link-arrow pg-guide" href={sitePath(stages[1].guide)}>查看原型制作教程</a>
+      </section>
+
+      <section class="pg-stage" data-stage-panel="three" aria-labelledby="pg-stage-three-title">
+        <h2 id="pg-stage-three-title">说明与审查</h2>
+        <p>对照 PRD 检查当前模块，再写交互说明。原型默认只读。要做独立审查，就在新对话里使用这段提示词。</p>
+        <div class="pg-fields">
+          <div class="pg-field">
+            <label for="pg-result">当前原型链接 <span>必填</span></label>
+            <input id="pg-result" data-input="result" type="url" required autocomplete="off" spellcheck="false" placeholder="粘贴当前 Section 或节点的链接" aria-describedby="pg-result-error" />
+            <small class="pg-error" id="pg-result-error" data-error="result"></small>
+          </div>
+        </div>
+        <details class="pg-options">
+          <summary>说明样例、语言与修改权限 <span>选填</span></summary>
+          <div class="pg-fields">
+            <div class="pg-field">
+              <label for="pg-spec-reference">交互说明参考样例</label>
+              <input id="pg-spec-reference" data-input="specReference" type="url" autocomplete="off" spellcheck="false" placeholder="粘贴已定稿的 Figma 说明节点链接" aria-describedby="pg-spec-reference-error" />
+              <small class="pg-error" id="pg-spec-reference-error" data-error="specReference"></small>
+            </div>
+            <div class="pg-field">
+              <label for="pg-language">交互说明语言</label>
+              <select id="pg-language" data-input="language">
+                <option value="auto">沿用项目定稿，缺少样例时用中文</option>
+                <option value="zh">中文（保留实际 UI 标签）</option>
+                <option value="en">英文（保留实际 UI 标签）</option>
+              </select>
+            </div>
+            <label class="pg-check">
+              <input data-input="repair" type="checkbox" />
+              <span>同时修改已查明的原型问题<small>只改当前模块。涉及业务取舍时，Agent 会先问你。</small></span>
+            </label>
+          </div>
+        </details>
+        <div class="pg-guide-links">
+          <a class="navy-link-arrow pg-guide" href={sitePath(stages[2].guide)}>查看交互说明教程</a>
+          <a class="navy-link-arrow pg-guide" href={sitePath('/workflows/review/')}>查看审查教程</a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="pg-previews" aria-labelledby="pg-preview-title">
+      <header class="pg-preview-heading"><h2 id="pg-preview-title">提示词预览</h2></header>
+      {stages.map(({ id, title, copy, initial }) => (
+        <div class="pg-preview" data-stage-preview={id}>
+          <details open>
+            <summary><span>{title}</span><span class="pg-count" data-count={id}></span></summary>
+            <textarea class="pg-prompt" data-output={id} aria-label={`${title}提示词`} readonly spellcheck="false"></textarea>
+          </details>
+          <div class="pg-copy-row">
+            <button class="navy-btn navy-btn-primary" type="button" data-copy={id} disabled>{copy}</button>
+            <small data-stage-help={id}>{initial}</small>
+          </div>
+        </div>
+      ))}
+      <p class="pg-sr-only" role="status" data-copy-status></p>
+    </aside>
+  </form>
+  <p class="pg-local-note">提示词在浏览器内生成。输入不会上传或保存。</p>
+</div>
