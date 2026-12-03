@@ -24,7 +24,7 @@
 /                                   首页（意图分流入口 + 技能速览）
 │
 ├── /start/                         1. 入门（一次性搭建与心智切换）
-│   ├── /start/mental-model/        Agent 心智模型（4 个核心概念与权限边界）
+│   ├── /start/mental-model/        大模型与Agent（4 个核心概念）
 │   ├── /start/setup-client/        选择客户端与连接 Figma（只读 vs 可写方案）
 │   ├── /start/install-skills/      安装与更新技能包
 │   └── /start/first-run/           10 分钟首跑演练（最小闭环实战）
@@ -72,7 +72,7 @@
 | 路由 | 页面标题 | 核心内容 | 解决的核心痛点 |
 | --- | --- | --- | --- |
 | `/start/` | 入门总览 | 15 分钟上车路线图与前后端权限说明 | 不知道从哪一篇开始看 |
-| `/start/mental-model/` | Agent 心智模型 | Chatbot vs Workflow vs Agent；Prompt / Skill / MCP / Context 四要素；只读与可写边界 | 把 AI 当聊天框用、分不清技能和连接器 |
+| `/start/mental-model/` | 大模型与Agent | 普通对话、固定脚本和 Agent 的区别，以及 Prompt、Skill、MCP 和 Context 的作用 | 把 AI 当聊天框用、分不清技能和连接器 |
 | `/start/setup-client/` | 客户端与连接 Figma | 客户端选型表（聊天型 vs 本地开发型）+ Figma 连接方案对比（官方 MCP vs 本地插件） | 不知道选哪个客户端、担心误改正式设计稿 |
 | `/start/install-skills/` | 安装与更新技能包 | 一键自动安装指令 + 各平台手动导入步骤 + 包结构区别 | 技能装不上、ZIP 结构选错 |
 | `/start/first-run/` | 10 分钟首跑演练 | 用示例 PRD 先跑只读文字草稿，确认理解后再小范围写入空白画布 | 看懂了概念但不敢在实际项目里试 |

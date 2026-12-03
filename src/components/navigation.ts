@@ -12,8 +12,15 @@ export function setupNavigation(header: HTMLElement) {
   const desktop = window.matchMedia('(min-width: 56rem)');
   let active: Disclosure | undefined;
   let openedByHover = false;
+  let hoverCloseTimer: number | undefined;
+
+  function cancelHoverClose() {
+    window.clearTimeout(hoverCloseTimer);
+    hoverCloseTimer = undefined;
+  }
 
   function closeDisclosure(restoreFocus = false) {
+    cancelHoverClose();
     if (!active) return;
     const { link, panel } = active;
     if (restoreFocus) link.focus();
@@ -24,6 +31,7 @@ export function setupNavigation(header: HTMLElement) {
 
   function openDisclosure(disclosure: Disclosure, hover: boolean) {
     if (active !== disclosure) closeDisclosure();
+    else cancelHoverClose();
     active = disclosure;
     openedByHover = hover;
     disclosure.link.setAttribute('aria-expanded', 'true');
@@ -55,14 +63,23 @@ export function setupNavigation(header: HTMLElement) {
     });
 
     group.addEventListener('pointerenter', (event) => {
-      if (!desktop.matches || event.pointerType !== 'mouse' || active === disclosure) return;
+      if (!desktop.matches || event.pointerType !== 'mouse') return;
+      if (active === disclosure) {
+        cancelHoverClose();
+        return;
+      }
       if (active?.panel.contains(document.activeElement)) return;
       openDisclosure(disclosure, true);
     });
 
     group.addEventListener('pointerleave', (event) => {
       if (event.pointerType !== 'mouse' || active !== disclosure || !openedByHover) return;
-      if (!group.contains(document.activeElement)) closeDisclosure();
+      if (group.contains(document.activeElement)) return;
+      cancelHoverClose();
+      hoverCloseTimer = window.setTimeout(() => {
+        hoverCloseTimer = undefined;
+        if (active === disclosure && openedByHover && !group.contains(document.activeElement)) closeDisclosure();
+      }, 200);
     });
   }
 

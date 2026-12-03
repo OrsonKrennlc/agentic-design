@@ -1,27 +1,35 @@
 ---
 import { brand, footerColumns, repository, sitePath } from '../lib/site';
 import workflow from '../../_data/web_workflow.json';
+
+interface Props {
+  showStart: boolean;
+}
+
+const { showStart } = Astro.props;
 ---
 
 <footer class="navy-footer-wrap">
-  <div class="navy-footer-gradient">
-    <div class="container navy-prefooter">
-      <div class="navy-rail">
-        <div class="navy-rail-aside">
-          <p class="navy-eyebrow">/// START NOW</p>
-        </div>
-        <div class="navy-rail-main navy-prefooter-main">
-          <div>
-            <h2>十分钟跑通最小 <em>Agent</em> 工作流</h2>
-            <p class="navy-prefooter-lead">不用写代码，先在只读模式下出文字草稿，确认后再连 Figma 写入说明板。</p>
+  <div class:list={['navy-footer-gradient', { 'with-start': showStart }]}>
+    {showStart && (
+      <div class="container navy-prefooter">
+        <div class="navy-rail">
+          <div class="navy-rail-aside">
+            <p class="navy-eyebrow">/// START NOW</p>
           </div>
-          <div class="navy-prefooter-actions">
-            <a class="navy-btn navy-btn-dark" href={sitePath('/start/')}>从入门开始</a>
-            <a class="navy-link-arrow" href={sitePath('/toolkit/prompt-builder/')}>打开提示词生成器</a>
+          <div class="navy-rail-main navy-prefooter-main">
+            <div>
+              <h2>十分钟跑通最小 <em>Agent</em> 工作流</h2>
+              <p class="navy-prefooter-lead">不用写代码，先在只读模式下出文字草稿，确认后再连 Figma 写入说明板。</p>
+            </div>
+            <div class="navy-prefooter-actions">
+              <a class="navy-btn navy-btn-dark" href={sitePath('/start/')}>从入门开始</a>
+              <a class="navy-link-arrow" href={sitePath('/toolkit/prompt-builder/')}>打开提示词生成器</a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    )}
 
     <div class="container navy-footer-grid">
       <div class="navy-footer-status">
@@ -45,9 +53,8 @@ import workflow from '../../_data/web_workflow.json';
     <div class="navy-footer-bottom">
       <div class="container navy-footer-bottom-inner">
         <a class="navy-footer-wordmark" href={sitePath('/')}>AGENTIC DESIGN</a>
-        <p class="navy-footer-meta">{brand} · Apache-2.0 Open Source</p>
+        <p class="navy-footer-meta">{brand} by Jerry Shen</p>
         <div class="navy-footer-legal">
-          <a href={sitePath('/about/')}>关于本站</a>
           <a href={repository}>GitHub</a>
         </div>
       </div>
@@ -62,12 +69,15 @@ import workflow from '../../_data/web_workflow.json';
 
   .navy-footer-gradient {
     background-color: var(--navy-deep);
+    color: #ffffff;
+  }
+
+  .navy-footer-gradient.with-start {
     background-image:
       linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.88) 16%, rgba(255, 255, 255, 0) 42%),
       radial-gradient(85% 60% at 32% 52%, rgba(92, 114, 248, 0.72) 0%, rgba(47, 77, 240, 0.35) 45%, rgba(7, 11, 34, 0) 78%),
       radial-gradient(65% 55% at 78% 48%, rgba(145, 162, 255, 0.56) 0%, rgba(7, 11, 34, 0) 74%),
       linear-gradient(180deg, #ffffff 0%, #c6d0ff 28%, #2842dc 54%, #070b22 76%, #070b22 100%);
-    color: #ffffff;
   }
 
   .navy-prefooter {

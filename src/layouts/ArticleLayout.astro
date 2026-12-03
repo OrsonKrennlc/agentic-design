@@ -16,7 +16,7 @@ const previous = chapterIndex > 0 ? topic.tutorials[chapterIndex - 1] : undefine
 const next = chapterIndex >= 0 && chapterIndex < topic.tutorials.length - 1 ? topic.tutorials[chapterIndex + 1] : undefined;
 ---
 
-<SiteLayout title={title} description={description} path={path} headerTheme="light" noIndex={draft}>
+<SiteLayout title={title} description={description} path={path} headerTheme="light" noIndex={draft} showFooterStart={false}>
   <header class="article-header">
     <div class="container">
       <div class="navy-rail">

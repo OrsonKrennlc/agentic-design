@@ -65,6 +65,17 @@ const current = (target: string) => (path === target ? 'page' : undefined);
   </div>
 </header>
 
+<noscript>
+  <style is:inline>
+    @media (width < 56rem) {
+      [data-site-header].site-header.is-dark {
+        position: relative;
+        background: var(--navy-deep);
+      }
+    }
+  </style>
+</noscript>
+
 <script>
   import { setupNavigation } from './navigation';
 

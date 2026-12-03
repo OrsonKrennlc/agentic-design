@@ -1,10 +1,7 @@
 ---
 import ArticleSection from '@/components/article/ArticleSection.astro';
 import ArticleTable from '@/components/article/ArticleTable.astro';
-import { tutorialHref } from '@/lib/site';
 import { sections } from './meta';
-
-const setupHref = tutorialHref('start/setup-client');
 ---
 
 <ArticleSection heading={sections.capabilities} eyebrow="01">
@@ -82,13 +79,4 @@ const setupHref = tutorialHref('start/setup-client');
       </tr>
     </tbody>
   </ArticleTable>
-</ArticleSection>
-
-<ArticleSection heading={sections.permissions} eyebrow="03">
-  <p>Skill 管「怎么做」，Figma 连接管「能不能动手改」，两件事相互独立。哪怕你还没有配置 Figma 连接，只要把 PRD 和页面截图发进对话，装好 Skill 的 Agent 一样能写出可直接复制的交互说明和审查报告。</p>
-  <ul>
-    <li><strong>先用只读模式</strong>：做全局 UX 规划、审原型漏洞、起草交互说明正文时用只读，不用担心画板被改乱。</li>
-    <li><strong>再开可写模式</strong>：等文字方案确认好了，再把测试副本或空白 Section 链接交给 Agent，让它往画布里搭页面或写说明板。</li>
-  </ul>
-  <p><a class="navy-link-arrow" href={setupHref}>下一步：选择客户端与连接 Figma</a></p>
 </ArticleSection>

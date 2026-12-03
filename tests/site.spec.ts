@@ -8,7 +8,7 @@ test('all Sitemap routes return 200, reload cleanly, and downloads keep their pa
   const routes = [
     { path: './', heading: /让 Agent 分担 UI\/UX 重复工作/ },
     { path: 'start/', heading: /十分钟搭好 Agent 环境/ },
-    { path: 'start/mental-model/', heading: 'Agent 心智模型' },
+    { path: 'start/mental-model/', heading: '大模型与Agent' },
     { path: 'start/setup-client/', heading: '选择客户端与连接 Figma' },
     { path: 'start/install-skills/', heading: '安装与更新技能包' },
     { path: 'start/first-run/', heading: '10 分钟首跑演练' },
@@ -121,7 +121,7 @@ test('desktop hover keeps dropdown open and Escape closes it', async ({ page }) 
   const startLink = nav.getByRole('link', { name: '入门', exact: true });
   const workflowsLink = nav.getByRole('link', { name: '实战工作流', exact: true });
   const panel = nav.locator('#nav-start');
-  const firstChild = panel.getByRole('link', { name: '心智模型', exact: true });
+  const firstChild = panel.getByRole('link', { name: '大模型与Agent', exact: true });
 
   await startLink.hover();
   await expect(startLink).toHaveAttribute('aria-expanded', 'true');
@@ -136,6 +136,30 @@ test('desktop hover keeps dropdown open and Escape closes it', async ({ page }) 
   await expect(page).toHaveURL(/\/workflows\/$/);
 });
 
+test('desktop hover closes after 200ms and re-entering cancels the close', async ({ page }) => {
+  await page.goto('./');
+  await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now() + 1000));
+
+  const panel = page.locator('#nav-start');
+  const group = page.locator('[data-nav-group]').filter({ has: panel });
+  const mouse = { pointerType: 'mouse' };
+
+  await group.dispatchEvent('pointerenter', mouse);
+  await group.dispatchEvent('pointerleave', mouse);
+  await page.clock.runFor(199);
+  expect(await panel.isVisible()).toBe(true);
+  await page.clock.runFor(1);
+  expect(await panel.isHidden()).toBe(true);
+
+  await group.dispatchEvent('pointerenter', mouse);
+  await group.dispatchEvent('pointerleave', mouse);
+  await page.clock.runFor(100);
+  await group.dispatchEvent('pointerenter', mouse);
+  await page.clock.runFor(200);
+  expect(await panel.isVisible()).toBe(true);
+});
+
 test('keyboard users can open dropdowns with ArrowDown and restore focus with Escape', async ({ page, browserName }) => {
   const tab = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
   await page.goto('./');
@@ -147,7 +171,7 @@ test('keyboard users can open dropdowns with ArrowDown and restore focus with Es
   await startLink.focus();
   await expect(startLink).toHaveAttribute('aria-expanded', 'true');
   await page.keyboard.press('ArrowDown');
-  await expect(nav.locator('#nav-start').getByRole('link', { name: '心智模型', exact: true })).toBeFocused();
+  await expect(nav.locator('#nav-start').getByRole('link', { name: '大模型与Agent', exact: true })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(startLink).toBeFocused();
   await expect(startLink).toHaveAttribute('aria-expanded', 'false');
@@ -207,10 +231,32 @@ test('homepage shows Navy mosaic pathways, workflow directory, and skill downloa
   await page.goto('./');
   const main = page.getByRole('main');
   await expect(main.getByRole('link', { name: '从入门开始' })).toHaveAttribute('href', /\/start\/$/);
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const heading = (await main.getByRole('heading', { level: 1 }).boundingBox())!;
+    const actions = (await main.locator('.home-hero-actions').boundingBox())!;
+    const intro = (await main.locator('.home-hero-lead').boundingBox())!;
+    expect(heading.y + heading.height).toBeLessThan(actions.y);
+    expect(actions.y + actions.height).toBeLessThan(intro.y);
+  }
   await expect(main.locator('.pathway-mosaic > a')).toHaveCount(3);
   await expect(main.getByRole('link', { name: '下载 Web 原型设计 标准 ZIP' })).toHaveAttribute('href', /\/dist\/web-prototype-design\.zip$/);
   await expect(main.getByRole('link', { name: '下载 TV 端交互说明 Flat ZIP' })).toHaveAttribute('href', /\/dist\/flat\/tvos-interaction-spec\.zip$/);
   await expect(main.getByRole('button', { name: '复制安装提示词' })).toBeVisible();
+});
+
+test('articles have the standard footer and omit the Start Now block', async ({ page }) => {
+  await page.goto('start/mental-model/');
+  await expect(page.getByRole('main').locator('#readonly-vs-writable')).toHaveCount(0);
+  await expect(page.getByText('只读模式和可写模式怎么选', { exact: true })).toHaveCount(0);
+  const footer = page.getByRole('contentinfo');
+  await expect(footer.getByText('Agentic Design Handbook by Jerry Shen', { exact: true })).toBeVisible();
+  await expect(footer.getByText('START NOW', { exact: false })).toHaveCount(0);
+  await expect(footer.getByRole('link', { name: '关于本站' })).toHaveCount(0);
+  await expect(footer.getByRole('link', { name: 'GitHub', exact: true })).toBeVisible();
+
+  await page.goto('./');
+  await expect(footer.getByText('START NOW', { exact: false })).toBeVisible();
 });
 
 test('P0 baseline examples, templates, chapter nav, and working areas diagram load properly', async ({ page, browserName }) => {

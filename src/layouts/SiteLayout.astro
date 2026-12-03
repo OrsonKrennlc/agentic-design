@@ -11,9 +11,10 @@ interface Props {
   path: string;
   headerTheme?: 'dark' | 'light';
   noIndex?: boolean;
+  showFooterStart?: boolean;
 }
 
-const { title, description, path, headerTheme = 'light', noIndex = false } = Astro.props;
+const { title, description, path, headerTheme = 'light', noIndex = false, showFooterStart = true } = Astro.props;
 const pageTitle = path === '/' ? brand : `${title} | ${brand}`;
 const canonical = new URL(sitePath(path), Astro.site);
 ---
@@ -36,7 +37,7 @@ const canonical = new URL(sitePath(path), Astro.site);
     <div class="page-shell">
       <SiteHeader path={path} theme={headerTheme} />
       <main id="main-content" tabindex="-1"><slot /></main>
-      <SiteFooter />
+      <SiteFooter showStart={showFooterStart} />
     </div>
   </body>
 </html>
