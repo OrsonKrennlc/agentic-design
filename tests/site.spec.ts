@@ -307,6 +307,7 @@ test('homepage shows Navy mosaic pathways, workflow directory, and skill downloa
   await expect(hero.getByRole('link')).toHaveCount(1);
   const lead = hero.locator('.home-hero-lead');
   await expect(lead).toHaveText('面向 UI/UX 交互与产品设计师的 Agent 手册与技能库：读懂 PRD、用组件拼原型、写交互说明并核对遗漏。');
+  await expect(lead).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(main.locator('.section-intro-head p, .downloads-sub')).toHaveCount(0);
   const rows = main.locator('.navy-hairline-row');
   await expect(rows.locator('.navy-tag')).toHaveText(['01', '02', '03', '04', '05', '06']);
