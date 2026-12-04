@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://www.orsonkrennlc.cc.cd',
-  base: '/design-skills-by-jerry',
+  base: '/agentic-design',
   trailingSlash: 'always',
   output: 'static',
   outDir: './site-dist',

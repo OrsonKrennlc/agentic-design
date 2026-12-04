@@ -2,7 +2,7 @@ import { articles, type ArticleSection } from './articles';
 import { faqPath, faqSections, faqTitle } from './faq';
 
 export const brand = 'Agentic Design Handbook';
-export const repository = 'https://github.com/OrsonKrennlc/design-skills-by-jerry';
+export const repository = 'https://github.com/OrsonKrennlc/agentic-design';
 
 export const installPrompt = [
   '阅读这个仓库的说明，帮我将 skills/ 下的全部技能安装到当前使用的 Agent 中：',

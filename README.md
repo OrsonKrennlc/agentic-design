@@ -2,10 +2,10 @@
 
 这里收集了用于辅助 UX/UI 设计的 Agent 技能，覆盖 TV 端（OS 10、OS Go!、majica）与 Web 端（SSP、WI）的原型制作、交互说明编写和原型审查。
 
-**Web 工作流 v1.0.3** · [文档网站](https://www.orsonkrennlc.cc.cd/design-skills-by-jerry/) · [历史发布](https://github.com/OrsonKrennlc/design-skills-by-jerry/releases) · [工作流版本清单](dist/versions/1.0.3/manifest.json) · [校验值](dist/SHA256SUMS)
+**Web 工作流 v1.0.3** · [文档网站](https://www.orsonkrennlc.cc.cd/agentic-design/) · [历史发布](https://github.com/OrsonKrennlc/agentic-design/releases) · [工作流版本清单](dist/versions/1.0.3/manifest.json) · [校验值](dist/SHA256SUMS)
 
 * **直接来装 Skill**：看下方[快速安装](#快速安装)与[技能清单](#技能清单与独立下载)。
-* **第一次用 Agent**：先读 [Agent 使用入门](https://www.orsonkrennlc.cc.cd/design-skills-by-jerry/start/mental-model/)，再按[新手路径](#新手路径从零开始跑通流程)推进。
+* **第一次用 Agent**：先读 [Agent 使用入门](https://www.orsonkrennlc.cc.cd/agentic-design/start/mental-model/)，再按[新手路径](#新手路径从零开始跑通流程)推进。
 
 ## 快速安装
 
@@ -15,7 +15,7 @@
 
 ```text
 阅读这个仓库的说明，帮我将 skills/ 下的全部技能安装到当前使用的 Agent 中：
-https://github.com/OrsonKrennlc/design-skills-by-jerry
+https://github.com/OrsonKrennlc/agentic-design
 请根据当前环境选择正确的安装方式，保留完整技能文件夹和参考资料。
 完成后列出已安装的技能和安装位置；需要我完成的步骤，请给出具体操作。
 ```
@@ -26,11 +26,11 @@ https://github.com/OrsonKrennlc/design-skills-by-jerry
 
 | 平台 | 技能怎么装 | Figma 怎么连 | 详细步骤 |
 | --- | --- | --- | --- |
-| ChatGPT / Codex | 桌面端本地 Codex / Work 环境安装单个技能文件夹；网页聊天可作参考附件 | 官方 Figma 插件；本地 Codex 可用官方远程 MCP 或 Figwright | [安装步骤](https://www.orsonkrennlc.cc.cd/design-skills-by-jerry/start/install-skills/#chatgpt-codex) |
-| Claude | `Customize → Skills → Upload a skill` 上传单个 ZIP；Claude Code 也可用技能文件夹 | Claude Figma connector；Claude Code 官方插件；或本地 Figwright | [安装步骤](https://www.orsonkrennlc.cc.cd/design-skills-by-jerry/start/install-skills/#claude-web) |
-| Antigravity | 完整技能文件夹放入项目 `.agents/skills/` | 本地 Figwright MCP | [安装步骤](https://www.orsonkrennlc.cc.cd/design-skills-by-jerry/start/install-skills/#antigravity) |
-| WorkBuddy | 技能 → 添加技能 → 导入本地技能包 | 自定义本地 MCP 连接 Figwright | [安装步骤](https://www.orsonkrennlc.cc.cd/design-skills-by-jerry/start/install-skills/#workbuddy) |
-| TRAE | 完整技能文件夹放入 `.trae/skills/`，或从技能设置导入 | 本地 MCP 连接 Figwright | [安装步骤](https://www.orsonkrennlc.cc.cd/design-skills-by-jerry/start/install-skills/#trae) |
+| ChatGPT / Codex | 桌面端本地 Codex / Work 环境安装单个技能文件夹；网页聊天可作参考附件 | 官方 Figma 插件；本地 Codex 可用官方远程 MCP 或 Figwright | [安装步骤](https://www.orsonkrennlc.cc.cd/agentic-design/start/install-skills/#chatgpt-codex) |
+| Claude | `Customize → Skills → Upload a skill` 上传单个 ZIP；Claude Code 也可用技能文件夹 | Claude Figma connector；Claude Code 官方插件；或本地 Figwright | [安装步骤](https://www.orsonkrennlc.cc.cd/agentic-design/start/install-skills/#claude-web) |
+| Antigravity | 完整技能文件夹放入项目 `.agents/skills/` | 本地 Figwright MCP | [安装步骤](https://www.orsonkrennlc.cc.cd/agentic-design/start/install-skills/#antigravity) |
+| WorkBuddy | 技能 → 添加技能 → 导入本地技能包 | 自定义本地 MCP 连接 Figwright | [安装步骤](https://www.orsonkrennlc.cc.cd/agentic-design/start/install-skills/#workbuddy) |
+| TRAE | 完整技能文件夹放入 `.trae/skills/`，或从技能设置导入 | 本地 MCP 连接 Figwright | [安装步骤](https://www.orsonkrennlc.cc.cd/agentic-design/start/install-skills/#trae) |
 
 ### 一句话启动示例
 
@@ -50,27 +50,27 @@ Skill 只规定“怎么做”，不提供 Figma 访问权限。需要读写画�
 
 | 技能名称 | 适用端与场景 | 核心交付物 | 适用范围提示 | 独立下载 |
 | --- | --- | --- | --- | --- |
-| [web-prototype-design](skills/web-prototype-design/SKILL.md) | Web 端原型设计 | 全局 UX 规划、可编辑的 Figma 页面与关键状态 | 含 SSP 设计风格约定，其他项目需提供当前设计系统与参考页 | [ZIP](https://orsonkrennlc.github.io/design-skills-by-jerry/dist/web-prototype-design.zip) · [Flat ZIP](https://orsonkrennlc.github.io/design-skills-by-jerry/dist/flat/web-prototype-design.zip) |
-| [web-interaction-spec](skills/web-interaction-spec/SKILL.md) | Web 端说明与审查 | `Interaction` 说明板、正文草稿或原型审查报告 | 适用于 Web 与后台系统 | [ZIP](https://orsonkrennlc.github.io/design-skills-by-jerry/dist/web-interaction-spec.zip) · [Flat ZIP](https://orsonkrennlc.github.io/design-skills-by-jerry/dist/flat/web-interaction-spec.zip) |
-| [tvos-interaction-spec](skills/tvos-interaction-spec/SKILL.md) | TV 端交互说明 | `Screen Design / Entry Point / Interaction / Controls` | 参考 OS 10 Home 与 majica，其他项目需提供焦点规则与定稿样例 | [ZIP](https://orsonkrennlc.github.io/design-skills-by-jerry/dist/tvos-interaction-spec.zip) · [Flat ZIP](https://orsonkrennlc.github.io/design-skills-by-jerry/dist/flat/tvos-interaction-spec.zip) |
+| [web-prototype-design](skills/web-prototype-design/SKILL.md) | Web 端原型设计 | 全局 UX 规划、可编辑的 Figma 页面与关键状态 | 含 SSP 设计风格约定，其他项目需提供当前设计系统与参考页 | [ZIP](https://www.orsonkrennlc.cc.cd/agentic-design/dist/web-prototype-design.zip) · [Flat ZIP](https://www.orsonkrennlc.cc.cd/agentic-design/dist/flat/web-prototype-design.zip) |
+| [web-interaction-spec](skills/web-interaction-spec/SKILL.md) | Web 端说明与审查 | `Interaction` 说明板、正文草稿或原型审查报告 | 适用于 Web 与后台系统 | [ZIP](https://www.orsonkrennlc.cc.cd/agentic-design/dist/web-interaction-spec.zip) · [Flat ZIP](https://www.orsonkrennlc.cc.cd/agentic-design/dist/flat/web-interaction-spec.zip) |
+| [tvos-interaction-spec](skills/tvos-interaction-spec/SKILL.md) | TV 端交互说明 | `Screen Design / Entry Point / Interaction / Controls` | 参考 OS 10 Home 与 majica，其他项目需提供焦点规则与定稿样例 | [ZIP](https://www.orsonkrennlc.cc.cd/agentic-design/dist/tvos-interaction-spec.zip) · [Flat ZIP](https://www.orsonkrennlc.cc.cd/agentic-design/dist/flat/tvos-interaction-spec.zip) |
 
-每个技能提供两种打包结构：`dist/<skill-name>.zip` 内含完整技能文件夹，`dist/flat/<skill-name>.zip` 根层直接包含 `SKILL.md`，按所用平台要求选择即可。历史版本安装包可在 [Releases](https://github.com/OrsonKrennlc/design-skills-by-jerry/releases) 中获取。
+每个技能提供两种打包结构：`dist/<skill-name>.zip` 内含完整技能文件夹，`dist/flat/<skill-name>.zip` 根层直接包含 `SKILL.md`，按所用平台要求选择即可。历史版本安装包可在 [Releases](https://github.com/OrsonKrennlc/agentic-design/releases) 中获取。
 
 ## 新手路径：从零开始跑通流程
 
 如果你平时不做代码开发，第一次用 Agent 辅助 Figma 设计，建议按下面四步走：
 
-1. **建立基本认知**：先读 [Agent 使用入门](https://www.orsonkrennlc.cc.cd/design-skills-by-jerry/start/mental-model/)，了解 Prompt、Skill 与 Figma 连接的分工，以及画布防误改和结果检查方法。
-2. **安装技能包**：按 [安装教程](https://www.orsonkrennlc.cc.cd/design-skills-by-jerry/start/install-skills/) 把技能导入你常用的客户端。
-3. **打通 Figma 连接**：按 [Figma 连接教程](https://www.orsonkrennlc.cc.cd/design-skills-by-jerry/start/setup-client/) 选择只读模式（先出文字草稿或审查报告）或可写模式（官方 MCP / Figwright）。
-4. **复制提示词开干**：到 [使用方法与提示词](https://www.orsonkrennlc.cc.cd/design-skills-by-jerry/toolkit/prompt-builder/) 按场景选取模板，建议先拿一份不含敏感信息的 PRD 和页面副本试跑。
+1. **建立基本认知**：先读 [Agent 使用入门](https://www.orsonkrennlc.cc.cd/agentic-design/start/mental-model/)，了解 Prompt、Skill 与 Figma 连接的分工，以及画布防误改和结果检查方法。
+2. **安装技能包**：按 [安装教程](https://www.orsonkrennlc.cc.cd/agentic-design/start/install-skills/) 把技能导入你常用的客户端。
+3. **打通 Figma 连接**：按 [Figma 连接教程](https://www.orsonkrennlc.cc.cd/agentic-design/start/setup-client/) 选择只读模式（先出文字草稿或审查报告）或可写模式（官方 MCP / Figwright）。
+4. **复制提示词开干**：到 [使用方法与提示词](https://www.orsonkrennlc.cc.cd/agentic-design/toolkit/prompt-builder/) 按场景选取模板，建议先拿一份不含敏感信息的 PRD 和页面副本试跑。
 
 ## 仓库结构、文档网站与维护
 
-在线手册使用 Astro 构建，通过 GitHub Actions 发布到 [GitHub Pages](https://orsonkrennlc.github.io/design-skills-by-jerry/)。首页在 `src/pages/index.astro`，新教程在 `src/articles/`。旧书签会跳转到新版内容。
+在线手册使用 Astro 构建，通过 GitHub Actions 发布到 [GitHub Pages](https://www.orsonkrennlc.cc.cd/agentic-design/)。首页在 `src/pages/index.astro`，新教程在 `src/articles/`。站内保留了旧版教程的跳转入口。
 
 ```text
-design-skills-by-jerry/
+agentic-design/
 ├── README.md                       GitHub 仓库入口
 ├── src/                            Astro 网站和新版教程
 ├── VERSION                         项目版本

@@ -82,7 +82,7 @@ npm ci
 npm run dev
 ```
 
-访问 `http://localhost:4321/design-skills-by-jerry/`。执行类型检查、静态构建和浏览器验证：
+访问 `http://localhost:4321/agentic-design/`。执行类型检查、静态构建和浏览器验证：
 
 ```bash
 npm run check
