@@ -5,9 +5,10 @@ import { SkillCards } from './SkillCards';
 
 interface Props {
   showInstallPrompt?: boolean;
+  hideDescription?: boolean;
 }
 
-const { showInstallPrompt = false } = Astro.props;
+const { showInstallPrompt = false, hideDescription = false } = Astro.props;
 const skillItems = skills.map((skill) => ({
   ...skill,
   zipHref: sitePath(`/dist/${skill.name}.zip`),
@@ -19,7 +20,7 @@ const skillItems = skills.map((skill) => ({
   <div class="downloads-head">
     <div>
       <h2 id="downloads-heading">开源设计技能包</h2>
-      <p class="downloads-sub">支持标准 ZIP 与 Flat ZIP，配合 Figma 连接器或独立文本草稿使用。</p>
+      {!hideDescription && <p class="downloads-sub">支持标准 ZIP 与 Flat ZIP，配合 Figma 连接器或独立文本草稿使用。</p>}
     </div>
     <a class="navy-link-arrow" href={tutorialHref('start/install-skills')}>安装说明</a>
   </div>

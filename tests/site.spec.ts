@@ -298,14 +298,20 @@ test('prompt builder opens a linked stage directly and fits narrow screens', asy
 test('homepage shows Navy mosaic pathways, workflow directory, and skill downloads', async ({ page }) => {
   await page.goto('./');
   const main = page.getByRole('main');
-  await expect(main.getByRole('link', { name: '从入门开始' })).toHaveAttribute('href', /\/start\/$/);
+  const hero = main.locator('section').first();
+  await expect(hero.getByRole('link', { name: '开始', exact: true })).toHaveAttribute('href', /\/start\/$/);
+  await expect(hero.getByRole('link', { name: /^提示词生成器/ })).toHaveAttribute('href', /\/toolkit\/prompt-builder\/$/);
+  await expect(hero.locator('p')).toHaveCount(0);
+  await expect(main.locator('.section-intro-head p, .downloads-sub')).toHaveCount(0);
+  const rows = main.locator('.navy-hairline-row');
+  await expect(rows.locator('.navy-tag')).toHaveText(['01', '02', '03', '04', '05', '06']);
+  await expect(rows.locator('h3')).toHaveText(['整理需求', '全局规划', '搭建原型', '撰写交互说明', '对抗审查', '创建自己的skill']);
+  await expect(rows.locator('p')).toHaveCount(0);
   for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     const heading = (await main.getByRole('heading', { level: 1 }).boundingBox())!;
     const actions = (await main.locator('.home-hero-actions').boundingBox())!;
-    const intro = (await main.locator('.home-hero-lead').boundingBox())!;
     expect(heading.y + heading.height).toBeLessThan(actions.y);
-    expect(actions.y + actions.height).toBeLessThan(intro.y);
   }
   await expect(main.locator('.pathway-mosaic > a')).toHaveCount(3);
   await expect(main.locator('.pathway-mosaic').getByRole('link', { name: /常见 FAQ/ })).toHaveAttribute('href', /\/faq\/$/);
@@ -411,7 +417,7 @@ test.describe('without JavaScript', () => {
     await page.goto('./');
     const nav = page.getByRole('navigation', { name: '站点导航' });
     await expect(nav.getByRole('link', { name: '入门' })).toBeVisible();
-    await page.getByRole('main').getByRole('link', { name: '从入门开始' }).click();
+    await page.getByRole('main').getByRole('link', { name: '开始', exact: true }).click();
     await expect(page).toHaveURL(/\/start\/$/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   });

@@ -2,7 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SkillDownloads from '../components/SkillDownloads.astro';
 import { faqPath, faqTitle } from '../lib/faq';
-import { promptBuilderHref, sitePath, topics } from '../lib/site';
+import { promptBuilderHref, sitePath, tutorialHref } from '../lib/site';
 
 const description = '面向 UI/UX 交互与产品设计师的 Agent 手册与技能库：读懂 PRD、用组件拼原型、写交互说明并核对遗漏。';
 
@@ -32,6 +32,15 @@ const pathways = [
     tone: 'navy-tile-tint-3',
   },
 ];
+
+const workflowSteps = [
+  ['prepare-assets', '整理需求'],
+  ['ux-planning', '全局规划'],
+  ['prototype', '搭建原型'],
+  ['interaction-spec', '撰写交互说明'],
+  ['review', '对抗审查'],
+  ['author-skills', '创建自己的skill'],
+].map(([slug, title]) => ({ title, href: tutorialHref(`workflows/${slug}`) }));
 ---
 
 <SiteLayout title="主页" description={description} path="/" headerTheme="dark">
@@ -41,12 +50,9 @@ const pathways = [
         <div class="navy-rail-aside"></div>
         <div class="navy-rail-main home-hero-content">
           <h1 id="home-title">让 <em>Agent</em> 分担 <em>UI/UX</em> 重复工作</h1>
-          <div class="home-hero-bottom">
-            <div class="home-hero-actions">
-              <a class="navy-btn navy-btn-dark" href={sitePath('/start/')}>从入门开始</a>
-              <a class="navy-link-arrow" href={promptBuilderHref}>提示词生成器</a>
-            </div>
-            <p class="navy-hero-lead home-hero-lead">{description}</p>
+          <div class="home-hero-actions">
+            <a class="navy-btn navy-btn-dark" href={sitePath('/start/')}>开始</a>
+            <a class="navy-link-arrow" href={promptBuilderHref}>提示词生成器</a>
           </div>
         </div>
       </div>
@@ -60,10 +66,7 @@ const pathways = [
       </div>
       <div class="navy-rail-main">
         <div class="section-intro-head">
-          <div>
-            <h2>按手头任务选入口</h2>
-            <p class="section-intro-copy">从入门开始、按流程做需求，或直接查常见问题。</p>
-          </div>
+          <h2>按手头任务选入口</h2>
           <a class="navy-link-arrow" href={sitePath('/toolkit/examples/')}>查看示例项目</a>
         </div>
 
@@ -93,22 +96,16 @@ const pathways = [
       </div>
       <div class="navy-rail-main">
         <div class="section-intro-head">
-          <div>
-            <h2>从 PRD 到审查的六个步骤</h2>
-            <p class="section-intro-copy">全流程都用「轻量任务管理后台」作示例，每步附可复制的指令和验收项。</p>
-          </div>
+          <h2>从 PRD 到审查的六个步骤</h2>
           <a class="navy-link-arrow" href={sitePath('/workflows/')}>全部工作流</a>
         </div>
 
         <div class="navy-hairline-list navy-hairline-list-2">
-          {topics.workflows.tutorials.map((item, idx) => (
-            <a class="navy-hairline-row" href={item.href}>
-              <div class="row-body">
-                <div class="row-title-line">
-                  <span class="navy-tag">{item.eyebrow ?? String(idx + 1).padStart(2, '0')}</span>
-                  <h3>{item.navTitle ?? item.title}</h3>
-                </div>
-                <p>{item.description}</p>
+          {workflowSteps.map((step, index) => (
+            <a class="navy-hairline-row" href={step.href}>
+              <div class="row-title-line">
+                <span class="navy-tag">{String(index + 1).padStart(2, '0')}</span>
+                <h3>{step.title}</h3>
               </div>
               <span class="navy-row-chevron" aria-hidden="true">›</span>
             </a>
@@ -124,7 +121,7 @@ const pathways = [
         <p class="navy-eyebrow">/// SKILLS</p>
       </div>
       <div class="navy-rail-main">
-        <SkillDownloads showInstallPrompt />
+        <SkillDownloads showInstallPrompt hideDescription />
 
         <div class="navy-callout-band home-callout">
           <div>
@@ -150,21 +147,9 @@ const pathways = [
     line-height: 1.08;
   }
 
-  .home-hero-bottom {
+  .home-hero-actions {
     margin-top: clamp(2.5rem, 5vw, 4.75rem);
     max-width: 34rem;
-    display: grid;
-    gap: clamp(1rem, 2vw, 1.5rem);
-  }
-
-  .home-hero-lead {
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.65;
-    color: var(--ink-muted);
-  }
-
-  .home-hero-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -188,13 +173,6 @@ const pathways = [
 
   .section-intro-head h2 {
     margin: 0;
-  }
-
-  .section-intro-copy {
-    margin: 0.5rem 0 0;
-    max-width: 36rem;
-    color: var(--ink-muted);
-    font-size: 0.9375rem;
   }
 
   .pathway-mosaic {
@@ -232,10 +210,8 @@ const pathways = [
     min-height: 2rem;
   }
 
-  .row-body { min-width: 0; }
-  .row-title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .row-title-line { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
   .row-title-line h3 { margin: 0; font-size: 1rem; font-weight: 600; }
-  .row-body p { margin: 0.4rem 0 0; font-size: 0.875rem; color: var(--ink-muted); line-height: 1.55; }
 
   .home-callout {
     margin-top: clamp(2.5rem, 5vw, 3.5rem);
