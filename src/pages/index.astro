@@ -39,7 +39,14 @@ const pathways = [
     <div class="container container-narrow home-hero-content">
       <h1 id="home-title">让 <em>Agent</em> 分担 <em>UI/UX</em> 重复工作</h1>
       <p class="home-hero-lead">{description}</p>
-      <a class="navy-btn navy-btn-dark home-hero-start" href={sitePath('/start/')}>开始</a>
+      <a class="home-hero-start" href={sitePath('/start/')}>
+        <span class="home-start-rest">
+          开始 <span class="home-start-arrow" aria-hidden="true">→</span>
+        </span>
+        <span class="home-start-fill" aria-hidden="true">
+          开始 <span class="home-start-arrow">→</span>
+        </span>
+      </a>
     </div>
   </section>
 
@@ -106,17 +113,21 @@ const pathways = [
     --hero-base: #070b22 0%, #0d1646 46%, #354cc9 75%, #354cc9 100%;
     --hero-fade:
       transparent 42%,
-      rgba(7, 11, 34, 0.14) 64%,
-      rgba(222, 228, 255, 0.1) 75%,
-      rgba(235, 239, 255, 0.34) 82%,
-      rgba(245, 247, 255, 0.72) 90%,
+      rgba(7, 11, 34, 0.14) 68%,
+      rgba(222, 228, 255, 0.1) 80%,
+      rgba(235, 239, 255, 0.34) 86%,
+      rgba(245, 247, 255, 0.72) 93%,
       rgba(253, 253, 255, 0.94) 97%,
       #ffffff 100%;
-    padding-block-end: clamp(3.5rem, 6vw, 5.5rem);
+    padding-block-end: clamp(5rem, 7.75vw, 7rem);
+  }
+
+  .home-hero-content {
+    text-align: center;
   }
 
   .home-hero-content h1 {
-    margin: 0;
+    margin: 0 auto;
     max-width: 18ch;
     font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.4rem);
     letter-spacing: -0.04em;
@@ -125,6 +136,7 @@ const pathways = [
 
   .home-hero-lead {
     max-width: 34rem;
+    margin-inline: auto;
     margin-block-start: clamp(1.5rem, 2.5vw, 2.25rem);
     color: #ffffff;
     font-size: 1rem;
@@ -132,8 +144,73 @@ const pathways = [
   }
 
   .home-hero-start {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    inline-size: 8.25rem;
+    block-size: 2.875rem;
     margin-block-start: clamp(1.25rem, 2vw, 1.75rem);
-    min-inline-size: 6.5rem;
+    border-radius: 999px;
+    color: #ffffff;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .home-start-rest,
+  .home-start-fill {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: var(--start-padding, 1.75rem);
+    transition: padding 280ms cubic-bezier(0.2, 0.75, 0.3, 1);
+  }
+
+  .home-start-arrow {
+    display: grid;
+    inline-size: 2rem;
+    block-size: 2rem;
+    place-items: center;
+    border-radius: 50%;
+  }
+
+  .home-start-rest .home-start-arrow {
+    border: 1px solid #dce4ff;
+  }
+
+  .home-start-fill {
+    border-radius: inherit;
+    background: #ffffff;
+    color: var(--ink);
+    opacity: var(--start-fill-opacity, 0);
+    clip-path: var(--start-fill-clip, inset(0.4375rem 1.75rem 0.4375rem 4.5rem round 999px));
+    transition:
+      padding 280ms cubic-bezier(0.2, 0.75, 0.3, 1),
+      clip-path 280ms cubic-bezier(0.2, 0.75, 0.3, 1),
+      opacity 140ms ease-out;
+  }
+
+  .home-hero-start:focus-visible,
+  .home-hero-start:active {
+    --start-fill-opacity: 1;
+    --start-fill-clip: inset(0 round 999px);
+    --start-padding: 1rem;
+  }
+
+  .home-hero-start:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .home-hero-start:hover {
+      --start-fill-opacity: 1;
+      --start-fill-clip: inset(0 round 999px);
+      --start-padding: 1rem;
+    }
   }
 
   .section-intro-head {

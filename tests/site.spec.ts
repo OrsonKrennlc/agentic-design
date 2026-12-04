@@ -322,15 +322,41 @@ test('homepage shows Navy mosaic pathways, workflow directory, and skill downloa
     const button = (await start.boundingBox())!;
     expect(heading.y + heading.height).toBeLessThan(copy.y);
     expect(copy.y + copy.height).toBeLessThan(button.y);
-    expect(Math.abs(copy.x - heading.x)).toBeLessThanOrEqual(1);
-    expect(Math.abs(button.x - heading.x)).toBeLessThanOrEqual(1);
+    for (const box of [heading, copy, button]) {
+      expect(Math.abs(box.x + box.width / 2 - width / 2)).toBeLessThanOrEqual(1);
+    }
     expect(button.width).toBeGreaterThanOrEqual(104);
+    expect(button.height).toBeGreaterThanOrEqual(44);
   }
   await expect(main.locator('.pathway-mosaic > a')).toHaveCount(3);
   await expect(main.locator('.pathway-mosaic').getByRole('link', { name: /常见 FAQ/ })).toHaveAttribute('href', /\/faq\/$/);
   await expect(main.getByRole('link', { name: '下载 Web 原型设计 标准 ZIP' })).toHaveAttribute('href', /\/dist\/web-prototype-design\.zip$/);
   await expect(main.getByRole('link', { name: '下载 TV 端交互说明 Flat ZIP' })).toHaveAttribute('href', /\/dist\/flat\/tvos-interaction-spec\.zip$/);
   await expect(main.getByRole('button', { name: '复制安装提示词' })).toBeVisible();
+});
+
+test('the homepage Start button expands on hover and keyboard focus', async ({ page }) => {
+  await page.goto('./');
+  const start = page.getByRole('main').getByRole('link', { name: '开始', exact: true });
+  const fill = start.locator('.home-start-fill');
+  await expect(fill).toHaveCSS('opacity', '0');
+  const restingBox = await start.boundingBox();
+
+  await start.hover();
+  await expect(fill).toHaveCSS('opacity', '1');
+  await expect(fill).toHaveCSS('clip-path', 'inset(0px round 999px)');
+  expect(await start.boundingBox()).toEqual(restingBox);
+
+  await page.mouse.move(0, 0);
+  await expect(fill).toHaveCSS('opacity', '0');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.keyboard.press('Tab');
+  await start.focus();
+  await expect(fill).toHaveCSS('transition-duration', '0s');
+  await expect(fill).toHaveCSS('clip-path', 'inset(0px round 999px)');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/start\/$/);
 });
 
 test('landing pages center the content without a left rail', async ({ page }) => {
@@ -347,7 +373,7 @@ test('landing pages center the content without a left rail', async ({ page }) =>
       for (const container of containers) {
         const box = (await container.boundingBox())!;
         expect(Math.abs(box.x + box.width / 2 - width / 2)).toBeLessThanOrEqual(1);
-        expect(Math.abs(box.x - heading.x)).toBeLessThanOrEqual(1);
+        if (path !== './') expect(Math.abs(box.x - heading.x)).toBeLessThanOrEqual(1);
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }
