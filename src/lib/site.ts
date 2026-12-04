@@ -151,7 +151,7 @@ export const topics: Record<ArticleSection, Topic> = {
   },
   workflows: {
     id: 'workflows',
-    title: '实战工作流',
+    title: '工作流',
     eyebrow: '/// WORKFLOWS',
     path: '/workflows/',
     heroTitle: '按产研步骤跑通 ',
@@ -180,7 +180,7 @@ export const navSections = [
   },
   {
     id: 'workflows',
-    title: '实战工作流',
+    title: '工作流',
     path: '/workflows/',
     children: topics.workflows.tutorials,
   },
@@ -214,7 +214,7 @@ export const footerColumns = [
     links: topics.start.tutorials.map((t) => ({ label: t.navTitle ?? t.title, href: t.path, external: false })),
   },
   {
-    title: '实战工作流',
+    title: '工作流',
     links: topics.workflows.tutorials.map((t) => ({ label: t.navTitle ?? t.title, href: t.path, external: false })),
   },
   {

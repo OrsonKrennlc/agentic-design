@@ -106,7 +106,7 @@ test('desktop navigation exposes the 5 Sitemap sections and prompt builder CTA',
     expect(brandBounds.x + brandBounds.width).toBeLessThanOrEqual(navBounds.x);
   }
 
-  await expect(nav.locator('> ul > li.nav-group > a.nav-link')).toHaveText(['入门', '实战工作流', '工具箱', '关于', '常见 FAQ']);
+  await expect(nav.locator('> ul > li.nav-group > a.nav-link')).toHaveText(['入门', '工作流', '工具箱', '关于', '常见 FAQ']);
   await page.evaluate(() => window.scrollTo(0, 600));
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   expect((await header.boundingBox())?.y).toBe(0);
@@ -141,7 +141,7 @@ test('desktop hover keeps dropdown open and Escape closes it', async ({ page }) 
   await page.goto('./');
   const nav = page.getByRole('navigation', { name: '站点导航' });
   const startLink = nav.getByRole('link', { name: '入门', exact: true });
-  const workflowsLink = nav.getByRole('link', { name: '实战工作流', exact: true });
+  const workflowsLink = nav.getByRole('link', { name: '工作流', exact: true });
   const panel = nav.locator('#nav-start');
   const firstChild = panel.getByRole('link', { name: '大模型与Agent', exact: true });
 
@@ -392,7 +392,7 @@ test.describe('phone', () => {
     await page.touchscreen.tap(toggle.x + toggle.width / 2, toggle.y + toggle.height / 2);
     await expect(nav).toBeVisible();
     expect(await page.evaluate(() => window.scrollY)).toBe(beforeOpening);
-    await nav.getByRole('link', { name: '实战工作流', exact: true }).tap();
+    await nav.getByRole('link', { name: '工作流', exact: true }).tap();
     await expect(page).toHaveURL(/\/workflows\/$/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 
