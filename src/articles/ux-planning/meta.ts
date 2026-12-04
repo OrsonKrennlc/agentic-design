@@ -8,8 +8,7 @@ export const sections = {
 } satisfies Record<string, ArticleHeading>;
 
 export default {
-  title: '阶段一：需求拆解与全局 UX 规划',
-  navTitle: '全局 UX 规划',
+  title: '全局规划',
   description: '读完整份 PRD，确认要画哪些页面、状态和跳转，以及哪些组件能复用。',
   section: 'workflows',
   order: 20,

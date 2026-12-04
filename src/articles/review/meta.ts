@@ -8,8 +8,7 @@ export const sections = {
 } satisfies Record<string, ArticleHeading>;
 
 export default {
-  title: '阶段四：对抗性原型审查与验收',
-  navTitle: '对抗审查与验收',
+  title: '对抗审查',
   description: '新开独立对话拿 PRD 逐条核对原型，区分已证实缺陷与待确认项，再发出只改局部的修正指令。',
   section: 'workflows',
   order: 50,

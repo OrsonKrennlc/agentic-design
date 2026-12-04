@@ -8,8 +8,7 @@ export const sections = {
 } satisfies Record<string, ArticleHeading>;
 
 export default {
-  title: '阶段三：交互说明编写与状态补全',
-  navTitle: '交互说明',
+  title: '撰写交互说明',
   description: '对照原型和 PRD 写清每个状态的入口、操作和反馈，记录确实需要确认的规则。',
   section: 'workflows',
   order: 40,

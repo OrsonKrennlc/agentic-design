@@ -13,12 +13,12 @@ test('all Sitemap routes return 200, reload cleanly, and downloads keep their pa
     { path: 'start/install-skills/', heading: '安装与更新技能包' },
     { path: 'start/first-run/', heading: '10 分钟首跑演练' },
     { path: 'workflows/', heading: /按产研步骤跑通 UI\/UX 工作流/ },
-    { path: 'workflows/prepare-assets/', heading: '喂料规范：整理 PRD 与 Figma 文件' },
-    { path: 'workflows/ux-planning/', heading: '阶段一：需求拆解与全局 UX 规划' },
-    { path: 'workflows/prototype/', heading: '阶段二：基于组件库的原型拼装' },
-    { path: 'workflows/interaction-spec/', heading: '阶段三：交互说明编写与状态补全' },
-    { path: 'workflows/review/', heading: '阶段四：对抗性原型审查与验收' },
-    { path: 'workflows/author-skills/', heading: '进阶：编写团队专属 Skill' },
+    { path: 'workflows/prepare-assets/', heading: '整理需求' },
+    { path: 'workflows/ux-planning/', heading: '全局规划' },
+    { path: 'workflows/prototype/', heading: '搭建原型' },
+    { path: 'workflows/interaction-spec/', heading: '撰写交互说明' },
+    { path: 'workflows/review/', heading: '对抗审查' },
+    { path: 'workflows/author-skills/', heading: '创建自己的skill' },
     { path: 'toolkit/', heading: /常用工具与 Toolkit/ },
     { path: 'toolkit/prompt-builder/', heading: '提示词生成器' },
     { path: 'toolkit/skills/', heading: '技能包清单与下载' },
@@ -35,7 +35,10 @@ test('all Sitemap routes return 200, reload cleanly, and downloads keep their pa
   let faviconHref: string | null = null;
   for (const { path, heading } of routes) {
     expect((await page.goto(path))?.status()).toBe(200);
-    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: heading, exact: true })).toBeVisible();
+    if (path.startsWith('workflows/') && typeof heading === 'string') {
+      await expect(page).toHaveTitle(`${heading} | Agentic Design Handbook`);
+    }
     await expect(page.getByRole('contentinfo').getByText('START NOW', { exact: false })).toHaveCount(0);
     faviconHref ??= await favicon.getAttribute('href');
     expect(faviconHref).toMatch(/\/_astro\/favicon\.[\w-]+\.png$/);

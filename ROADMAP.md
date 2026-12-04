@@ -31,12 +31,12 @@
 │   └── /start/first-run/           10 分钟首跑演练（最小闭环实战）
 │
 ├── /workflows/                     2. 工作流（按产研阶段推进）
-│   ├── /workflows/prepare-assets/  喂料规范：整理 PRD 与 AI 友好的 Figma 文件
-│   ├── /workflows/ux-planning/     阶段一：需求拆解与全局 UX 规划
-│   ├── /workflows/prototype/       阶段二：基于组件库的原型拼装
-│   ├── /workflows/interaction-spec/阶段三：交互说明（Spec）编写与状态补全
-│   ├── /workflows/review/          阶段四：对抗性原型审查（独立上下文找漏洞）
-│   └── /workflows/author-skills/   进阶：把团队设计规范写成自己的 Skill
+│   ├── /workflows/prepare-assets/  整理需求
+│   ├── /workflows/ux-planning/     全局规划
+│   ├── /workflows/prototype/       搭建原型
+│   ├── /workflows/interaction-spec/ 撰写交互说明
+│   ├── /workflows/review/          对抗审查
+│   └── /workflows/author-skills/   创建自己的skill
 │
 ├── /toolkit/                       3. 工具箱（模板、技能与排错）
 │   ├── /toolkit/prompt-builder/    提示词生成器（交互式按阶段生成派活指令）
@@ -81,12 +81,12 @@
 | 路由 | 页面标题 | 核心内容与方法论 |
 | --- | --- | --- |
 | `/workflows/` | UI/UX 全链路协作总览 | 人机分工矩阵（设计师管方向、结构、规则与验收；Agent 管拆解、枚举、拼装与对照）。 |
-| `/workflows/prepare-assets/` | 喂料规范：PRD 与 Figma 整理 | PRD Markdown 化、区分已定稿规则与待定项；Figma 组件命名、Variables、Auto Layout；用 Section 隔离「只读参考区」与「可写作业区」，通过 `Copy link to selection` 精准定位。 |
-| `/workflows/ux-planning/` | 阶段一：需求拆解与全局 UX 规划 | 通读长 PRD 输出页面清单、信息架构与异常分支表。核心原则：**先拍板文本版规划，再动手画图。** |
-| `/workflows/prototype/` | 阶段二：基于组件库的原型拼装 | 强制调用现有 Design System 组件搭建表单、列表、筛选、弹窗与多状态画板，禁止脱离组件库手搓散装矩形。 |
-| `/workflows/interaction-spec/` | 阶段三：交互说明与状态补全 | 自动识别画板状态，补全校验、空态、报错、权限与多端焦点逻辑。核心原则：**禁止脑补需求，未定规则集中列为待确认问题。** |
-| `/workflows/review/` | 阶段四：对抗性原型审查 | **新开独立对话**扮演 QA/PM，拿 PRD 逐条对照原型找遗漏与逻辑冲突，输出带节点链接证据的问题清单。 |
-| `/workflows/author-skills/` | 进阶：编写团队专属 Skill | 从日常评审与交互规范中提炼 `SKILL.md`（触发边界、执行步骤、禁止事项与交付结构），把个人经验沉淀为团队资产。 |
+| `/workflows/prepare-assets/` | 整理需求 | PRD Markdown 化、区分已定稿规则与待定项；Figma 组件命名、Variables、Auto Layout；用 Section 隔离「只读参考区」与「可写作业区」，通过 `Copy link to selection` 精准定位。 |
+| `/workflows/ux-planning/` | 全局规划 | 通读长 PRD 输出页面清单、信息架构与异常分支表。核心原则：**先拍板文本版规划，再动手画图。** |
+| `/workflows/prototype/` | 搭建原型 | 强制调用现有 Design System 组件搭建表单、列表、筛选、弹窗与多状态画板，禁止脱离组件库手搓散装矩形。 |
+| `/workflows/interaction-spec/` | 撰写交互说明 | 自动识别画板状态，补全校验、空态、报错、权限与多端焦点逻辑。核心原则：**禁止脑补需求，未定规则集中列为待确认问题。** |
+| `/workflows/review/` | 对抗审查 | **新开独立对话**扮演 QA/PM，拿 PRD 逐条对照原型找遗漏与逻辑冲突，输出带节点链接证据的问题清单。 |
+| `/workflows/author-skills/` | 创建自己的skill | 从日常评审与交互规范中提炼 `SKILL.md`（触发边界、执行步骤、禁止事项与交付结构），把个人经验沉淀为团队资产。 |
 
 ### 3.4 工具箱 `/toolkit/`
 面向高频复用的老用户，集中放置交互工具、可下载资产与排错手册：

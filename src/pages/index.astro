@@ -2,7 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SkillDownloads from '../components/SkillDownloads.astro';
 import { faqPath, faqTitle } from '../lib/faq';
-import { promptBuilderHref, sitePath, tutorialHref } from '../lib/site';
+import { promptBuilderHref, sitePath, topics } from '../lib/site';
 
 const description = '面向 UI/UX 交互与产品设计师的 Agent 手册与技能库：读懂 PRD、用组件拼原型、写交互说明并核对遗漏。';
 
@@ -32,15 +32,6 @@ const pathways = [
     tone: 'navy-tile-tint-3',
   },
 ];
-
-const workflowSteps = [
-  ['prepare-assets', '整理需求'],
-  ['ux-planning', '全局规划'],
-  ['prototype', '搭建原型'],
-  ['interaction-spec', '撰写交互说明'],
-  ['review', '对抗审查'],
-  ['author-skills', '创建自己的skill'],
-].map(([slug, title]) => ({ title, href: tutorialHref(`workflows/${slug}`) }));
 ---
 
 <SiteLayout title="主页" description={description} path="/" headerTheme="dark">
@@ -101,7 +92,7 @@ const workflowSteps = [
         </div>
 
         <div class="navy-hairline-list navy-hairline-list-2">
-          {workflowSteps.map((step, index) => (
+          {topics.workflows.tutorials.map((step, index) => (
             <a class="navy-hairline-row" href={step.href}>
               <div class="row-title-line">
                 <span class="navy-tag">{String(index + 1).padStart(2, '0')}</span>

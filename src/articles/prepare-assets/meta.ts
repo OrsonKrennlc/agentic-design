@@ -8,8 +8,7 @@ export const sections = {
 } satisfies Record<string, ArticleHeading>;
 
 export default {
-  title: '喂料规范：整理 PRD 与 Figma 文件',
-  navTitle: '喂料规范',
+  title: '整理需求',
   description: '把零散文档整理成结构化 PRD，检查 Figma 组件与节点链接，并把只读参考区和可写作业区分开。',
   section: 'workflows',
   order: 10,

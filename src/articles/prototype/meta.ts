@@ -8,8 +8,7 @@ export const sections = {
 } satisfies Record<string, ArticleHeading>;
 
 export default {
-  title: '阶段二：基于组件库的原型拼装',
-  navTitle: '原型拼装',
+  title: '搭建原型',
   description: '按模块逐个调用 Design System 组件在 Figma 中搭建可编辑原型，补齐关键状态并预留说明板位置。',
   section: 'workflows',
   order: 30,

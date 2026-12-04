@@ -8,8 +8,7 @@ export const sections = {
 } satisfies Record<string, ArticleHeading>;
 
 export default {
-  title: '进阶：编写团队专属 Skill',
-  navTitle: '编写团队 Skill',
+  title: '创建自己的skill',
   description: '把团队反复用到的交互约定写成 SKILL.md，用实际案例检查它能否正确执行。',
   section: 'workflows',
   order: 60,
