@@ -41,6 +41,7 @@ const pathways = [
         <div class="navy-rail-aside"></div>
         <div class="navy-rail-main home-hero-content">
           <h1 id="home-title">让 <em>Agent</em> 分担 <em>UI/UX</em> 重复工作</h1>
+          <p class="home-hero-lead">{description}</p>
           <a class="navy-btn navy-btn-dark home-hero-start" href={sitePath('/start/')}>开始</a>
         </div>
       </div>
@@ -135,9 +136,21 @@ const pathways = [
     line-height: 1.08;
   }
 
-  .home-hero-start {
+  .home-hero-lead {
+    max-width: 34rem;
     margin-block-start: clamp(2.5rem, 5vw, 4.75rem);
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .home-hero-start {
+    margin-block-start: 1.5rem;
     min-inline-size: 6.5rem;
+  }
+
+  @media (width <= 48rem) {
+    .navy-hero-full { --hero-fade-start: 45%; }
   }
 
   .section-intro-head {

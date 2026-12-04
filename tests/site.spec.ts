@@ -305,7 +305,8 @@ test('homepage shows Navy mosaic pathways, workflow directory, and skill downloa
   const start = hero.getByRole('link', { name: '开始', exact: true });
   await expect(start).toHaveAttribute('href', /\/start\/$/);
   await expect(hero.getByRole('link')).toHaveCount(1);
-  await expect(hero.locator('p')).toHaveCount(0);
+  const lead = hero.locator('.home-hero-lead');
+  await expect(lead).toHaveText('面向 UI/UX 交互与产品设计师的 Agent 手册与技能库：读懂 PRD、用组件拼原型、写交互说明并核对遗漏。');
   await expect(main.locator('.section-intro-head p, .downloads-sub')).toHaveCount(0);
   const rows = main.locator('.navy-hairline-row');
   await expect(rows.locator('.navy-tag')).toHaveText(['01', '02', '03', '04', '05', '06']);
@@ -314,8 +315,11 @@ test('homepage shows Navy mosaic pathways, workflow directory, and skill downloa
   for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     const heading = (await main.getByRole('heading', { level: 1 }).boundingBox())!;
+    const copy = (await lead.boundingBox())!;
     const button = (await start.boundingBox())!;
-    expect(heading.y + heading.height).toBeLessThan(button.y);
+    expect(heading.y + heading.height).toBeLessThan(copy.y);
+    expect(copy.y + copy.height).toBeLessThan(button.y);
+    expect(Math.abs(copy.x - heading.x)).toBeLessThanOrEqual(1);
     expect(Math.abs(button.x - heading.x)).toBeLessThanOrEqual(1);
     expect(button.width).toBeGreaterThanOrEqual(104);
   }

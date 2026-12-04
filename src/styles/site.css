@@ -163,7 +163,7 @@ body { min-width: 0; margin: 0; background: var(--ground); color: var(--ink); }
   overflow: hidden;
   background-color: var(--navy-deep);
   background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0) 56%, rgba(255, 255, 255, 0.85) 84%, #ffffff 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0) var(--hero-fade-start, 56%), rgba(255, 255, 255, 0.85) 84%, #ffffff 100%),
     radial-gradient(88% 72% at 62% 38%, rgba(56, 86, 246, 0.92) 0%, rgba(47, 77, 240, 0.65) 42%, rgba(7, 11, 34, 0) 76%),
     radial-gradient(64% 62% at 18% 54%, rgba(111, 132, 248, 0.78) 0%, rgba(33, 58, 224, 0.38) 46%, rgba(7, 11, 34, 0) 78%),
     radial-gradient(70% 50% at 88% 66%, rgba(164, 178, 255, 0.75) 0%, rgba(7, 11, 34, 0) 72%),
