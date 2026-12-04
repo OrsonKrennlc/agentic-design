@@ -13,38 +13,162 @@ const pingPrompt = `请检查当前是否已经连上 Figma：
 这轮只做连通确认，不要修改画布上的任何内容。`;
 ---
 
-<p>先想清楚你要交付什么。读 PRD、列页面清单或写文字草稿，可以从对话和附件开始。需要读取节点或把内容写回 Figma 时，再为当前客户端配置连接。</p>
+<p>Agent Harness 就是你用来派活的客户端。它负责把文件和工具交给模型，再执行模型发起的操作。先选能登录、能连 Figma 的客户端，再从里面可用的模型中挑一个。</p>
 
 <ArticleSection heading={sections.clients} eyebrow="01">
-  <ArticleTable label="客户端类型与适用场景">
+  <p>表里比较的是个人用户常用的入口。网络一列看的是客户端和模型服务能否使用。Figma 文件也要能打开，写入前还要确认账号有编辑权限。</p>
+  <div class="client-comparison">
+    <ArticleTable label="Agent Harness 客户端对照">
+      <thead>
+        <tr>
+          <th scope="col">客户端</th>
+          <th scope="col">是否付费</th>
+          <th scope="col">网络环境</th>
+          <th scope="col">适配模型举例</th>
+          <th scope="col">怎么连 Figma</th>
+          <th scope="col">官网下载</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">ChatGPT<br />网页 / 桌面</th>
+          <td><a href="https://chatgpt.com/pricing/">可免费聊天</a>，Work 和模型额度看套餐。</td>
+          <td>需联网，账号与所在地须符合 <a href="https://help.openai.com/en/articles/7947663-chatgpt-supported-countries">OpenAI 支持地区</a>。</td>
+          <td>OpenAI GPT 系列。<a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">GPT-6.2 Astra / Sol</a> 在支持的 Work 套餐上可选。</td>
+          <td><a href="#connect-chatgpt">Figma 应用</a>可生成 FigJam 流程图。要读写现有 Design 文件，用下方的 Codex 连接。</td>
+          <td><a href="https://chatgpt.com/download/" aria-label="下载 ChatGPT">下载</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Codex<br />桌面 / CLI</th>
+          <td><a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan">Free 和 Go 有本地用量</a>，高阶模型和云端任务看套餐。</td>
+          <td>本地工作区也要连模型服务。用 ChatGPT 登录时看 OpenAI 支持地区。</td>
+          <td>OpenAI GPT 系列。支持的付费套餐可用 GPT-6.2 Astra / Sol。</td>
+          <td><a href="#connect-official-mcp">官方远程 MCP</a>支持读写。也可在本地接 <a href="#setup-figwright">Figwright</a>。</td>
+          <td><a href="https://chatgpt.com/download/" aria-label="下载 Codex 桌面端">桌面端</a><br /><a href="https://learn.chatgpt.com/docs/codex/cli" aria-label="安装 Codex CLI">CLI</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Claude<br />网页 / 桌面</th>
+          <td><a href="https://support.claude.com/en/articles/11049762-choose-a-claude-plan">有免费档</a>，模型和用量随套餐变化。</td>
+          <td>需联网，遵循 <a href="https://www.anthropic.com/legal/supported-regions">Anthropic 支持地区</a>。</td>
+          <td>Claude Sonnet、Opus 等。Opus 5.5 以账号模型选择器为准。</td>
+          <td><a href="https://help.figma.com/hc/en-us/articles/37883260397975-Create-FigJam-diagrams-with-Claude">Figma Connector</a> 可生成 FigJam。桌面端也可配本地 MCP。</td>
+          <td><a href="https://claude.com/download" aria-label="下载 Claude">下载</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Claude Code</th>
+          <td><a href="https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan">Pro、Max、Ultra 含额度</a>，也可通过 API 按量付费。</td>
+          <td>用 Claude 登录时遵循 Anthropic 支持地区。自接 API 看所选供应商。</td>
+          <td>Claude Opus 5.5、Sonnet 5.5 等。也可接<a href="https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code/">兼容 API，如 DeepSeek</a>。</td>
+          <td><a href="#connect-official-mcp">官方远程 MCP</a>支持读写，也可接 <a href="#setup-figwright">Figwright</a>。</td>
+          <td><a href="https://code.claude.com/docs/en/setup" aria-label="安装 Claude Code">安装</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Google Antigravity</th>
+          <td>免费档可用 Hydrogen。<a href="https://antigravity.google/docs/models">Neon 需要合适的 Pro、Ultra 或企业权限</a>。</td>
+          <td>需能登录 Google，且所在地区在 <a href="https://antigravity.google/docs/faq">支持列表</a>内。</td>
+          <td>Gemini 4 Hydrogen、Neon、Carbon，另有 Claude 模型，依套餐开放。</td>
+          <td>用<a href="https://antigravity.google/docs/mcp/">自定义 MCP</a>接本机 <a href="#setup-figwright">Figwright</a>。</td>
+          <td><a href="https://antigravity.google/download" aria-label="下载 Antigravity">下载</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Cursor</th>
+          <td><a href="https://cursor.com/docs/account/pricing/legacy-cursor-plans">旧套餐继续适用</a>。新套餐有免费档，Premium 起可按量调用第三方模型。</td>
+          <td>需联网访问 Cursor 服务。<a href="https://cursor.com/docs/account/regions">第三方模型另受地区限制</a>。</td>
+          <td><a href="https://docs.grok.com/build/agents-window/models-and-pricing">Composer、Grok，以及部分 GPT、Claude 和 Gemini</a>。</td>
+          <td><a href="#connect-official-mcp">Figma 官方插件和远程 MCP</a>支持读写，也可接 <a href="#setup-figwright">Figwright</a>。</td>
+          <td><a href="https://cursor.com/download" aria-label="下载 Cursor">下载</a></td>
+        </tr>
+        <tr>
+          <th scope="row">TRAE 中国版</th>
+          <td><a href="https://docs.trae.cn/ide_plans-and-billing">免费档有积分</a>，可订阅会员。自接模型的账单由供应商结算。</td>
+          <td>中国大陆可用。自接 API 时还要能访问对应服务。</td>
+          <td><a href="https://docs.trae.cn/ide_trae-built-in-models">Seed、DeepSeek V4.1 Flash 等</a>，也可自接模型。</td>
+          <td><a href="https://docs.trae.cn/ide_tutorial-mcp-figma">Figma AI Bridge</a> 可读取稿件。要写回画布，可配本地 <a href="#setup-figwright">Figwright</a>。</td>
+          <td><a href="https://www.trae.cn/" aria-label="下载 TRAE 中国版">下载</a></td>
+        </tr>
+        <tr>
+          <th scope="row">WorkBuddy 中国版</th>
+          <td><a href="https://www.workbuddy.cn/pricing/">有免费体验额度</a>，持续使用可订阅积分套餐。</td>
+          <td>中国大陆可用。自接模型也需要连对应 API。</td>
+          <td><a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Model">混元等内置模型</a>，可自接兼容 API，如 MiniMax 或 Kimi。</td>
+          <td>桌面端用<a href="#connect-workbuddy">自定义连接器接 Figwright</a>，在有权限的文件中读写。</td>
+          <td><a href="https://www.workbuddy.cn/app-download/" aria-label="下载 WorkBuddy 中国版">下载</a></td>
+        </tr>
+      </tbody>
+    </ArticleTable>
+  </div>
+
+  <p>只读 PRD、列页面清单或写草稿，用对话和附件就能开始。要让 Agent 读取具体节点或写回画布，再装连接器。内部资料用团队批准的客户端，第一次连接用脱敏练习稿。</p>
+</ArticleSection>
+
+<ArticleSection heading={sections.models} eyebrow="02">
+  <p>以下价格核对于 <time datetime="2026-12-04">2026 年 12 月 4 日</time>。为方便比较，统一列官方 API 美元价，单位为每百万 token，顺序是<strong>输入 / 输出</strong>。输入按未命中缓存计算，订阅、缓存优惠和工具费用另算。</p>
+
+  <ArticleTable label="八款前沿模型的 API 成本、性能和视觉取舍">
     <thead>
       <tr>
-        <th scope="col">客户端类型</th>
-        <th scope="col">代表工具</th>
-        <th scope="col">推荐 Figma 连接方式</th>
-        <th scope="col">更适合做什么</th>
+        <th scope="col">模型</th>
+        <th scope="col">输入 / 输出</th>
+        <th scope="col">适合做什么</th>
+        <th scope="col">视觉表现与取舍</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <th scope="row">对话窗口型</th>
-        <td>ChatGPT 桌面 / 网页、Claude、WorkBuddy</td>
-        <td>官方原生插件 / 连接器，或 WorkBuddy 接本地 Figwright</td>
-        <td>读 PRD、列全局 UX 规划、写文字版说明、做原型审查</td>
+        <th scope="row"><a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">GPT-6.2 Astra</a></th>
+        <td class="model-rate">$8 / $40</td>
+        <td>适合长 PRD 的跨模块规划、复杂交互和需要多次核对的任务。八款里标准单价最高，复杂任务再用。</td>
+        <td>OpenAI 的网页与 3D 案例里，布局、素材和动效能围绕同一个目标展开。适合探索视觉方向，定稿时仍要检查组件和状态。</td>
       </tr>
       <tr>
-        <th scope="row">本地工作区型</th>
-        <td>Antigravity、Cursor、TRAE、Claude Code</td>
-        <td>本地 Figwright 或官方插件</td>
-        <td>连续读写 Figma 画布、批量管理本地 Skill、顺手出网页预览</td>
+        <th scope="row"><a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol">GPT-6.2 Sol</a></th>
+        <td class="model-rate">$2 / $10</td>
+        <td>适合日常拆需求、写说明和按现有组件做模块。单价是 Astra 的四分之一。OpenAI 报告两者在 FrontierCode 2.0 的最高推理档只差 0.5 个百分点。</td>
+        <td>有参考稿和组件库时适合拿来快速迭代。遇到复杂视觉探索或多条业务规则互相影响时，可以把难点交给 Astra 复核。</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="https://www.anthropic.com/claude-opus-5-5">Claude Opus 5.5</a></th>
+        <td class="model-rate">$4 / $20</td>
+        <td>适合跨文件改动、长任务和原型审查。标准输出单价是 Sol 的两倍，加速模式另计。</td>
+        <td>Anthropic 引述的游戏试做里，早期测试者给它的画面和完成度高于同场的其他 Claude 模型。适合试做视觉要求较高的页面，并拿品牌参考逐项对照。</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Gemini 4 Neon</a></th>
+        <td class="model-rate">$3 / $15</td>
+        <td>适合一起读截图、录屏和长文档，再做方案或可交互样稿。它在 Antigravity 可做规划，单价是 Hydrogen 的两倍。</td>
+        <td>Google 用档案照片演示了可交互的 3D 场景还原。手头有多张参考图时可先试它，交付前看版式是否统一、操作能否走通。</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/">Gemini 4 Hydrogen</a></th>
+        <td class="model-rate">$1.50 / $7.50</td>
+        <td>适合快速搭页面骨架、批量改小模块和补测试。Gemini API 有免费层。深推理任务可交给 Neon 规划，再用 Hydrogen 执行。</td>
+        <td>适合先验证布局和操作是否可行。要沿用品牌风格，给它参考稿和组件库，再把关键屏留给人工检查。</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek V4.1 Flash</a></th>
+        <td class="model-rate">闲时 $0.15 / $0.60<br />忙时 $0.30 / $1.20</td>
+        <td>这张表里标准单价最低。API 名为 <code>deepseek-flash</code>，当前指向 1017 版，支持看图和工具调用。适合批量拆中文 PRD、列状态和改常规前端代码。</td>
+        <td><a href="https://api-docs.deepseek.com/news/news261017/">官方有交互网页案例</a>。做正式产品页时，优先给好参考和组件，避免花太多轮补齐版式、字体和间距。</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="https://platform.stepfun.ai/docs/en/guides/models/step-5">Step 5</a></th>
+        <td class="model-rate"><a href="https://platform.stepfun.ai/docs/en/guides/pricing/details">$1 / $2.70</a></td>
+        <td>支持文字、图片和视频输入，适合把录屏里的操作拆成状态清单，再做交互原型。用高推理档时，要给思考过程留出输出预算。</td>
+        <td>官方文档列出落地页、数据可视化和 3D 场景。可以先用它试一种风格，再看长列表、表单和异常状态能否延续这个风格。</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="https://www.minimax.cn/blog/m4">MiniMax M4</a></th>
+        <td class="model-rate"><a href="https://platform.minimax.io/docs/pricing/overview">$0.80 / $3.10</a></td>
+        <td>有 100 万 token 上下文，适合读完长资料后反复跑代码、预览和修正。比 Step 5 的输入单价低，输出略贵。刚发布，客户端接入情况要单独确认。</td>
+        <td>官方 3D、动效和交互样例值得看。用到日常 SaaS 页面时，先用真实组件库试一个表单或弹窗，核对细节和状态。</td>
       </tr>
     </tbody>
   </ArticleTable>
 
-  <p>内部 PRD 和设计稿应放在团队允许的工作端。第一次连接时，用一份脱敏的练习文件。</p>
+  <p>代码评测看的是任务完成度。视觉表现一列参考公开样例，适合用来选试用对象。要决定哪一个值得长期用，可以在同一客户端给两个模型同一份脱敏 PRD、组件库和参考稿，让它们各做一个模块。比较要改几轮、漏了哪些状态、哪些组件被替换，再算做到可交付的花费。</p>
 </ArticleSection>
 
-<ArticleSection heading={sections.routes} eyebrow="02">
+<ArticleSection heading={sections.routes} eyebrow="03">
   <ArticleTable label="Figma 官方连接与 Figwright 对比">
     <thead>
       <tr>
@@ -63,9 +187,9 @@ const pingPrompt = `请检查当前是否已经连上 Figma：
       </tr>
       <tr>
         <th scope="row"><a href="https://github.com/awdr74100/figwright">Figwright</a>（社区开源）</th>
-        <td>完整读写画布，支持导出截图与多文件切换</td>
-        <td>Free / Pro / Enterprise 账号都能用</td>
-        <td>通过 Figma 桌面开发插件与本机通信，设计稿不经过第三方中转</td>
+        <td>通过本地插件读写画布，也能导出截图</td>
+        <td>能运行开发插件，并对目标文件有对应权限</td>
+        <td>通过 Figma 桌面开发插件与本机通信。模型可能在云端运行，发送给模型的材料仍走其服务。</td>
       </tr>
     </tbody>
   </ArticleTable>
@@ -73,7 +197,7 @@ const pingPrompt = `请检查当前是否已经连上 Figma：
   <p>只想把流程草稿转成 FigJam 时，可以用 <a href="#connect-chatgpt">ChatGPT 里的 Figma 应用</a>。需要在现有 Figma Design 文件里写说明板时，选<a href="#connect-official-mcp">官方远程 MCP</a>或<a href="#setup-figwright">本地 Figwright</a>。</p>
 </ArticleSection>
 
-<ArticleSection heading={sections.official} eyebrow="03">
+<ArticleSection heading={sections.official} eyebrow="04">
   <h3 id="connect-chatgpt">在 ChatGPT 里用 Figma</h3>
   <ol>
     <li>在 ChatGPT 的设置中打开 <strong>Plugins</strong>，搜索 Figma。按界面提示安装并连接。</li>
@@ -87,7 +211,7 @@ const pingPrompt = `请检查当前是否已经连上 Figma：
   <CodeBlock title="figma-remote.codex.toml" value={figmaRemote.trim()} />
 </ArticleSection>
 
-<ArticleSection heading={sections.figwright} eyebrow="04">
+<ArticleSection heading={sections.figwright} eyebrow="05">
   <ol>
     <li>安装 Figma 桌面端和满足 Figwright 要求的 Node.js。用 <code>node -v</code> 查看版本。</li>
     <li>把以下 MCP 配置加入客户端。Codex 的 TOML 配置在<a href={sitePath('/toolkit/examples/')}>示例包</a>里。</li>
@@ -105,9 +229,14 @@ const pingPrompt = `请检查当前是否已经连上 Figma：
   <p>收起 Figma 插件面板时，可以选 <strong>Run in background</strong> 让连接继续工作。<a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector">WorkBuddy 连接器说明</a></p>
 </ArticleSection>
 
-<ArticleSection heading={sections.verify} eyebrow="05">
+<ArticleSection heading={sections.verify} eyebrow="06">
   <p>在练习文件里选一个节点，再到新对话中发下面的指令。对一下返回的文件名和选区名称。</p>
   <CodeBlock title="连通性测试指令" value={pingPrompt} wrap />
   <p>如果插件一直显示 <code>Waiting</code>，先确认客户端里的连接器已启用。遇到 <code>npx</code> 找不到时，可以用 <code>which npx</code> 获取完整路径，再填回配置。</p>
   <p><a class="navy-link-arrow" href={installHref}>下一步：安装与更新技能包</a></p>
 </ArticleSection>
+
+<style>
+  .client-comparison :global(.navy-table) { min-width: 46rem; }
+  .model-rate { white-space: nowrap; font-variant-numeric: tabular-nums; }
+</style>
