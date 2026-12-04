@@ -308,6 +308,8 @@ test('homepage shows Navy mosaic pathways, workflow directory, and skill downloa
   const lead = hero.locator('.home-hero-lead');
   await expect(lead).toHaveText('面向 UI/UX 交互与产品设计师的 Agent 手册与技能库：读懂 PRD、用组件拼原型、写交互说明并核对遗漏。');
   await expect(lead).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(main.getByRole('heading', { level: 2, name: '入门', exact: true })).toBeVisible();
+  await expect(main.getByRole('heading', { level: 2, name: '工作流范例', exact: true })).toBeVisible();
   await expect(main.locator('.section-intro-head p, .downloads-sub')).toHaveCount(0);
   const rows = main.locator('.navy-hairline-row');
   await expect(rows.locator('.navy-tag')).toHaveText(['01', '02', '03', '04', '05', '06']);
@@ -329,6 +331,32 @@ test('homepage shows Navy mosaic pathways, workflow directory, and skill downloa
   await expect(main.getByRole('link', { name: '下载 Web 原型设计 标准 ZIP' })).toHaveAttribute('href', /\/dist\/web-prototype-design\.zip$/);
   await expect(main.getByRole('link', { name: '下载 TV 端交互说明 Flat ZIP' })).toHaveAttribute('href', /\/dist\/flat\/tvos-interaction-spec\.zip$/);
   await expect(main.getByRole('button', { name: '复制安装提示词' })).toBeVisible();
+});
+
+test('landing pages center the content without a left rail', async ({ page }) => {
+  const main = page.getByRole('main');
+  for (const path of ['./', 'start/', 'workflows/', 'toolkit/', 'about/']) {
+    await page.goto(path);
+    await expect(main.locator('.navy-rail-aside')).toHaveCount(0);
+    const containers = await main.locator('.container-narrow').all();
+    expect(containers.length).toBeGreaterThanOrEqual(2);
+
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const heading = (await main.getByRole('heading', { level: 1 }).boundingBox())!;
+      for (const container of containers) {
+        const box = (await container.boundingBox())!;
+        expect(Math.abs(box.x + box.width / 2 - width / 2)).toBeLessThanOrEqual(1);
+        expect(Math.abs(box.x - heading.x)).toBeLessThanOrEqual(1);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+  }
+
+  await page.goto('start/mental-model/');
+  await expect(main.locator('.article-toc')).toBeVisible();
+  await page.goto('faq/');
+  await expect(main.getByRole('navigation', { name: 'FAQ 主题' })).toBeVisible();
 });
 
 test('the site footer has a centered byline and no Start Now block', async ({ page }) => {

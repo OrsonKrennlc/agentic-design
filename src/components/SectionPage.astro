@@ -23,63 +23,45 @@ const {
 
 <SiteLayout title={topic.title} description={topic.description} path={topic.path} headerTheme="dark">
   <section class="navy-hero-shader navy-hero-compact" aria-labelledby="section-title">
-    <div class="container">
-      <div class="navy-rail">
-        <div class="navy-rail-aside">
-          <p class="navy-eyebrow hero-eyebrow">{topic.eyebrow}</p>
-        </div>
-        <div class="navy-rail-main">
-          <h1 id="section-title" class="section-hero-title">
-            {topic.heroTitle}<em>{topic.heroEmphasis}</em>{heroAfter}
-          </h1>
-          <p class="navy-hero-lead section-hero-lead">{topic.description}</p>
-        </div>
-      </div>
+    <div class="container container-narrow">
+      <h1 id="section-title" class="section-hero-title">
+        {topic.heroTitle}<em>{topic.heroEmphasis}</em>{heroAfter}
+      </h1>
+      <p class="navy-hero-lead section-hero-lead">{topic.description}</p>
     </div>
   </section>
 
-  <section class="container navy-section" aria-labelledby="section-directory">
-    <div class="navy-rail">
-      <div class="navy-rail-aside">
-        <p class="navy-eyebrow" id="section-directory">/// DIRECTORY</p>
-      </div>
-      <div class="navy-rail-main">
-        <div class="navy-hairline-list navy-hairline-list-2">
-          {topic.tutorials.map((item, idx) => (
-            <a class="navy-hairline-row" href={item.href}>
-              <div class="row-copy">
-                <div class="row-meta">
-                  <span class="navy-tag">{item.eyebrow ?? String(idx + 1).padStart(2, '0')}</span>
-                  <h3>{item.title}</h3>
-                </div>
-                <p>{item.description}</p>
-              </div>
-              <span class="navy-row-chevron" aria-hidden="true">›</span>
-            </a>
-          ))}
-        </div>
-
-        <slot />
-
-        <div class="navy-callout-band section-callout">
-          <div>
-            <h3>{calloutTitle}</h3>
-            <p>{calloutBody}</p>
+  <section class="container container-narrow navy-section" id="section-directory" aria-label="教程目录">
+    <div class="navy-hairline-list navy-hairline-list-2">
+      {topic.tutorials.map((item, idx) => (
+        <a class="navy-hairline-row" href={item.href}>
+          <div class="row-copy">
+            <div class="row-meta">
+              <span class="navy-tag">{item.eyebrow ?? String(idx + 1).padStart(2, '0')}</span>
+              <h3>{item.title}</h3>
+            </div>
+            <p>{item.description}</p>
           </div>
-          <a class="navy-btn navy-btn-dark" href={import.meta.env.BASE_URL.replace(/\/$/, '') + calloutHref}>
-            {calloutLabel}
-          </a>
-        </div>
+          <span class="navy-row-chevron" aria-hidden="true">›</span>
+        </a>
+      ))}
+    </div>
+
+    <slot />
+
+    <div class="navy-callout-band section-callout">
+      <div>
+        <h3>{calloutTitle}</h3>
+        <p>{calloutBody}</p>
       </div>
+      <a class="navy-btn navy-btn-dark" href={import.meta.env.BASE_URL.replace(/\/$/, '') + calloutHref}>
+        {calloutLabel}
+      </a>
     </div>
   </section>
 </SiteLayout>
 
 <style>
-  .hero-eyebrow {
-    color: rgba(255, 255, 255, 0.72);
-  }
-
   .section-hero-title {
     margin: 0;
     font-size: clamp(2.15rem, 1.4rem + 2.5vw, 3.6rem);

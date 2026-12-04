@@ -123,6 +123,8 @@ body { min-width: 0; margin: 0; background: var(--ground); color: var(--ink); }
   margin-inline: auto;
 }
 
+.container-narrow { max-width: 55rem; }
+
 .page-shell {
   min-height: 100svh;
   min-width: 0;
@@ -167,7 +169,7 @@ body { min-width: 0; margin: 0; background: var(--ground); color: var(--ink); }
     radial-gradient(88% 72% at 62% 38%, rgba(56, 86, 246, 0.92) 0%, rgba(47, 77, 240, 0.65) 42%, rgba(7, 11, 34, 0) 76%),
     radial-gradient(64% 62% at 18% 54%, rgba(111, 132, 248, 0.78) 0%, rgba(33, 58, 224, 0.38) 46%, rgba(7, 11, 34, 0) 78%),
     radial-gradient(70% 50% at 88% 66%, rgba(164, 178, 255, 0.75) 0%, rgba(7, 11, 34, 0) 72%),
-    linear-gradient(180deg, #070b22 0%, #0d1646 48%, #3c57ef 78%, #ffffff 100%);
+    linear-gradient(180deg, var(--hero-base, #070b22 0%, #0d1646 48%, #3c57ef 78%, #ffffff 100%));
   color: #ffffff;
 }
 
