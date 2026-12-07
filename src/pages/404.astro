@@ -1,7 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { faqPath, faqTitle } from '../lib/faq';
-import { sitePath } from '../lib/site';
+import { promptBuilderPath, sitePath } from '../lib/site';
 ---
 
 <SiteLayout title="页面未找到" description="请求的页面不存在。" path="/404.html" headerTheme="light" noIndex>
@@ -15,10 +14,10 @@ import { sitePath } from '../lib/site';
         <p class="lead">这个地址没有对应的页面。你可以回到主页，或从下面几个入口继续。</p>
         <div class="recovery">
           <a class="navy-btn navy-btn-dark" href={sitePath('/')}>返回主页</a>
-          <a class="navy-link-arrow" href={sitePath('/start/')}>入门路径</a>
-          <a class="navy-link-arrow" href={sitePath('/workflows/')}>工作流</a>
-          <a class="navy-link-arrow" href={sitePath('/toolkit/prompt-builder/')}>提示词生成器</a>
-          <a class="navy-link-arrow" href={sitePath(faqPath)}>{faqTitle}</a>
+          <a class="navy-link-arrow" href={sitePath('/intro/')}>简介</a>
+          <a class="navy-link-arrow" href={sitePath('/practice/')}>实战</a>
+          <a class="navy-link-arrow" href={sitePath(promptBuilderPath)}>提示词生成器</a>
+          <a class="navy-link-arrow" href={sitePath('/tips/faq/')}>常见问题</a>
         </div>
       </div>
     </div>

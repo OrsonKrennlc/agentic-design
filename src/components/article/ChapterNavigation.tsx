@@ -21,7 +21,7 @@ export function ChapterNavigation({ previous, next }: Props) {
             ‹ 上一节
           </span>
           <strong className="mt-1.5 text-sm font-semibold text-[var(--ink)] group-hover:text-[var(--ultramarine)]">
-            {previous.navTitle ?? previous.title}
+            {previous.title}
           </strong>
         </a>
       ) : <div />}
@@ -36,7 +36,7 @@ export function ChapterNavigation({ previous, next }: Props) {
             下一节 ›
           </span>
           <strong className="mt-1.5 text-sm font-semibold text-[var(--ink)] group-hover:text-[var(--ultramarine)]">
-            {next.navTitle ?? next.title}
+            {next.title}
           </strong>
         </a>
       )}

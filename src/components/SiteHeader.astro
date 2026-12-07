@@ -1,5 +1,5 @@
 ---
-import { navSections, promptBuilderPath, sitePath } from '../lib/site';
+import { brand, navSections, promptBuilderPath, sitePath } from '../lib/site';
 
 interface Props {
   path: string;
@@ -13,7 +13,7 @@ const current = (target: string) => (path === target ? 'page' : undefined);
 <a class="skip-link" href="#main-content">跳到主要内容</a>
 <header class:list={['site-header', { 'over-hero': overHero }]} data-site-header>
   <div class="container header-inner">
-    <a class="wordmark" href={sitePath('/')}>AGENTIC DESIGN</a>
+    <a class="wordmark" href={sitePath('/')}>{brand}</a>
     <button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-mobile-toggle hidden>
       菜单
     </button>
@@ -38,7 +38,7 @@ const current = (target: string) => (path === target ? 'page' : undefined);
                       href={sitePath(item.path)}
                       aria-current={path === item.path ? 'page' : undefined}
                     >
-                      <span>{item.navTitle ?? item.title}</span>
+                      <span>{item.title}</span>
                     </a>
                   </li>
                 ))}

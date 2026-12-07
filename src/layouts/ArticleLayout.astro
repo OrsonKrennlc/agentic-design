@@ -6,68 +6,69 @@ import { sitePath, topics } from '../lib/site';
 
 interface Props {
   article: Article;
+  headings?: { depth: number; slug: string; text: string }[];
 }
 
-const { article } = Astro.props;
-const { title, description, path, section, eyebrow, sections = [], draft } = article;
+const { article, headings = [] } = Astro.props;
+const { title, description, path, section, anchors } = article;
 const topic = topics[section];
-const chapterIndex = topic.tutorials.findIndex((item) => item.path === path);
-const previous = chapterIndex > 0 ? topic.tutorials[chapterIndex - 1] : undefined;
-const next = chapterIndex >= 0 && chapterIndex < topic.tutorials.length - 1 ? topic.tutorials[chapterIndex + 1] : undefined;
+const landing = path === topic.path;
+const sections = anchors.length > 0 ? anchors : headings
+  .filter(({ depth }) => depth === 2)
+  .map(({ slug, text }) => ({ id: slug, title: text }));
+const chapterIndex = topic.children.findIndex((item) => item.path === path);
+const previous = chapterIndex > 0 ? topic.children[chapterIndex - 1] : undefined;
+const next = chapterIndex >= 0 ? topic.children[chapterIndex + 1] : undefined;
 ---
 
-<SiteLayout title={title} description={description} path={path} headerTheme="light" noIndex={draft}>
-  <header class="article-header">
-    <div class="container">
-      <div class="navy-rail">
-        <div class="navy-rail-aside">
-          <a class="article-breadcrumb" href={sitePath(topic.path)}>← {topic.title}</a>
+<SiteLayout title={title} description={description} path={path} headerTheme={landing ? 'dark' : 'light'}>
+  {landing ? (
+    <>
+      <section class="navy-hero-shader navy-hero-compact" aria-labelledby="section-title">
+        <div class="container container-narrow">
+          <h1 id="section-title" class="section-hero-title">{title}</h1>
+          <p class="navy-hero-lead section-hero-lead">{description}</p>
         </div>
-        <div class="navy-rail-main">
-          <p class="navy-eyebrow">{eyebrow ?? topic.eyebrow}</p>
-          <h1 id="article-title">{title}</h1>
-          <p class="article-lead">{description}</p>
-          <dl class="article-meta-strip">
-            <div>
-              <dt>SECTION</dt>
-              <dd>{topic.title}</dd>
-            </div>
-            <div>
-              <dt>STEP</dt>
-              <dd>{String(chapterIndex + 1).padStart(2, '0')} / {String(topic.tutorials.length).padStart(2, '0')}</dd>
-            </div>
-            <div>
-              <dt>AUDIENCE</dt>
-              <dd>UI/UX &amp; 产品设计师</dd>
-            </div>
-          </dl>
+      </section>
+      <div class="container container-narrow article-body-wrap">
+        <article class="article-content" aria-labelledby="section-title"><slot /></article>
+      </div>
+    </>
+  ) : (
+    <>
+      <header class="article-header">
+        <div class="container navy-rail">
+          <div class="navy-rail-aside">
+            <a class="article-breadcrumb" href={sitePath(topic.path)}>← {topic.title}</a>
+          </div>
+          <div class="navy-rail-main">
+            <h1 id="article-title">{title}</h1>
+            <p class="article-lead">{description}</p>
+          </div>
+        </div>
+      </header>
+      <div class="container article-body-wrap">
+        <div class="navy-rail">
+          <aside class="navy-rail-aside article-sidebar">
+            {sections.length > 0 && (
+              <nav class="article-toc" aria-label="本页目录">
+                <p class="navy-eyebrow">本页目录</p>
+                <ul>
+                  {sections.map(({ id, title }) => (
+                    <li><a href={`#${id}`}>{title}</a></li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+          </aside>
+          <div class="navy-rail-main">
+            <article class="article-content" aria-labelledby="article-title"><slot /></article>
+            {(previous || next) && <ChapterNavigation previous={previous} next={next} />}
+          </div>
         </div>
       </div>
-    </div>
-  </header>
-
-  <div class="container article-body-wrap">
-    <div class="navy-rail">
-      <aside class="navy-rail-aside article-sidebar">
-        {sections.length > 0 && (
-          <nav class="article-toc" aria-label="本页目录">
-            <p class="navy-eyebrow">/// ON THIS PAGE</p>
-            <ul>
-              {sections.map(({ id, title }) => (
-                <li><a href={`#${id}`}>{title}</a></li>
-              ))}
-            </ul>
-          </nav>
-        )}
-      </aside>
-      <div class="navy-rail-main">
-        <article class="article-content" aria-labelledby="article-title">
-          <slot />
-        </article>
-        {(previous || next) && <ChapterNavigation previous={previous} next={next} />}
-      </div>
-    </div>
-  </div>
+    </>
+  )}
 </SiteLayout>
 
 <style>
@@ -103,29 +104,6 @@ const next = chapterIndex >= 0 && chapterIndex < topic.tutorials.length - 1 ? to
     color: var(--ink-muted);
     font-size: 1.0625rem;
     line-height: 1.65;
-  }
-
-  .article-meta-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem 2.5rem;
-    margin: 1.75rem 0 0;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--hairline);
-  }
-
-  .article-meta-strip dt {
-    font-family: var(--mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.08em;
-    color: var(--ink-subtle);
-  }
-
-  .article-meta-strip dd {
-    margin: 0.2rem 0 0;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--ink);
   }
 
   .article-body-wrap {
@@ -242,5 +220,55 @@ const next = chapterIndex >= 0 && chapterIndex < topic.tutorials.length - 1 ? to
   .article-content :global(a) {
     text-decoration: underline;
     text-underline-offset: 0.22em;
+  }
+
+  .section-hero-title {
+    margin: 0;
+    font-size: clamp(2.15rem, 1.4rem + 2.5vw, 3.6rem);
+    letter-spacing: -0.035em;
+  }
+
+  .section-hero-lead {
+    margin: 1rem 0 0;
+    max-width: 42rem;
+  }
+
+  .article-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .article-content :global(h2),
+  .article-content :global(h3) {
+    margin-block: 2rem 0.6rem;
+    line-height: 1.35;
+  }
+
+  .article-content :global(img) {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    margin-block: 1.25rem;
+    border-radius: var(--radius);
+  }
+
+  .article-content :global(pre) {
+    margin-block: 1rem;
+    padding: 1rem;
+    overflow-x: auto;
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+  }
+
+  .article-content :global(blockquote) {
+    margin: 1.25rem 0;
+    padding: 0.1rem 1rem 0.75rem;
+    border-left: 3px solid var(--hairline);
+    background: var(--surface-tint);
+  }
+
+  .article-content :global([id]) {
+    scroll-margin-top: 1rem;
   }
 </style>

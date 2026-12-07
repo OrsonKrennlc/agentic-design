@@ -1,50 +1,22 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SkillDownloads from '../components/SkillDownloads.astro';
-import { faqPath, faqTitle } from '../lib/faq';
-import { promptBuilderHref, sitePath, topics } from '../lib/site';
+import { brand, navSections, sitePath, topics } from '../lib/site';
 
-const description = '面向 UI/UX 交互与产品设计师的 Agent 手册与技能库：读懂 PRD、用组件拼原型、写交互说明并核对遗漏。';
-
-const pathways = [
-  {
-    index: '01',
-    tag: 'START',
-    title: '新人 15 分钟上手',
-    description: '分清 Prompt、Skill 和 MCP 的分工，选好客户端，先出只读草稿试跑一次。',
-    href: sitePath('/start/'),
-    tone: 'navy-tile-tint-1',
-  },
-  {
-    index: '02',
-    tag: 'WORKFLOWS',
-    title: 'UI/UX 实战流程',
-    description: '从整理 PRD 与 Figma 分区开始，按阶段拼装组件原型、写交互说明并做审查。',
-    href: sitePath('/workflows/'),
-    tone: 'navy-tile-tint-2',
-  },
-  {
-    index: '03',
-    tag: 'FAQ',
-    title: faqTitle,
-    description: '安装技能、连接 Figma 或生成提示词时卡住了？先找能解决当前问题的步骤。',
-    href: sitePath(faqPath),
-    tone: 'navy-tile-tint-3',
-  },
-];
+const description = '面向产品与交互设计师的 Agent 手册。从连接 Figma 开始，用一套案例完成规划、原型、交互说明和审查。';
 ---
 
 <SiteLayout title="主页" description={description} path="/" headerTheme="dark">
   <section class="navy-hero-shader navy-hero-full" aria-labelledby="home-title">
     <div class="container container-narrow home-hero-content">
-      <h1 id="home-title">让 <em>Agent</em> 分担 <em>UI/UX</em> 重复工作</h1>
+      <h1 id="home-title">{brand}</h1>
       <p class="home-hero-lead">{description}</p>
-      <a class="home-hero-start" href={sitePath('/start/')}>
+      <a class="home-hero-start" href={sitePath('/intro/')}>
         <span class="home-start-rest">
           开始 <span class="home-start-arrow" aria-hidden="true">→</span>
         </span>
         <span class="home-start-fill" aria-hidden="true">
-          开始 <span class="home-start-arrow">→</span>
+          开始 <span class="home-start-arrow" aria-hidden="true">→</span>
         </span>
       </a>
     </div>
@@ -52,21 +24,15 @@ const pathways = [
 
   <section class="container container-narrow navy-section" aria-labelledby="pathways-title">
     <div class="section-intro-head">
-      <h2 id="pathways-title">入门</h2>
-      <a class="navy-link-arrow" href={sitePath('/toolkit/examples/')}>查看示例项目</a>
+      <h2 id="pathways-title">手册目录</h2>
     </div>
 
     <div class="navy-mosaic navy-mosaic-3 pathway-mosaic">
-      {pathways.map((item) => (
-        <a class={`navy-mosaic-tile ${item.tone}`} href={item.href}>
-          <div class="mosaic-top">
-            <span class="mosaic-num">{item.index}</span>
-            <span class="navy-tag">{item.tag}</span>
-          </div>
+      {navSections.map((topic, index) => (
+        <a class={`navy-mosaic-tile navy-tile-tint-${index % 3 + 1}`} href={sitePath(topic.path)}>
           <div class="mosaic-bottom">
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
-            <span class="navy-link-arrow mosaic-link">进入栏目</span>
+            <h3>{topic.title}</h3>
+            <p>{topic.description}</p>
           </div>
         </a>
       ))}
@@ -75,37 +41,23 @@ const pathways = [
 
   <section class="container container-narrow navy-section-tight" aria-labelledby="workflows-title">
     <div class="section-intro-head">
-      <h2 id="workflows-title">工作流范例</h2>
-      <a class="navy-link-arrow" href={sitePath('/workflows/')}>全部工作流</a>
+      <h2 id="workflows-title">实战步骤</h2>
+      <a class="navy-link-arrow" href={sitePath('/practice/prepare-materials/#example-prd')}>查看案例 PRD</a>
     </div>
 
     <div class="navy-hairline-list navy-hairline-list-2">
-      {topics.workflows.tutorials.map((step, index) => (
+      {topics.practice.children.map((step) => (
         <a class="navy-hairline-row" href={step.href}>
-          <div class="row-title-line">
-            <span class="navy-tag">{String(index + 1).padStart(2, '0')}</span>
-            <h3>{step.title}</h3>
-          </div>
+          <h3>{step.title}</h3>
           <span class="navy-row-chevron" aria-hidden="true">›</span>
         </a>
       ))}
     </div>
   </section>
 
-  <section class="container container-narrow navy-section" aria-labelledby="downloads-heading">
-    <SkillDownloads showInstallPrompt hideDescription />
-
-    <div class="navy-callout-band home-callout">
-      <div>
-        <h3>手头已经有 PRD 和 Figma 画板？</h3>
-        <p>填一次需求与组件库链接，直接生成阶段化派活提示词。</p>
-      </div>
-      <div class="home-callout-actions">
-        <a class="navy-btn navy-btn-primary" href={promptBuilderHref}>打开提示词生成器</a>
-        <a class="navy-link-arrow" href={sitePath('/toolkit/templates/')}>标准模板库</a>
-      </div>
-    </div>
-  </section>
+  <div class="container container-narrow navy-section">
+    <SkillDownloads />
+  </div>
 </SiteLayout>
 
 <style>
@@ -230,21 +182,8 @@ const pathways = [
     margin-top: 0.5rem;
   }
 
-  .mosaic-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .mosaic-num {
-    font-family: var(--mono);
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--ink-muted);
-  }
-
   .mosaic-bottom h3 {
-    margin: 2.25rem 0 0;
+    margin: 0;
     font-size: 1.1875rem;
     font-weight: 600;
   }
@@ -256,25 +195,4 @@ const pathways = [
     color: var(--ink-muted);
   }
 
-  .mosaic-link {
-    margin-top: 1rem;
-    min-height: 2rem;
-  }
-
-  .row-title-line { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-  .row-title-line h3 { margin: 0; font-size: 1rem; font-weight: 600; }
-
-  .home-callout {
-    margin-top: clamp(2.5rem, 5vw, 3.5rem);
-  }
-
-  .home-callout h3 { margin: 0; font-size: 1.125rem; }
-  .home-callout p { margin: 0.35rem 0 0; font-size: 0.9375rem; color: var(--ink-muted); }
-
-  .home-callout-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1.25rem;
-  }
 </style>

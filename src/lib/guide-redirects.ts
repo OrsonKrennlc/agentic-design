@@ -1,91 +1,217 @@
-import { promptBuilderPath } from './site';
-
-const setup = '/start/setup-client/';
-const install = '/start/install-skills/';
-const mentalModel = '/start/mental-model/';
-const prepare = '/workflows/prepare-assets/';
-const troubleshooting = '/toolkit/troubleshooting/';
-const templates = '/toolkit/templates/';
-const contribute = '/about/contributing/';
+export interface GuideRedirectConfig {
+  destination: string;
+  sections?: Record<string, string[]>;
+  keepFragment?: boolean;
+}
 
 export const contributionRedirect = {
-  destination: contribute,
+  destination: '/about/contribute-articles/',
   sections: {
-    [`${contribute}#skill-maintenance`]: ['每个-skill-独立打包', '分享版的边界', '生成与验证', 'web-工作流版本', '发一个新版本'],
-    [`${contribute}#website-release`]: ['维护文档网站', '维护当前线上文档网站', '开发新版教程站', '新增教程'],
+    '/about/contribute-skills/#test-a-skill': ['每个-skill-独立打包', '分享版的边界', '生成与验证', 'web-工作流版本', '发一个新版本'],
+    '/about/contribute-articles/#writing-template': ['维护文档网站', '维护当前线上文档网站', '开发新版教程站', '新增教程'],
   },
-};
+} satisfies GuideRedirectConfig;
 
 export const guideRedirects = {
   agent_intro: {
-    destination: mentalModel,
+    destination: '/intro/models-and-agents/',
     sections: {
-      [`${mentalModel}#what-agent-can-do`]: ['1-agent-能做什么'],
-      [`${mentalModel}#core-concepts`]: ['2-四个常见概念'],
-      [`${setup}#choose-client`]: ['3-选工具和连-figma', '选哪类客户端'],
-      [`${setup}#figma-routes`]: ['figma-连接的两种模式'],
-      [prepare]: ['4-怎么把任务交给-agent', '准备三样材料'],
-      [`${prepare}#readonly-vs-writable`]: ['划清参考区和作业区', '画布防误改'],
-      ['/start/first-run/#copyable-brief']: ['用日常语言派活'],
-      [`${troubleshooting}#privacy-redlines`]: ['5-安全和常见限制', '保密和账号边界'],
-      [`${troubleshooting}#common-failures`]: ['它可能把猜的内容说得很确定', '对话太长会忘掉前面的规矩'],
-      ['/workflows/review/#verify-against-ui']: ['拿到交付后的检查项'],
-      ['/start/first-run/']: ['6-检查结果和首次试用', '第一次试用从小任务开始'],
+      '/intro/models-and-agents/#agent': ['1-agent-能做什么'],
+      '/intro/agent-concepts/': ['2-四个常见概念'],
+      '/setup/choose-agent/': ['3-选工具和连-figma', '选哪类客户端'],
+      '/setup/connect-figma/': ['figma-连接的两种模式'],
+      '/practice/prepare-materials/': ['4-怎么把任务交给-agent', '准备三样材料'],
+      '/practice/prepare-materials/#references-and-workspace': ['划清参考区和作业区', '画布防误改'],
+      '/setup/try-out/#task': ['用日常语言派活'],
+      '/setup/configure-agent/#permissions': ['5-安全和常见限制', '保密和账号边界'],
+      '/tips/faq/#workflow': ['它可能把猜的内容说得很确定', '对话太长会忘掉前面的规矩'],
+      '/practice/spec-and-review/#check-output': ['拿到交付后的检查项'],
+      '/setup/try-out/': ['6-检查结果和首次试用', '第一次试用从小任务开始'],
     },
   },
   platforms: {
-    destination: install,
+    destination: '/practice/install-skills/',
     sections: {
-      [`${install}#automatic-install`]: ['1-首选方式让-agent-自动安装'],
-      [`${install}#installation-options`]: ['2-手动安装速查与安装包说明'],
-      [`${install}#platform-overview`]: ['各平台安装方式速览'],
-      [`${install}#zip-formats`]: ['两种压缩包怎么选'],
-      [`${install}#platform-steps`]: ['3-分平台安装步骤'],
-      [`${install}#chatgpt-codex`]: ['chatgpt', '桌面端的本地-codex-环境'],
-      [`${install}#chatgpt-web`]: ['chatgpt-常规对话桌面客户端--网页端'],
-      [`${install}#claude-web`]: ['claude', 'claude-网页端--desktop'],
-      [`${install}#claude-code`]: ['claude-code'],
-      [`${install}#antigravity`]: ['antigravity'],
-      [`${install}#workbuddy`]: ['workbuddy'],
-      [`${install}#trae`]: ['trae'],
-      [`${install}#check-and-update`]: ['4-安装后检查更新与卸载', '一键检查安装结果', '更新与卸载'],
+      '/practice/install-skills/#automatic-install': ['1-首选方式让-agent-自动安装'],
+      '/practice/install-skills/#installation-options': ['2-手动安装速查与安装包说明'],
+      '/practice/install-skills/#platform-overview': ['各平台安装方式速览'],
+      '/practice/install-skills/#zip-formats': ['两种压缩包怎么选'],
+      '/practice/install-skills/#platform-steps': ['3-分平台安装步骤'],
+      '/practice/install-skills/#chatgpt-codex': ['chatgpt', '桌面端的本地-codex-环境'],
+      '/practice/install-skills/#chatgpt-web': ['chatgpt-常规对话桌面客户端--网页端'],
+      '/practice/install-skills/#claude-web': ['claude', 'claude-网页端--desktop'],
+      '/practice/install-skills/#claude-code': ['claude-code'],
+      '/practice/install-skills/#antigravity': ['antigravity'],
+      '/practice/install-skills/#workbuddy': ['workbuddy'],
+      '/practice/install-skills/#trae': ['trae'],
+      '/practice/install-skills/#check-and-update': ['4-安装后检查更新与卸载', '一键检查安装结果', '更新与卸载'],
     },
   },
   figma: {
-    destination: setup,
+    destination: '/setup/connect-figma/',
     sections: {
-      [`${setup}#figma-routes`]: ['1-两种连接路线对比', '2-方案一figma-官方连接'],
-      [`${setup}#connect-chatgpt`]: ['chatgpt--codex-官方连接'],
-      [`${setup}#connect-official-mcp`]: ['claude-官方连接', '配套官方工具技能'],
-      [`${setup}#setup-figwright`]: ['3-方案二figwright推荐社区方案', '方案二figwright推荐社区方案', '第一步准备运行环境', '第二步在-ai-客户端添加-figwright-mcp', '第三步在-figma-桌面端安装并开启插件', '可选安装-figwright-配套技能'],
-      [`${setup}#test-connection`]: ['第四步测试连通性', '4-常见问题与排查'],
+      '/setup/connect-figma/': ['1-两种连接路线对比', '2-方案一figma-官方连接'],
+      '/setup/connect-figma/#chatgpt': ['chatgpt--codex-官方连接'],
+      '/setup/connect-figma/#mcp': ['claude-官方连接', '配套官方工具技能'],
+      '/setup/connect-figma/#figwright': ['3-方案二figwright推荐社区方案', '方案二figwright推荐社区方案', '第一步准备运行环境', '第二步在-ai-客户端添加-figwright-mcp', '第三步在-figma-桌面端安装并开启插件', '可选安装-figwright-配套技能'],
+      '/setup/connect-figma/#test-connection': ['第四步测试连通性', '4-常见问题与排查'],
     },
   },
   chatgpt_figma: {
-    destination: `${setup}#connect-chatgpt`,
+    destination: '/setup/connect-figma/#chatgpt',
     sections: {
-      [`${setup}#connect-chatgpt`]: ['1-下载并安装-chatgpt-桌面客户端', '2-安装原生-figma-插件', '3-登录并授权-figma-账号', '4-在对话中使用及能力边界', '能力边界提醒重要'],
+      '/setup/connect-figma/#chatgpt': ['1-下载并安装-chatgpt-桌面客户端', '2-安装原生-figma-插件', '3-登录并授权-figma-账号', '4-在对话中使用及能力边界', '能力边界提醒重要'],
     },
   },
   workbuddy_figwright: {
-    destination: `${setup}#connect-workbuddy`,
+    destination: '/setup/connect-figma/#workbuddy',
     sections: {
-      [`${setup}#connect-workbuddy`]: ['1-下载并安装-workbuddy-客户端', '2-用-workbuddy-自动安装并配置-figwright', '如果你想手动在界面里添加-mcp', '3-在-workbuddy-中信任并启用-mcp'],
-      [`${setup}#setup-figwright`]: ['4-在-figma-桌面端安装第三方插件并开启'],
-      [`${setup}#test-connection`]: ['5-验证连通并开始设计', '常见卡点速查'],
+      '/setup/connect-figma/#workbuddy': ['1-下载并安装-workbuddy-客户端', '2-用-workbuddy-自动安装并配置-figwright', '如果你想手动在界面里添加-mcp', '3-在-workbuddy-中信任并启用-mcp'],
+      '/setup/connect-figma/#figwright': ['4-在-figma-桌面端安装第三方插件并开启'],
+      '/setup/connect-figma/#test-connection': ['5-验证连通并开始设计', '常见卡点速查'],
     },
   },
   usage: {
-    destination: promptBuilderPath,
+    destination: '/toolkit/prompt-builder/',
     sections: {
-      [promptBuilderPath]: ['web-prompt-generators', 'pg-materials-title'],
-      [`${promptBuilderPath}#pg-stage-one`]: ['pg-stage-one', 'pg-stage-one-title'],
-      [`${promptBuilderPath}#pg-stage-two`]: ['pg-stage-two', 'pg-stage-two-title'],
-      [`${promptBuilderPath}#pg-stage-three`]: ['pg-stage-three', 'pg-stage-three-title'],
-      [`${templates}#tv-spec`]: ['section', '电视交互说明'],
-      ['/workflows/prototype/']: ['web-', 'web-原型设计'],
-      ['/workflows/interaction-spec/']: ['web--1', 'web-交互说明'],
-      ['/workflows/review/']: ['section-1', '原型审查'],
+      '/toolkit/prompt-builder/': ['web-prompt-generators', 'pg-materials-title'],
+      '/toolkit/prompt-builder/#pg-stage-one': ['pg-stage-one', 'pg-stage-one-title'],
+      '/toolkit/prompt-builder/#pg-stage-two': ['pg-stage-two', 'pg-stage-two-title'],
+      '/toolkit/prompt-builder/#pg-stage-three': ['pg-stage-three', 'pg-stage-three-title'],
+      '/practice/install-skills/#tv-interaction-spec': ['section', '电视交互说明'],
+      '/practice/prototype/': ['web-', 'web-原型设计'],
+      '/practice/spec-and-review/#write-spec': ['web--1', 'web-交互说明'],
+      '/practice/spec-and-review/#review': ['section-1', '原型审查'],
+    },
+  },
+} satisfies Record<string, GuideRedirectConfig>;
+
+const install = '/practice/install-skills/';
+const setup = '/setup/connect-figma/';
+const materials = '/practice/prepare-materials/';
+const plan = '/practice/plan/';
+const prototype = '/practice/prototype/';
+const spec = '/practice/spec-and-review/';
+const skills = '/about/contribute-skills/';
+const faq = '/tips/faq/';
+
+function sameAnchors(path: string, anchors: string[]) {
+  return Object.fromEntries(anchors.map((anchor) => [`${path}#${anchor}`, [anchor]]));
+}
+
+export const pageRedirects: Record<string, GuideRedirectConfig> = {
+  '/start/': { destination: '/setup/' },
+  '/start/mental-model/': {
+    destination: '/intro/models-and-agents/',
+    sections: {
+      '/intro/models-and-agents/#agent': ['what-agent-can-do'],
+      '/intro/agent-concepts/': ['core-concepts'],
+    },
+  },
+  '/start/setup-client/': {
+    destination: '/setup/choose-agent/',
+    sections: {
+      '/setup/choose-agent/': ['choose-client'],
+      '/intro/models/': ['choose-model'],
+      [setup]: ['figma-routes'],
+      [`${setup}#mcp`]: ['official-connections', 'connect-official-mcp'],
+      [`${setup}#chatgpt`]: ['connect-chatgpt'],
+      [`${setup}#figwright`]: ['setup-figwright'],
+      [`${setup}#workbuddy`]: ['connect-workbuddy'],
+      [`${setup}#test-connection`]: ['test-connection'],
+    },
+  },
+  '/start/install-skills/': {
+    destination: install,
+    sections: {
+      ...sameAnchors(install, [
+        'platform-overview', 'zip-formats', 'chatgpt-codex', 'chatgpt-web',
+        'claude-web', 'claude-code', 'antigravity', 'workbuddy', 'trae',
+      ]),
+      [`${install}#automatic-install`]: ['automatic-install', '1-首选方式让-agent-自动安装'],
+      [`${install}#installation-options`]: ['installation-options', '2-手动安装速查与安装包说明'],
+      [`${install}#platform-steps`]: ['platform-steps', '3-分平台安装步骤'],
+      [`${install}#check-and-update`]: ['check-and-update', '4-安装后检查更新与卸载'],
+    },
+  },
+  '/start/first-run/': {
+    destination: '/setup/try-out/',
+    sections: {
+      '/setup/try-out/#task': ['four-elements', 'copyable-brief'],
+      '/setup/try-out/#verify': ['expected-output', 'local-fix'],
+    },
+  },
+  '/workflows/': { destination: '/practice/' },
+  '/workflows/prepare-assets/': {
+    destination: materials,
+    sections: {
+      [`${materials}#requirements`]: ['gather-inputs'],
+      [`${materials}#references-and-workspace`]: ['readonly-vs-writable', 'figma-readiness'],
+      [`${materials}#check-materials`]: ['copy-and-sanitize'],
+    },
+  },
+  '/workflows/ux-planning/': {
+    destination: plan,
+    sections: {
+      [`${plan}#check-output`]: ['text-first-rule', 'planning-outputs', 'sample-output'],
+      [`${plan}#prompt`]: ['stage-one-brief'],
+    },
+  },
+  '/workflows/prototype/': {
+    destination: prototype,
+    sections: {
+      [`${prototype}#build`]: ['module-by-module'],
+      [`${prototype}#components`]: ['component-rules'],
+      [`${prototype}#canvas`]: ['canvas-conventions'],
+      [`${prototype}#prompt`]: ['stage-two-brief'],
+    },
+  },
+  '/workflows/interaction-spec/': {
+    destination: `${spec}#write-spec`,
+    sections: {
+      [`${spec}#write-spec`]: ['spec-structure', 'control-granularity', 'canvas-and-tv'],
+      [`${spec}#prompt`]: ['stage-three-brief'],
+    },
+  },
+  '/workflows/review/': {
+    destination: `${spec}#review`,
+    sections: {
+      [`${spec}#review`]: ['fresh-context-review', 'review-and-fix-briefs'],
+      [`${spec}#check-output`]: ['issue-triage', 'verify-against-ui'],
+    },
+  },
+  '/workflows/author-skills/': {
+    destination: `${skills}#write-a-skill`,
+    sections: {
+      [`${skills}#write-a-skill`]: ['when-to-write-skill', 'skill-anatomy'],
+      [`${skills}#skill-template`]: ['skill-example'],
+      [`${skills}#test-a-skill`]: ['install-and-test'],
+    },
+  },
+  '/toolkit/': { destination: '/practice/#resources' },
+  '/toolkit/skills/': { destination: `${install}#downloads` },
+  '/toolkit/templates/': {
+    destination: '/practice/#resources',
+    sections: { [`${install}#tv-interaction-spec`]: ['tv-spec'] },
+  },
+  '/toolkit/examples/': { destination: `${materials}#example-prd` },
+  '/toolkit/troubleshooting/': {
+    destination: faq,
+    sections: {
+      '/intro/models-and-agents/#agent': ['when-not-to-use'],
+      [`${faq}#workflow`]: ['common-failures'],
+      '/setup/configure-agent/#permissions': ['privacy-redlines'],
+    },
+  },
+  '/faq/': {
+    destination: faq,
+    sections: sameAnchors(faq, ['getting-started', 'figma', 'workflow']),
+  },
+  '/about/contributing/': {
+    destination: '/about/contribute-articles/',
+    sections: {
+      [`${skills}#test-a-skill`]: ['skill-maintenance'],
+      '/about/contribute-articles/#writing-template': ['website-release'],
     },
   },
 };

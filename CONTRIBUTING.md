@@ -91,17 +91,17 @@ npx playwright install chromium webkit
 npm test
 ```
 
-构建产物位于 `site-dist/`，技能包位于 `dist/`。PR 和 `main` 的 Astro site 工作流会运行检查并上传预览产物。重构范围见 [Roadmap](ROADMAP.md)。
+构建产物位于 `site-dist/`，技能包位于 `dist/`。PR 和 `main` 的 Astro site 工作流会运行检查并上传预览产物。栏目和文章目录见 [SITEMAP.md](SITEMAP.md)，重写与上线顺序见 [ROADMAP.md](ROADMAP.md)。
 
 界面组件来自 [Cult UI 官方 registry](https://www.cult-ui.com/docs)，用 React 19、Tailwind CSS 4 和 shadcn/ui 的主题变量。用 `npx shadcn@latest add @cult-ui/<组件名>` 导入新组件。已有组件位于 `src/components/ui/`，同目录保留官方 MIT 许可证。更新 Organic Card 时保留 Astro 适配：用原生链接和图片，正文默认可见。页面与栏目使用构建时渲染的组件，涉及交互状态时按需启用客户端脚本。
 
 ### 新增教程
 
-1. 将 [文章模板](templates/article/) 复制到 `src/articles/<slug>/`，目录名用小写英文、数字和连字符。
-2. 在 `meta.ts` 写标题、描述、栏目、排序及章节。在 `index.astro` 写正文，配图放在本篇的 `images/`，使用 `Figure` 和准确的替代文本。表格用 `ArticleTable`，示例代码或提示词用 `CodeBlock`。
-3. 用 `npm run dev` 预览草稿。检查章节跳转、手机阅读、图片和复制按钮，再将 `draft` 设为 `false` 并提交。文章页、栏目列表和顶栏下拉会在构建时自动生成。
+1. 将 [文章模板](templates/article/index.md) 复制到 `drafts/<section>/<slug>/index.md`，目录名使用小写英文、数字和连字符。
+2. 在文件头填写标题、描述、路径、栏目、排序和章节。正文用 Markdown，配图放在同一目录下的 `images/`，并写清替代文本。站内链接使用以 `/` 开头的目标路径，构建时会补上部署前缀。
+3. 用 `npm run dev` 预览，检查章节跳转、手机阅读和配图。文章页、栏目页和顶栏下拉会在构建时读取这些文稿。
 
-章节跳转由 `meta.ts` 的章节定义生成。更新已经发布的文章时，沿用原 slug 和锚点。需要保留旧锚点时，在相应章节加入 `aliases`。
+需要固定章节网址时，在标题末尾写 `{#anchor-id}`。更名时可在章节正文中保留 `<a id="old-anchor"></a>`，并在文件头登记到 `aliases`。
 
 ## 维护文档网站
 

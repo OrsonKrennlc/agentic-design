@@ -1,5 +1,5 @@
 ---
-import { brand, footerColumns, repository, sitePath } from '../lib/site';
+import { brand, navSections, repository, sitePath } from '../lib/site';
 import workflow from '../../_data/web_workflow.json';
 ---
 
@@ -9,13 +9,13 @@ import workflow from '../../_data/web_workflow.json';
       <span class="navy-status-dot" aria-hidden="true"></span>
       <span class="navy-eyebrow navy-status-text">Web 工作流 v{workflow.version}</span>
     </div>
-    {footerColumns.map((col) => (
+    {navSections.map((col) => (
       <div class="navy-footer-col">
-        <h3>{col.title}</h3>
+        <h3><a href={sitePath(col.path)}>{col.title}</a></h3>
         <ul>
-          {col.links.map((link) => (
+          {col.children.map((link) => (
             <li>
-              <a href={link.external ? link.href : sitePath(link.href)}>{link.label}</a>
+              <a href={link.href}>{link.title}</a>
             </li>
           ))}
         </ul>
@@ -25,7 +25,7 @@ import workflow from '../../_data/web_workflow.json';
 
   <div class="navy-footer-bottom">
     <div class="container navy-footer-bottom-inner">
-      <a class="navy-footer-wordmark" href={sitePath('/')}>AGENTIC DESIGN</a>
+      <a class="navy-footer-wordmark" href={sitePath('/')}>{brand}</a>
       <p class="navy-footer-meta">{brand} by Jerry Shen</p>
       <div class="navy-footer-legal">
         <a href={repository}>GitHub</a>
@@ -50,12 +50,13 @@ import workflow from '../../_data/web_workflow.json';
 
   @media (min-width: 48rem) {
     .navy-footer-grid {
-      grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 2rem;
     }
   }
 
   .navy-footer-status {
+    grid-column: 1 / -1;
     display: flex;
     align-items: center;
     gap: 0.55rem;

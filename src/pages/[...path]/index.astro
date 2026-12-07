@@ -1,0 +1,32 @@
+---
+import { render } from 'astro:content';
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import GuideRedirect from '../../components/GuideRedirect.astro';
+import { articles, type Article } from '../../lib/articles';
+import { pageRedirects, type GuideRedirectConfig } from '../../lib/guide-redirects';
+
+type Route = { article: Article } | { redirect: GuideRedirectConfig };
+
+export const getStaticPaths = (() => [
+  ...articles.map((article) => ({
+    params: { path: article.path.slice(1, -1) },
+    props: { article } satisfies Route,
+  })),
+  ...Object.entries(pageRedirects).map(([oldPath, redirect]) => ({
+    params: { path: oldPath.slice(1, -1) },
+    props: { redirect } satisfies Route,
+  })),
+]) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const route: Route = Astro.props;
+const rendered = 'article' in route ? await render(route.article.entry) : undefined;
+const Content = rendered?.Content;
+---
+
+{'article' in route && Content ? (
+  <ArticleLayout article={route.article} headings={rendered?.headings}>
+    <Content />
+  </ArticleLayout>
+) : 'redirect' in route ? <GuideRedirect {...route.redirect} /> : null}

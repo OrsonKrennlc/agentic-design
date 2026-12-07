@@ -1,14 +1,25 @@
 ---
-import { installPrompt, sitePath, skills, tutorialHref } from '../lib/site';
-import { InstallPromptBar } from './InstallPromptBar';
+import { sitePath } from '../lib/site';
 import { SkillCards } from './SkillCards';
 
-interface Props {
-  showInstallPrompt?: boolean;
-  hideDescription?: boolean;
-}
+const skills = [
+  {
+    name: 'web-prototype-design',
+    title: 'Web 原型设计',
+    description: '从需求文档梳理页面与状态，在 Figma 制作可编辑原型。',
+  },
+  {
+    name: 'web-interaction-spec',
+    title: 'Web 交互说明',
+    description: '对照需求和原型写交互说明，检查边界状态。',
+  },
+  {
+    name: 'tvos-interaction-spec',
+    title: 'TV 端交互说明',
+    description: '记录电视端页面、遥控器操作和焦点规则。',
+  },
+];
 
-const { showInstallPrompt = false, hideDescription = false } = Astro.props;
 const skillItems = skills.map((skill) => ({
   ...skill,
   zipHref: sitePath(`/dist/${skill.name}.zip`),
@@ -20,16 +31,9 @@ const skillItems = skills.map((skill) => ({
   <div class="downloads-head">
     <div>
       <h2 id="downloads-heading">开源设计技能包</h2>
-      {!hideDescription && <p class="downloads-sub">支持标准 ZIP 与 Flat ZIP，配合 Figma 连接器或独立文本草稿使用。</p>}
     </div>
-    <a class="navy-link-arrow" href={tutorialHref('start/install-skills')}>安装说明</a>
+    <a class="navy-link-arrow" href={sitePath('/practice/install-skills/')}>安装说明</a>
   </div>
-
-  {showInstallPrompt && (
-    <div class="install-bar">
-      <InstallPromptBar client:load prompt={installPrompt} />
-    </div>
-  )}
 
   <div class="skill-grid">
     <SkillCards items={skillItems} />
@@ -48,11 +52,5 @@ const skillItems = skills.map((skill) => ({
   .downloads-head h2 {
     margin: 0;
   }
-  .downloads-sub {
-    margin: 0.45rem 0 0;
-    color: var(--ink-muted);
-    font-size: 0.9375rem;
-  }
-  .install-bar { margin-top: 1.5rem; }
   .skill-grid { margin-top: 1.5rem; }
 </style>
