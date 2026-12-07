@@ -484,7 +484,9 @@ test.describe('without JavaScript', () => {
     const banner = (await page.getByRole('banner').boundingBox())!;
     expect(banner.y).toBe(0);
     expect((await page.locator(':target').boundingBox())?.y).toBeGreaterThanOrEqual(banner.height);
-    await expect(page.locator('main a[href$="/setup/connect-figma/#test-connection"]').first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    await page.getByRole('article').getByRole('link', { name: '测试连接', exact: true }).click();
+    await expect(page).toHaveURL('setup/connect-figma/#test-connection');
+    await expect(page.locator(':target')).toHaveText('测试连接');
   });
 });

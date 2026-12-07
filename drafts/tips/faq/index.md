@@ -45,7 +45,7 @@ anchors:
 2. 如果用的是官方远程 MCP，核对你的 Figma 账号在目标文件上是否拥有 **Can edit** 权限及付费 **Full 席位**（Dev 席位只能写个人草稿），以及是否加载了官方 `figma-use` 技能。
 3. 如果用的是 Figwright，回到 Figma Desktop 菜单重新点开插件，确认界面显示 `Connected` 且没有切换到了另一个文件标签。
 
-**详细步骤**：看[连接 Figma](/setup/connect-figma/)和[试运行 · 排错表](/setup/try-out/#verify)。
+**详细步骤**：先[测试连接](/setup/connect-figma/#test-connection)，再按[试运行的排错表](/setup/try-out/#verify)核对结果。
 
 ### 找不到组件库里合适的控件，可以让 Agent 先画个矩形凑数吗？
 
