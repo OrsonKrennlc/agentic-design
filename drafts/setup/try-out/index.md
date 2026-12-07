@@ -28,7 +28,7 @@ anchors:
 
 准备一个不涉密的练习画板（随便画一个带标题、筛选栏和两行列表的 Frame 即可），记住它的名称和画板尺寸。
 
-如果使用本地 Figwright，先确认 Figma 桌面端里已经打开这个文件且插件显示 `Connected`；如果使用官方远程 MCP，在 Figma 里右键选中那个画板，点击 **Copy link to selection**（详细图解见[复制所选内容的链接](/tips/copy-selection-link/)）。
+如果使用本地 Figwright，先确认 Figma 桌面端里已经打开这个文件且插件显示 `Connected`；如果使用官方远程 MCP，在 Figma 里右键选中那个画板，点击 **Copy link to selection**（详细图解见[复制所选内容的链接](/tips/#copy-selection-link)）。
 
 然后在客户端新开一个对话，粘贴下面这段指令。一次交代清楚四件事：做什么、读哪个对象、输出成什么、不能改哪里：
 
@@ -69,6 +69,6 @@ anchors:
 | Figwright 插件界面一直卡在 `Waiting` | **检查 `npx` 路径与沙箱网络** | 在终端执行 `which npx` 查出完整路径（比如 `/opt/homebrew/bin/npx`），替换掉配置里的 `npx`；同时确认当前客户端没有禁用本地回环端口或外网拉包 |
 | 读出来的是另一个文件或昨天画的旧画板 | **检查多文件路由或旧链接** | 当你同时开了多个 Figma 文件时，Figwright 会路由到最近点过的那个文件，明确要求 Agent 先用 `list_files` 和 `use_file` 锁定目标文件名；使用官方 MCP 时，重新右键选中目标画板再复制一次 `Copy link to selection` |
 | 能读出节点名，但报 `403`、`Rate limit exceeded` 或无法写入 | **检查 Figma 账号与席位限额** | Starter / View 账号走官方远程 MCP 每月限 20 次读调用，且不能往团队文件写回；在有编辑权限的测试文件里切到本地 Figwright，或核对当前文件的席位级别 |
-| 回复说“无法访问工作区外的文件” | **检查工作区目录与沙箱边界** | 把材料移进客户端当前打开的工作区文件夹里，再贴相对路径，详见[配置智能体应用](/setup/configure-agent/#sandbox) |
+| 回复说“无法访问工作区外的文件” | **检查工作区目录与沙箱边界** | 把材料移进客户端当前打开的工作区文件夹里，再贴相对路径，详见[配置 Agent 应用](/setup/configure-agent/#sandbox) |
 
-看到 Agent 准确报出你手头画板的名称、尺寸和按钮文案后，整个基础环境就搭通了。接下来进入[实战](/practice/)，安装设计技能包，用同一套全新案例跑通三阶段设计流。
+看到 Agent 准确报出你手头画板的名称、尺寸和按钮文案后，整个基础环境就搭通了。接下来进入[实战](/practice/)，安装设计 skill 包，用同一套全新案例跑通三阶段设计流。

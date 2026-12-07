@@ -50,7 +50,7 @@ anchors:
 
 ## 实际操作步骤 {#steps}
 
-1. 发送提示词后，观察 Agent 是否先核对两个技能的 `SKILL.md` 版本号为 `1.0.3`，再读取 `prd/asset-lending-prd.md` 和 `00 Components`、`01 Reference` 节点。
+1. 发送提示词后，观察 Agent 是否先核对两个 skill 的 `SKILL.md` 版本号为 `1.0.3`，再读取 `prd/asset-lending-prd.md` 和 `00 Components`、`01 Reference` 节点。
 2. 等待 Agent 在对话里交出全局规划文本（如使用只读模式，它不会改任何 Figma 图层）。
 3. 针对它列出的**待确认问题**做业务拍板。例如确定好驳回后是否允许重新提交、超长备注如何截断。
 4. 把**确认修订后的全局规划**保存为工作区文件 `outputs/approved-plan.md`（或在原对话直接回复“按以上修订确认规划，先不写画布”），这样下一阶段就能原样接续。

@@ -1,6 +1,6 @@
 import { articles } from './articles';
 
-export const brand = '智能体设计手册';
+export const brand = 'Agentic Design';
 export const repository = 'https://github.com/OrsonKrennlc/agentic-design';
 
 export function sitePath(path = '/') {

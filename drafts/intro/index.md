@@ -19,9 +19,9 @@ anchors:
 
 | 页面 | 读完后你能做什么 | 入口 |
 | --- | --- | --- |
-| 大模型和Agent | 分清模型、运行框架和 Agent 在同一次任务里的职责，知道界面切换会带来什么区别 | [大模型和Agent](/intro/models-and-agents/) |
-| Agent中的基本概念 | 看懂工具循环、提示词、上下文、Skill、MCP、插件和专家团各自管哪一段 | [Agent中的基本概念](/intro/agent-concepts/) |
+| 大模型和 Agent | 分清模型、运行框架和 Agent 在同一次任务里的职责，知道界面切换会带来什么区别 | [大模型和 Agent](/intro/models-and-agents/) |
+| Agent 中的基本概念 | 看懂工具循环、提示词、上下文、Skill、MCP、插件和专家团各自管哪一段 | [Agent 中的基本概念](/intro/agent-concepts/) |
 | 大模型列表 | 按文字、识图和工具调用能力筛选模型，核对每个模型能在哪些客户端使用 | [大模型列表](/intro/models/) |
-| Agent列表 | 按操作系统、界面形态和 Figma 连接能力挑选合适的客户端 | [Agent列表](/intro/agents/) |
+| Agent 列表 | 按操作系统、界面形态和 Figma 连接能力挑选合适的客户端 | [Agent 列表](/intro/agents/) |
 
 读完概念后，下一步直接去[安装与配置](/setup/)挑选客户端并连接 Figma。

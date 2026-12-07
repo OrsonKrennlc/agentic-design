@@ -1,32 +1,42 @@
 ---
-import { brand, navSections, repository, sitePath } from '../lib/site';
+import { brand, repository, sitePath, topics } from '../lib/site';
 import workflow from '../../_data/web_workflow.json';
+
+const shortcutColumns = [
+  [topics.intro],
+  [topics.setup],
+  [topics.practice],
+  [topics.tips, topics.about],
+];
 ---
 
 <footer class="navy-footer-wrap">
   <div class="container navy-footer-grid">
-    <div class="navy-footer-status">
-      <span class="navy-status-dot" aria-hidden="true"></span>
-      <span class="navy-eyebrow navy-status-text">Web 工作流 v{workflow.version}</span>
-    </div>
-    {navSections.map((col) => (
+    {shortcutColumns.map((column) => (
       <div class="navy-footer-col">
-        <h3><a href={sitePath(col.path)}>{col.title}</a></h3>
-        <ul>
-          {col.children.map((link) => (
-            <li>
-              <a href={link.href}>{link.title}</a>
-            </li>
-          ))}
-        </ul>
+        {column.map((topic) => (
+          <>
+            <h3><a href={sitePath(topic.path)}>{topic.title}</a></h3>
+            {topic.children.length > 0 && (
+              <ul>
+                {topic.children.map((link) => (
+                  <li><a href={link.href}>{link.title}</a></li>
+                ))}
+              </ul>
+            )}
+          </>
+        ))}
       </div>
     ))}
   </div>
 
   <div class="navy-footer-bottom">
     <div class="container navy-footer-bottom-inner">
-      <a class="navy-footer-wordmark" href={sitePath('/')}>{brand}</a>
-      <p class="navy-footer-meta">{brand} by Jerry Shen</p>
+      <div class="navy-footer-brand">
+        <a class="navy-footer-wordmark" href={sitePath('/')}>{brand}</a>
+        <span class="navy-footer-version">v{workflow.version}</span>
+      </div>
+      <p class="navy-footer-meta">{brand} by @orsonkrennlc</p>
       <div class="navy-footer-legal">
         <a href={repository}>GitHub</a>
       </div>
@@ -43,36 +53,19 @@ import workflow from '../../_data/web_workflow.json';
 
   .navy-footer-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 30rem;
+    gap: 1.75rem 1.25rem;
     padding-block: clamp(2.5rem, 5vw, 4rem);
   }
 
   @media (min-width: 48rem) {
     .navy-footer-grid {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(4, minmax(0, max-content));
+      justify-content: center;
+      max-width: 100%;
+      column-gap: clamp(2rem, 5vw, 5.5rem);
     }
-  }
-
-  .navy-footer-status {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    align-self: start;
-  }
-
-  .navy-status-dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 999px;
-    background: #8fa2ff;
-    box-shadow: 0 0 0 4px rgba(143, 162, 255, 0.22);
-  }
-
-  .navy-status-text {
-    color: rgba(255, 255, 255, 0.78);
   }
 
   .navy-footer-col h3 {
@@ -112,13 +105,25 @@ import workflow from '../../_data/web_workflow.json';
     padding-block: 1.25rem;
   }
 
+  .navy-footer-brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.65rem;
+  }
+
   .navy-footer-wordmark {
-    justify-self: start;
     color: #ffffff;
     font-size: 0.875rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-decoration: none;
+  }
+
+  .navy-footer-version {
+    color: rgba(255, 255, 255, 0.64);
+    font-size: 0.75rem;
+    white-space: nowrap;
   }
 
   .navy-footer-meta {

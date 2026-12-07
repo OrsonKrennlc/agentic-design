@@ -1,5 +1,5 @@
 ---
-title: "配置智能体应用"
+title: "配置 Agent 应用"
 path: "/setup/configure-agent/"
 section: "setup"
 order: 30
@@ -15,11 +15,15 @@ anchors:
     title: "沙箱"
 ---
 
-# 配置智能体应用
+# 配置 Agent 应用
 
 安装好客户端后，先划出三条边界：Agent 能在哪干活、哪些动作必须先问你，以及系统会拦住什么。
 
-![工作区目录、读写权限与沙箱的三层边界示意图](./images/workspace-permission-sandbox.png)
+| 限制 | 决定什么 | 练习时怎么核对 |
+| --- | --- | --- |
+| [工作区](#workspace) | Agent 能读写哪些项目文件 | 打开 `asset-lending-practice/`，确认能读到 `prd/` 和 `references/`，草稿写入 `outputs/`，项目级 skill 放在 `.agents/skills/` |
+| [权限](#permissions) | 读取、写入、执行命令是否需要确认 | 先做只读检查。写文件、写回 Figma 或安装依赖时，确认动作与目标范围 |
+| [沙箱](#sandbox) | 系统是否允许访问文件、网络与本地端口 | 核对拦截发生在哪一层。Figwright 连不上时，检查本机回环端口 `3055` |
 
 ## 工作区 {#workspace}
 

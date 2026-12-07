@@ -1,5 +1,5 @@
 ---
-title: "选择智能体"
+title: "选择 Agent"
 path: "/setup/choose-agent/"
 section: "setup"
 order: 20
@@ -11,7 +11,7 @@ anchors:
     title: "免费方案"
 ---
 
-# 选择智能体
+# 选择 Agent
 
 挑选客户端前先看两件事：你手头能用的**预算与账号权限**，以及**要不要让 Agent 直接读写 Figma 画布**。以下套餐和额度信息均核对于 **2026 年 12 月 7 日**。
 
@@ -52,4 +52,4 @@ anchors:
 3. **ChatGPT / Codex Free & Go**：Free 和 Go 档包含本地 Codex 的基础额度，适合拿脱敏 PRD 片段跑纯文字交互草稿或用 ChatGPT 内置 Figma 应用生成 FigJam 流程图；如果要在 Codex 里稳定用 GPT-6.2 Sol/Astra 跑完整三阶段，仍需升级到支持的付费套餐。
 4. **Claude Free**：适合用网页或桌面端上传文档、调试文字版规范和审查报告；但 Free 档**不包含 Claude Code**，且对 Skills 上传和连续多轮对话额度限制较紧。
 
-选定一个顺手的客户端后，先不要急着连 Figma，下一步进入[配置智能体应用](/setup/configure-agent/)，把目录、权限和沙箱边界划清。
+选定一个顺手的客户端后，先不要急着连 Figma，下一步进入[配置 Agent 应用](/setup/configure-agent/)，把目录、权限和沙箱边界划清。

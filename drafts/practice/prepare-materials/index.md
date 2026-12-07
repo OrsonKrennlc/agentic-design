@@ -92,7 +92,7 @@ Agent 画偏或者漏状态，常见原因有两个：交给它的 PRD 太口语
    - 参考样式链接：`01 Reference` 里「资产台账」画板及参考说明板的链接
    - 作业区链接：`02 Workspace` 里空白 Section `借用审批` 的链接
 
-如果想知道怎样复制链接才不会多选中外层容器，看[复制所选内容的链接](/tips/copy-selection-link/)。
+如果想知道怎样复制链接才不会多选中外层容器，看[复制所选内容的链接](/tips/#copy-selection-link)。
 
 ## 脱敏与开工前核对清单 {#check-materials}
 

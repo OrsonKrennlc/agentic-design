@@ -5,10 +5,10 @@ export interface GuideRedirectConfig {
 }
 
 export const contributionRedirect = {
-  destination: '/about/contribute-articles/',
+  destination: '/about/#contribute-articles',
   sections: {
-    '/about/contribute-skills/#test-a-skill': ['每个-skill-独立打包', '分享版的边界', '生成与验证', 'web-工作流版本', '发一个新版本'],
-    '/about/contribute-articles/#writing-template': ['维护文档网站', '维护当前线上文档网站', '开发新版教程站', '新增教程'],
+    '/about/#test-a-skill': ['每个-skill-独立打包', '分享版的边界', '生成与验证', 'web-工作流版本', '发一个新版本'],
+    '/about/#writing-template': ['维护文档网站', '维护当前线上文档网站', '开发新版教程站', '新增教程'],
   },
 } satisfies GuideRedirectConfig;
 
@@ -24,7 +24,7 @@ export const guideRedirects = {
       '/practice/prepare-materials/#references-and-workspace': ['划清参考区和作业区', '画布防误改'],
       '/setup/try-out/#task': ['用日常语言派活'],
       '/setup/configure-agent/#permissions': ['5-安全和常见限制', '保密和账号边界'],
-      '/tips/faq/#workflow': ['它可能把猜的内容说得很确定', '对话太长会忘掉前面的规矩'],
+      '/tips/#workflow': ['它可能把猜的内容说得很确定', '对话太长会忘掉前面的规矩'],
       '/practice/spec-and-review/#check-output': ['拿到交付后的检查项'],
       '/setup/try-out/': ['6-检查结果和首次试用', '第一次试用从小任务开始'],
     },
@@ -92,8 +92,8 @@ const materials = '/practice/prepare-materials/';
 const plan = '/practice/plan/';
 const prototype = '/practice/prototype/';
 const spec = '/practice/spec-and-review/';
-const skills = '/about/contribute-skills/';
-const faq = '/tips/faq/';
+const about = '/about/';
+const tips = '/tips/';
 
 function sameAnchors(path: string, anchors: string[]) {
   return Object.fromEntries(anchors.map((anchor) => [`${path}#${anchor}`, [anchor]]));
@@ -181,11 +181,11 @@ export const pageRedirects: Record<string, GuideRedirectConfig> = {
     },
   },
   '/workflows/author-skills/': {
-    destination: `${skills}#write-a-skill`,
+    destination: `${about}#write-a-skill`,
     sections: {
-      [`${skills}#write-a-skill`]: ['when-to-write-skill', 'skill-anatomy'],
-      [`${skills}#skill-template`]: ['skill-example'],
-      [`${skills}#test-a-skill`]: ['install-and-test'],
+      [`${about}#write-a-skill`]: ['when-to-write-skill', 'skill-anatomy'],
+      [`${about}#skill-template`]: ['skill-example'],
+      [`${about}#test-a-skill`]: ['install-and-test'],
     },
   },
   '/toolkit/': { destination: '/practice/#resources' },
@@ -196,22 +196,70 @@ export const pageRedirects: Record<string, GuideRedirectConfig> = {
   },
   '/toolkit/examples/': { destination: `${materials}#example-prd` },
   '/toolkit/troubleshooting/': {
-    destination: faq,
+    destination: `${tips}#faq`,
     sections: {
       '/intro/models-and-agents/#agent': ['when-not-to-use'],
-      [`${faq}#workflow`]: ['common-failures'],
+      [`${tips}#workflow`]: ['common-failures'],
       '/setup/configure-agent/#permissions': ['privacy-redlines'],
     },
   },
   '/faq/': {
-    destination: faq,
-    sections: sameAnchors(faq, ['getting-started', 'figma', 'workflow']),
+    destination: `${tips}#faq`,
+    sections: sameAnchors(tips, ['getting-started', 'figma', 'workflow']),
+  },
+  '/tips/number-canvases/': {
+    destination: `${tips}#number-canvases`,
+    sections: sameAnchors(tips, ['用四位编号拆开流程和状态', '命名对齐之后怎么用']),
+  },
+  '/tips/copy-selection-link/': {
+    destination: `${tips}#copy-selection-link`,
+    sections: sameAnchors(tips, ['三步复制到正确的链接', '最容易选错的三种情况']),
+  },
+  '/tips/use-sketches/': {
+    destination: `${tips}#use-sketches`,
+    sections: sameAnchors(tips, ['草图里只需要画清哪三件事', '传草图时别忘了补一句话']),
+  },
+  '/tips/faq/': {
+    destination: `${tips}#faq`,
+    sections: sameAnchors(tips, [
+      'getting-started', 'figma', 'workflow', 'common-failures',
+      '还没接通-figma可以先开始试跑吗', '标准-zip-和-flat-zip-到底该下载哪一个',
+      '为什么生成器复制的提示词发过去后-agent-说-skill-版本不对',
+      'agent-能读取画板为什么一到写回-figma-就失败或没反应',
+      '找不到组件库里合适的控件可以让-agent-先画个矩形凑数吗',
+      'agent-不小心写错了画板或改到别的页怎么办', '提示词生成器里为什么复制按钮一直点不了灰色',
+      '为什么聊到后面agent-开始把没写进-prd-的内容编得很确定',
+      'prd-和原型画得不一样交互说明该以哪个为准',
+    ]),
   },
   '/about/contributing/': {
-    destination: '/about/contribute-articles/',
+    destination: `${about}#contribute-articles`,
     sections: {
-      [`${skills}#test-a-skill`]: ['skill-maintenance'],
-      '/about/contribute-articles/#writing-template': ['website-release'],
+      [`${about}#test-a-skill`]: ['skill-maintenance'],
+      [`${about}#writing-template`]: ['website-release'],
     },
+  },
+  '/about/contribute-articles/': {
+    destination: `${about}#contribute-articles`,
+    sections: {
+      ...sameAnchors(about, ['writing-template', 'website-release', '正文配图与引用要求', 'markdown-文章模板']),
+      [`${about}#article-pull-request`]: ['pull-request'],
+    },
+  },
+  '/about/contribute-skills/': {
+    destination: `${about}#contribute-skills`,
+    sections: {
+      ...sameAnchors(about, [
+        'write-a-skill', 'when-to-write-skill', 'skill-anatomy', 'skill-template', 'skill-example', 'test-a-skill',
+        'install-and-test', 'skill-maintenance', '可直接填写的-skillmd-模板', '1-运行仓库打包与脱敏检查',
+        '2-在实际客户端里做一次干净试跑',
+      ]),
+      [`${about}#skill-directory`]: ['最小技能目录结构'],
+      [`${about}#skill-pull-request`]: ['pull-request'],
+    },
+  },
+  '/about/feedback/': {
+    destination: `${about}#feedback`,
+    sections: sameAnchors(about, ['where-to-report', 'repro-checklist', 'issue-template']),
   },
 };

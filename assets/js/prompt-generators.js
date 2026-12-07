@@ -87,7 +87,7 @@
     return "交互说明沿用项目定稿的语言。没有样例时使用中文。";
   }
   function versionCheck(skills) {
-    return `开始任务前，核对实际加载的 ${skills.join("、")} 的 SKILL.md，确认工作流版本均为 ${workflowVersion}，不要仅凭技能列表判断。若未安装、版本不符或无法核实，请停止并告诉我具体情况；确认后再继续。`;
+    return `开始任务前，核对实际加载的 ${skills.join("、")} 的 SKILL.md，确认工作流版本均为 ${workflowVersion}，不要仅凭 skill 列表判断。若未安装、版本不符或无法核实，请停止并告诉我具体情况；确认后再继续。`;
   }
   function stageOne() {
     return `${versionCheck(["web-prototype-design", "web-interaction-spec"])}

@@ -1,7 +1,7 @@
 ---
 title: "文章标题（简明直接，2-12字）"
-path: "/tips/article-slug/"
-section: "tips"
+path: "/intro/article-slug/"
+section: "intro"
 order: 50
 description: "一句话说明设计师读完后能完成什么任务。"
 anchors:

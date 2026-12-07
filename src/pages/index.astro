@@ -1,7 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SkillDownloads from '../components/SkillDownloads.astro';
-import { brand, navSections, sitePath, topics } from '../lib/site';
+import { navSections, sitePath, topics } from '../lib/site';
 
 const description = '面向产品与交互设计师的 Agent 手册。从连接 Figma 开始，用一套案例完成规划、原型、交互说明和审查。';
 ---
@@ -9,7 +9,7 @@ const description = '面向产品与交互设计师的 Agent 手册。从连接 
 <SiteLayout title="主页" description={description} path="/" headerTheme="dark">
   <section class="navy-hero-shader navy-hero-full" aria-labelledby="home-title">
     <div class="container container-narrow home-hero-content">
-      <h1 id="home-title">{brand}</h1>
+      <h1 id="home-title" lang="en">The handbook</h1>
       <p class="home-hero-lead">{description}</p>
       <a class="home-hero-start" href={sitePath('/intro/')}>
         <span class="home-start-rest">
@@ -82,6 +82,7 @@ const description = '面向产品与交互设计师的 Agent 手册。从连接 
     margin: 0 auto;
     max-width: 18ch;
     font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.4rem);
+    font-style: italic;
     letter-spacing: -0.04em;
     line-height: 1.08;
   }

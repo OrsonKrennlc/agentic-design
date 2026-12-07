@@ -1,5 +1,5 @@
 ---
-title: "大模型和Agent"
+title: "大模型和 Agent"
 path: "/intro/models-and-agents/"
 section: "intro"
 order: 20
@@ -10,7 +10,7 @@ anchors:
   - id: "harness"
     title: "运行框架（Harness）"
   - id: "agent"
-    title: "智能体（Agent）"
+    title: "Agent"
     aliases:
       - "what-agent-can-do"
       - "when-not-to-use"
@@ -18,7 +18,7 @@ anchors:
     title: "图形界面、终端界面与命令行（GUI、TUI、CLI）"
 ---
 
-# 大模型和Agent
+# 大模型和 Agent
 
 刚接触这类工具时，设计师最容易把“模型”和“客户端”混为一谈。其实只要拿手头一次很具体的设计任务过一遍，四层分工马上就能分清。
 
@@ -46,19 +46,19 @@ anchors:
 
 还是看刚才那个查漏任务，运行框架做了四件模型做不到的事：
 
-1. 把你的工作区目录里的 `asset-lending-prd.md` 读出来，连同已安装的技能规范（`SKILL.md`）和对话历史一起组装好，塞给模型。
+1. 把你的工作区目录里的 `asset-lending-prd.md` 读出来，连同已安装的 skill 规范（`SKILL.md`）和对话历史一起组装好，塞给模型。
 2. 告诉模型“你现在有哪些工具能用”（比如 Figwright 或 Figma 官方 MCP 提供的读取节点和截图工具），并在你规定了“本轮只读”时，把写入工具收起来或拦住。
 3. 收到模型发出的 `get_node` 和 `get_screenshot` 请求后，真的去向 Figma 取回节点树和 PNG 截图，再原封不动喂回给模型。
 4. 在模型试图改写本地文件或执行高风险命令时，弹窗让你点确认。
 
 所以换一个客户端，哪怕里面选的是同一个模型，能用的工具、文件读取范围、记忆长度和权限弹窗也会跟着变。这些差异由客户端和运行框架决定，不由模型决定。
 
-## 智能体（Agent） {#agent}
+## Agent {#agent}
 
 <a id="what-agent-can-do"></a>
 <a id="when-not-to-use"></a>
 
-把模型（负责判断）和运行框架（负责跑腿和管权限）串成一个“读输入、调工具、看结果、再决定下一步”的循环，就是智能体（Agent）。
+把模型（负责判断）和运行框架（负责跑腿和管权限）串成一个“读输入、调工具、看结果、再决定下一步”的循环，就是 Agent。
 
 普通聊天只走一轮：你问一句，模型答一句就结束了。但在刚才的查漏任务里，Agent 往往会自动连跑好几轮：
 
@@ -72,7 +72,7 @@ anchors:
 - 需要跨团队协调排期、确认视觉品牌大方向或做主观审美定调。
 - 涉及未公开商业机密或个人真实身份数据，且所在客户端的数据策略不允许上传。
 
-关于更细的授权和防误改做法，可以看[配置智能体应用](/setup/configure-agent/#permissions)。
+关于更细的授权和防误改做法，可以看[配置 Agent 应用](/setup/configure-agent/#permissions)。
 
 ## 图形界面、终端界面与命令行（GUI、TUI、CLI） {#interfaces}
 
@@ -81,7 +81,7 @@ anchors:
 | 界面类型 | 常见样子 | 操作方式 | 适合设计师的时机 |
 | --- | --- | --- | --- |
 | GUI（图形界面） | ChatGPT、Claude 桌面端、Antigravity、WorkBuddy、TRAE 窗口 | 鼠标点选模型、拖拽截图、看卡片式对比和弹窗确认 | 日常做规划、传草图、查看图片结果和初学上手 |
-| TUI（终端界面） | 在终端窗口里展开的半图形交互面板（如 Codex、Claude Code 的交互模式） | 用方向键选菜单、空格勾选确认项、上下滚动看改动记录 | 习惯开着终端跑批量技能检查、同步文档或查看工具调用日志 |
-| CLI（命令行） | 纯文字命令，例如 `npx skills add ...` 或 `python3 scripts/package_skills.py --check` | 敲一行固定命令并按回车执行 | 按文档复制安装指令、校验技能包或跑站点构建检查 |
+| TUI（终端界面） | 在终端窗口里展开的半图形交互面板（如 Codex、Claude Code 的交互模式） | 用方向键选菜单、空格勾选确认项、上下滚动看改动记录 | 习惯开着终端跑批量 skill 检查、同步文档或查看工具调用日志 |
+| CLI（命令行） | 纯文字命令，例如 `npx skills add ...` 或 `python3 scripts/package_skills.py --check` | 敲一行固定命令并按回车执行 | 按文档复制安装指令、校验 skill 包或跑站点构建检查 |
 
-大多数设计任务在 GUI 里就能跑通；只有遇到安装本地 MCP 或打包校验时，才需要照着教程复制一两条 CLI 命令到终端里运行。接下来可以去[Agent中的基本概念](/intro/agent-concepts/)，把提示词、上下文、Skill 和 MCP 这几个常用词也一次对应到具体操作上。
+大多数设计任务在 GUI 里就能跑通；只有遇到安装本地 MCP 或打包校验时，才需要照着教程复制一两条 CLI 命令到终端里运行。接下来可以去[Agent 中的基本概念](/intro/agent-concepts/)，把提示词、上下文、Skill 和 MCP 这几个常用词也一次对应到具体操作上。

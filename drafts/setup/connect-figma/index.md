@@ -55,7 +55,7 @@ anchors:
 
 ### 方式 A：配置 Figma 官方远程 MCP
 
-在 Claude Code 或 Cursor 等官方重点支持的客户端里，优先在插件市场安装官方 Figma 插件（它会一并打包官方引导技能 `figma-use`）；如果需要在 Codex 等支持远程地址的客户端里手动配置，将下面这段合入配置文件（也可从仓库 `examples/mcp/figma-remote.codex.toml` 复制）：
+在 Claude Code 或 Cursor 等官方重点支持的客户端里，优先在插件市场安装官方 Figma 插件（它会一并打包官方引导 skill `figma-use`）；如果需要在 Codex 等支持远程地址的客户端里手动配置，将下面这段合入配置文件（也可从仓库 `examples/mcp/figma-remote.codex.toml` 复制）：
 
 ```toml
 # 官方远程 MCP；首次调用时在支持的客户端里完成 Figma OAuth 登录
@@ -66,7 +66,7 @@ url = "https://mcp.figma.com/mcp"
 保存并重启客户端后，首次触发读节点工具会弹出浏览器让你登录 Figma 并点 **Allow access**。注意两点：
 
 - 只有远程 MCP（`https://mcp.figma.com/mcp`）支持画布写入工具 `use_figma`，Figma 桌面端自带的本地 Dev Mode MCP 桥梁仅支持读取设计上下文（[Figma MCP 官方文档](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/)）。
-- 使用官方 `use_figma` 写回前，客户端还需要加载官方配套的 `figma-use` 技能（例如在 Claude Code / Cursor 官方插件中自带），否则模型容易在参数结构上出错。
+- 使用官方 `use_figma` 写回前，客户端还需要加载官方配套的 `figma-use` skill（例如在 Claude Code / Cursor 官方插件中自带），否则模型容易在参数结构上出错。
 
 ### 方式 B：使用本地 Figwright {#figwright}
 
@@ -96,10 +96,10 @@ Figwright 通过本机运行的 MCP 服务和 Figma 桌面端的开发插件建�
 
 WorkBuddy 中国版不需要手改 JSON 文件，在图形界面里按下面三步添加即可（[WorkBuddy 连接器官方文档](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector)）：
 
-1. 在桌面端打开 **专家·技能·连接器 → 连接器 → 自定义连接器**，新建一条本地连接。
+1. 在桌面端打开 专家面板中的 **连接器 → 自定义连接器**，新建一条本地连接。
 2. 命令填写 `npx`，参数依次填写 `-y` 和 `@figwright/mcp@latest`。
 3. 回到连接器列表，按界面提示信任并启用 Figwright。新建任务时，在输入框下方的连接器开关里确认它处于开启状态，再在 Figma 桌面端启动 Figwright 插件看到 `Connected`。
 
 ## 测试连接 {#test-connection}
 
-把练习文件打开并让连接器就绪后，不要一上来就跑整套原型。先去[试运行](/setup/try-out/)跑一个只读小任务，确认 Agent 能找到正确的文件和画板，再装技能包。
+把练习文件打开并让连接器就绪后，不要一上来就跑整套原型。先去[试运行](/setup/try-out/)跑一个只读小任务，确认 Agent 能找到正确的文件和画板，再装 skill 包。

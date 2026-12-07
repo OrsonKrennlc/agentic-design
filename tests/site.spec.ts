@@ -13,7 +13,7 @@ test('all Sitemap routes return 200, reload cleanly, and downloads keep their pa
     heading,
   }));
   expect(nodes).toHaveLength(51);
-  expect(routes).toHaveLength(27);
+  expect(routes).toHaveLength(20);
   routes.push({ path: 'toolkit/prompt-builder/', heading: '提示词生成器' });
 
   const favicon = page.locator('head link[rel="icon"]');
@@ -21,7 +21,7 @@ test('all Sitemap routes return 200, reload cleanly, and downloads keep their pa
   for (const { path, heading } of routes) {
     expect((await page.goto(path))?.status()).toBe(200);
     await expect(page.getByRole('heading', { level: 1, name: heading, exact: true })).toBeVisible();
-    await expect(page).toHaveTitle(path === './' ? heading : `${heading} | 智能体设计手册`);
+    await expect(page).toHaveTitle(path === './' ? 'Agentic Design' : `${heading} | Agentic Design`);
     await expect(page.getByRole('contentinfo').getByText('START NOW', { exact: false })).toHaveCount(0);
     faviconHref ??= await favicon.getAttribute('href');
     expect(faviconHref).toMatch(/\/_astro\/favicon\.[\w-]+\.png$/);
@@ -53,7 +53,7 @@ test('all Sitemap routes return 200, reload cleanly, and downloads keep their pa
   expect((await page.goto('missing-page/'))?.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1, name: '页面未找到' })).toBeVisible();
   await page.getByRole('link', { name: '返回主页' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: '智能体设计手册' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'The handbook' })).toHaveCSS('font-style', 'italic');
 });
 
 test('published bookmarks open the relevant sections in the new guides', async ({ page }) => {
@@ -65,11 +65,15 @@ test('published bookmarks open the relevant sections in the new guides', async (
     ['docs/workbuddy_figwright.html#3-在-workbuddy-中信任并启用-mcp', 'setup/connect-figma/#workbuddy'],
     ['docs/usage.html#pg-stage-two', 'toolkit/prompt-builder/#pg-stage-two'],
     ['docs/usage.html#section', 'practice/install-skills/#tv-interaction-spec'],
-    ['CONTRIBUTING.html#维护文档网站', 'about/contribute-articles/#writing-template'],
+    ['CONTRIBUTING.html#维护文档网站', 'about/#writing-template'],
     ['prompt-generator/#pg-stage-three', 'toolkit/prompt-builder/#pg-stage-three'],
     ['workflows/review/#issue-triage', 'practice/spec-and-review/#check-output'],
     ['toolkit/examples/', 'practice/prepare-materials/#example-prd'],
-    ['faq/#figma', 'tips/faq/#figma'],
+    ['faq/#figma', 'tips/#figma'],
+    ['tips/faq/#workflow', 'tips/#workflow'],
+    ['tips/number-canvases/', 'tips/#number-canvases'],
+    ['about/contribute-articles/#pull-request', 'about/#article-pull-request'],
+    ['about/contribute-skills/#pull-request', 'about/#skill-pull-request'],
   ] as const;
 
   for (const [oldUrl, newUrl] of bookmarks) {
@@ -92,7 +96,7 @@ test('desktop navigation exposes the 5 Sitemap sections and prompt builder CTA',
   await page.goto('intro/models-and-agents/');
   const header = page.getByRole('banner');
   const nav = header.getByRole('navigation', { name: '站点导航' });
-  const wordmark = header.getByRole('link', { name: '智能体设计手册' });
+  const wordmark = header.getByRole('link', { name: 'Agentic Design' });
   await expect(wordmark).toBeVisible();
 
   for (const width of [960, 1440]) {
@@ -139,7 +143,7 @@ test('desktop hover keeps dropdown open and Escape closes it', async ({ page }) 
   const startLink = nav.getByRole('link', { name: '简介', exact: true });
   const workflowsLink = nav.getByRole('link', { name: '实战', exact: true });
   const panel = nav.locator('#nav-intro');
-  const firstChild = panel.getByRole('link', { name: '大模型和Agent', exact: true });
+  const firstChild = panel.getByRole('link', { name: '大模型和 Agent', exact: true });
 
   await page.evaluate(() => window.scrollTo(0, 600));
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
@@ -192,7 +196,7 @@ test('keyboard users can open dropdowns with ArrowDown and restore focus with Es
   await startLink.focus();
   await expect(startLink).toHaveAttribute('aria-expanded', 'true');
   await page.keyboard.press('ArrowDown');
-  await expect(nav.locator('#nav-intro').getByRole('link', { name: '大模型和Agent', exact: true })).toBeFocused();
+  await expect(nav.locator('#nav-intro').getByRole('link', { name: '大模型和 Agent', exact: true })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(startLink).toBeFocused();
   await expect(startLink).toHaveAttribute('aria-expanded', 'false');
@@ -305,7 +309,7 @@ test('homepage shows Navy mosaic pathways, workflow directory, and skill downloa
   await expect(main.getByRole('heading', { level: 2, name: '实战步骤', exact: true })).toBeVisible();
   await expect(main.locator('.section-intro-head p, .downloads-sub')).toHaveCount(0);
   const rows = main.locator('.navy-hairline-row');
-  await expect(rows.locator('h3')).toHaveText(['明确实战目标', '安装技能', '准备产品需求文档与参考资料', '第一阶段：全局规划', '第二阶段：制作原型', '第三阶段：说明与审查']);
+  await expect(rows.locator('h3')).toHaveText(['明确实战目标', '安装 skill', '准备产品需求文档与参考资料', '第一阶段：全局规划', '第二阶段：制作原型', '第三阶段：说明与审查']);
   await expect(rows.locator('p')).toHaveCount(0);
   for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -351,30 +355,53 @@ test('the homepage Start button expands on hover and keyboard focus', async ({ p
   await expect(page).toHaveURL(/\/intro\/$/);
 });
 
-test('landing pages center the content without a left rail', async ({ page }) => {
+test('landing pages center their content and articles align with their titles', async ({ page }) => {
   const main = page.getByRole('main');
-  for (const path of ['./', 'intro/', 'setup/', 'practice/', 'tips/', 'about/']) {
+  for (const path of ['./', 'intro/', 'setup/', 'practice/']) {
     await page.goto(path);
-    await expect(main.locator('.navy-rail-aside')).toHaveCount(0);
+    await expect(main.locator('.article-sidebar')).toHaveCount(0);
     const containers = await main.locator('.container-narrow').all();
     expect(containers.length).toBeGreaterThanOrEqual(2);
 
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       const heading = (await main.getByRole('heading', { level: 1 }).boundingBox())!;
+      expect(Math.abs(heading.x + heading.width / 2 - width / 2)).toBeLessThanOrEqual(1);
       for (const container of containers) {
         const box = (await container.boundingBox())!;
         expect(Math.abs(box.x + box.width / 2 - width / 2)).toBeLessThanOrEqual(1);
-        if (path !== './') expect(Math.abs(box.x - heading.x)).toBeLessThanOrEqual(1);
+      }
+      if (path !== './') {
+        const lead = main.locator('.section-hero-lead');
+        const body = main.getByRole('article');
+        for (const block of [lead, body]) {
+          const box = (await block.boundingBox())!;
+          expect(Math.abs(box.x + box.width / 2 - width / 2)).toBeLessThanOrEqual(1);
+        }
+        await expect(lead).toHaveCSS('text-align', 'center');
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }
   }
 
-  await page.goto('intro/models-and-agents/');
-  await expect(main.locator('.article-toc')).toBeVisible();
-  await page.goto('tips/faq/');
-  await expect(main.getByRole('navigation', { name: '本页目录' })).toBeVisible();
+  const heading = main.getByRole('heading', { level: 1 });
+  const article = main.getByRole('article');
+  for (const [path, anchor] of [['setup/choose-agent/', '#paid'], ['tips/', '#faq'], ['about/', '#feedback']]) {
+    await page.goto(path);
+    await expect(main.locator('.article-header a')).toHaveCount(0);
+    const directory = main.locator('.article-sidebar').getByRole('navigation', { name: '本页目录' });
+    await expect(directory.locator(`a[href="${anchor}"]`)).toBeVisible();
+    for (const width of [390, 960, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const titleBox = (await heading.boundingBox())!;
+      const bodyBox = (await article.boundingBox())!;
+      const directoryBox = (await directory.boundingBox())!;
+      expect(Math.abs(titleBox.x - bodyBox.x)).toBeLessThanOrEqual(1);
+      if (width < 896) expect(directoryBox.y).toBeLessThan(bodyBox.y);
+      else expect(directoryBox.x + directoryBox.width).toBeLessThan(bodyBox.x);
+    }
+  }
+  await expect(main.getByRole('link', { name: '@orsonkrennlc', exact: true })).toHaveAttribute('href', 'https://github.com/orsonkrennlc');
 });
 
 test('the site footer has a centered byline and no Start Now block', async ({ page }) => {
@@ -382,7 +409,13 @@ test('the site footer has a centered byline and no Start Now block', async ({ pa
   await expect(page.getByRole('main').locator('#readonly-vs-writable')).toHaveCount(0);
   await expect(page.getByText('只读模式和可写模式怎么选', { exact: true })).toHaveCount(0);
   const footer = page.getByRole('contentinfo');
-  const byline = footer.getByText('智能体设计手册 by Jerry Shen', { exact: true });
+  const byline = footer.getByText('Agentic Design by @orsonkrennlc', { exact: true });
+  const columns = footer.locator('.navy-footer-col');
+  await expect(columns).toHaveCount(4);
+  await expect(columns.last().getByRole('link')).toHaveText(['使用技巧与常见问题', '关于']);
+  const brandGroup = footer.locator('.navy-footer-brand');
+  await expect(brandGroup.getByRole('link', { name: 'Agentic Design' })).toBeVisible();
+  await expect(brandGroup.locator('.navy-footer-version')).toHaveText(`v${workflow.version}`);
   await expect(byline).toBeVisible();
   await expect(footer.getByText('START NOW', { exact: false })).toHaveCount(0);
   await expect(footer.getByRole('link', { name: '关于本站' })).toHaveCount(0);
@@ -396,7 +429,7 @@ test('the site footer has a centered byline and no Start Now block', async ({ pa
 
   await page.goto('./');
   await expect(footer.getByText('START NOW', { exact: false })).toHaveCount(0);
-  await expect(footer.getByRole('link', { name: '常见问题', exact: true })).toHaveAttribute('href', /\/tips\/faq\/$/);
+  await expect(footer.getByRole('link', { name: '使用技巧与常见问题', exact: true })).toHaveAttribute('href', /\/tips\/$/);
 });
 
 test('the new case PRD, illustrations, and chapter navigation are published', async ({ page }) => {
@@ -471,16 +504,16 @@ test.describe('without JavaScript', () => {
   test('old document URLs open the new guide without JS', async ({ page }) => {
     await page.goto('docs/platforms.html');
     await expect(page).toHaveURL('practice/install-skills/');
-    await expect(page.getByRole('heading', { level: 1, name: '安装技能' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: '安装 skill' })).toBeVisible();
   });
 
   test('FAQ topics and answers work on mobile without JS', async ({ page }) => {
-    await page.goto('tips/faq/');
+    await page.goto('tips/');
     const topics = page.getByRole('navigation', { name: '本页目录' });
-    await expect(topics.getByRole('link')).toHaveCount(3);
+    await expect(topics.getByRole('link')).toHaveCount(4);
 
-    await topics.locator('a[href="#figma"]').click();
-    await expect(page).toHaveURL('tips/faq/#figma');
+    await topics.getByRole('link', { name: '常见问题', exact: true }).click();
+    await expect(page).toHaveURL('tips/#faq');
     const banner = (await page.getByRole('banner').boundingBox())!;
     expect(banner.y).toBe(0);
     expect((await page.locator(':target').boundingBox())?.y).toBeGreaterThanOrEqual(banner.height);

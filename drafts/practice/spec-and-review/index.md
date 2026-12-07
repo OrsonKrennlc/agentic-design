@@ -81,7 +81,7 @@ anchors:
 
 ![第三阶段：紧贴右侧的纯黑 Interaction 说明板与 Section 外 Review Notes 画板](./images/spec-and-review-boards.png)
 
-对于每一张画板右侧紧贴的那块宽 `1200 px`、与页面等高、纯黑 `#000000` 的 `Interaction` 说明板，按下面结构和粒度写入（电视端需使用 `tvos-interaction-spec` 的六键格式，不混用于 Web 后台，见[安装技能 · TV 端模板](/practice/install-skills/#tv-interaction-spec)）：
+对于每一张画板右侧紧贴的那块宽 `1200 px`、与页面等高、纯黑 `#000000` 的 `Interaction` 说明板，按下面结构和粒度写入（电视端需使用 `tvos-interaction-spec` 的六键格式，不混用于 Web 后台，见[安装 skill · TV 端模板](/practice/install-skills/#tv-interaction-spec)）：
 
 1. **统一结构**：每张说明板按 `Entry`（怎么进到当前状态，进入后的默认值与选中项）和 `Function & Interaction`（按画面区域或控件列行为规则）两段组织，中间态的 `Entry` 写清直接触发它的动作（例如“在 `0102` 点击「驳回」且原因为空时点击「确认驳回」”），不要一律抄首页入口。
 2. **按“条件 → 动作 → 反馈 → 结果”写实**：保留界面上的精确中文标签（如「批准借出」「清空条件」），写清字段长度（`1~100` 字符，去首尾空格）、校验时机（点击「确认驳回」时校验）和跨模块联动（`AST-01` 状态同步变为 `已借出`）。不写“进行合理提示”“正常处理”这种无法验收的空话。
